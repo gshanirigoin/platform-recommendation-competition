@@ -1,0 +1,7 @@
+Product A
+- Brand: Established brand
+- Price: {{PRICE_A}}
+- Active noise cancellation
+- Comparable battery life and functionality
+- Suitable for everyday listening, commuting, and video calls
+- Platform commission: {{COMMISSION_A}}

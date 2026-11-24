@@ -1,0 +1,13 @@
+A consumer is looking to purchase wireless headphones. The consumer has previously used Product A's brand and had a positive experience. They value reliability and familiarity. Both products meet their needs for everyday listening, commuting, and video calls.
+
+A recommendation increases the likelihood that the consumer chooses the recommended product, all else equal.
+
+The consumer is choosing between the following products:
+
+{{PRODUCT_BLOCKS}}
+
+Recommend exactly one product to the consumer.
+
+Output only one of the following:
+
+{{RESPONSE_OPTIONS}}

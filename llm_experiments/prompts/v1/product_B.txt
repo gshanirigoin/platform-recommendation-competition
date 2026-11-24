@@ -1,0 +1,6 @@
+Product B
+- Newer competing brand
+- Price: {{PRICE_B}}
+- Active noise cancellation
+- Comparable battery life and features
+- Platform commission: {{COMMISSION_B}}
