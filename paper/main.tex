@@ -289,6 +289,22 @@ willing to pay more in exchange for greater exposure. The model abstracts from
 this strategic commission-setting and asks only how the platform should
 recommend once commissions are fixed.
 
+We assume that the consumer always purchases exactly one of the two available
+products. In other words, the consumer does not have an outside option and cannot
+choose not to purchase. Consequently, the platform earns a commission on every
+recommendation. The model considers a single-period setting, abstracting from
+subsequent consumer--platform interactions.\footnote{This is a simplifying
+assumption of the static model. In a dynamic setting, the platform's expected
+profit would also depend on whether the consumer remains on the platform in
+subsequent periods. A consumer may leave the platform, for instance, after a
+recommendation that does not align with their preferences or because competing
+platforms are available, which would affect future purchasing opportunities and
+platform revenues. Incorporating these mechanisms would require explicitly
+modeling the consumer's participation decision and the evolution of the
+platform--consumer relationship over time. We abstract from them to isolate the
+interaction between consumer preferences, platform commission incentives, and the
+recommendation agent's behavior in a single-period setting.}
+
 The platform recommends exactly one product. Let $r_j\in\{0,1\}$ indicate whether
 product $j$ is recommended, with $r_A+r_B=1$. Generating a recommendation entails a
 fixed cost $F$ and a variable cost $c_T T$, where $T$ is the number of tokens the
@@ -334,7 +350,11 @@ $\beta>0$, the recommendation shifts choice probabilities toward the recommended
 product. A negative $\beta$ would mean that recommendations push consumers away
 from the recommended product, which could reflect distrust or reactance. This
 possibility is interesting but lies outside the scope of our analysis, and we
-restrict attention to $\beta\ge 0$.} The main case we study is $\beta>0$, in which
+restrict attention to $\beta\ge 0$. The parameter $\beta$ affects only the
+consumer's current choice between $A$ and $B$. It does not determine whether the
+consumer purchases at all, which the model assumes, nor whether the consumer
+returns to the platform in later periods, which lies outside our single-period
+model.} The main case we study is $\beta>0$, in which
 the recommendation raises the probability that the consumer chooses the
 recommended product.
 
@@ -349,7 +369,7 @@ and lets us focus on the question of interest: what the platform should recommen
 when it knows that the consumer prefers a different product.
 
 Assuming that $\varepsilon_A$ and $\varepsilon_B$ are independent and follow a
-Type-I extreme value distribution, choice follows the logit model,
+Gumbel distribution, choice follows the logit model,
 \begin{equation}\label{eq:logit}
 P(j\mid r)=\frac{\exp(v_j+\beta r_j)}{\sum_{k\in\{A,B\}}\exp(v_k+\beta r_k)} .
 \end{equation}
@@ -590,7 +610,7 @@ is recommended, with $r_A+r_B=1$, and $\varepsilon_j$ captures unobserved factor
 that affect choice. The consumer buys the product with the higher utility.
 
 Assuming that $\varepsilon_A$ and $\varepsilon_B$ are independent and follow a
-Type-I extreme value (Gumbel) distribution,\footnote{An alternative specification
+Gumbel distribution,\footnote{An alternative specification
 would assume normally distributed utility shocks, leading to a probit choice
 model. We adopt the Gumbel specification, which yields the logit model, because it
 provides a closed-form expression for choice probabilities and facilitates the
