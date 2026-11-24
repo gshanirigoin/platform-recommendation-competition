@@ -39,8 +39,12 @@ wheels/
 *.bcf
 *.run.xml
 
-# Paper folder (not versioned)
-paper/
+# Paper folder: only the LaTeX sources are versioned (PDF, archive and build
+# artifacts are not). Literature PDFs are not versioned.
+paper/*
+!paper/main.tex
+!paper/references.bib
+!paper/math.md
 literature/
 
 # Other files
