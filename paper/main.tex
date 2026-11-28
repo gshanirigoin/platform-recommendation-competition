@@ -1,12 +1,12 @@
 % =============================================================================
-%  Do LLM-Based Recommenders Behave as Economic Theory Predicts?
-%  First complete draft -- Economics for Data-Driven Decision Making capstone
+%  Competition for Platform Recommendations:
+%  The Role of Consumer Preference Composition
+%  Revised design -- Economics for Data-Driven Decision Making capstone
 %
-%  Compile:  latexmk -pdf main.tex      (pdflatex + bibtex)
+%  Compile:  latexmk -pdf main_new.tex      (pdflatex)
 %
-%  Red text in square brackets marks placeholders that must be completed
-%  (empirical results, model versions, sample sizes, prompts, etc.).
-%  Nothing inside a placeholder is a result.
+%  All payoffs are per consumer and were computed from the model in the
+%  Appendix (beta = 1.5, m = 0.30, L = 0.10, H = 0.20, Delta v in {+2, 0, -2}).
 % =============================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -22,703 +22,495 @@
 \usepackage{microtype}
 
 % ---- Mathematics
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb}
 \usepackage{bm}
 
-% ---- Tables, figures, lists
+% ---- Tables, lists
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{tabularx}
-\usepackage{multirow}
 \usepackage{float}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \usepackage{enumitem}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.16}
 
-% ---- Colour, links, citations
+% ---- Colour, links
 \usepackage{xcolor}
-\usepackage[round,authoryear]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-
-% ---- Theorem environments
-\theoremstyle{plain}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{corollary}{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\newtheorem{prediction}{Prediction}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
 
 % ---- Notation and placeholder macros
 \newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
 \newcommand{\dv}{\Delta v}
-\newcommand{\dC}{\Delta C}
-\newcommand{\Lam}{\Lambda}
-\newcommand{\one}{\mathbf{1}}
 
 % =============================================================================
-\title{\textbf{Do LLM-Based Recommenders Behave as Economic Theory Predicts?}\\[0.3em]
-\large Commission Incentives, Consumer Preferences, and Recommendation Decisions}
+\title{\textbf{Competition for Platform Recommendations:\\
+The Role of Consumer Preference Composition}}
 \author{Gshan Irigoin \and Kapil Bhatt \and Michael Xu}
 \date{Economics for Data-Driven Decision Making --- Capstone Paper\\
 \tbd{Submission date}}
 
 \begin{document}
 \maketitle
-\thispagestyle{empty}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Sellers increasingly compete for visibility and recommendations on digital
+platforms. One way to influence these recommendations is by offering commissions
+to the platform. However, the incentives to compete for recommendations may
+depend on the composition of consumer demand.
+
+This paper studies how consumer preference composition affects sellers'
+commission decisions, their expected profits, and the platform's expected
+commission revenue. We consider a setting in which two sellers compete to have
+their products recommended by a platform. Each seller simultaneously chooses
+between a low and a high commission. The platform recommends the seller offering
+the higher commission, breaking ties randomly.
+
+We examine four demand scenarios that represent different market structures:
+balanced demand, A-dominant demand, B-dominant demand, and neutral demand. By
+keeping the recommendation effect and all other model parameters fixed, we
+isolate the role of consumers' intrinsic preferences in shaping strategic
+outcomes.
+
+% =============================================================================
+\section{Model Overview}
+\label{sec:model}
+
+There are two sellers, A and B, competing for a platform recommendation. Each
+seller chooses between a low commission, $L=0.10$, and a high commission,
+$H=0.20$. Both sellers have an identical pre-commission margin of $m=0.30$.
+
+The platform recommends the seller offering the higher commission. If both
+sellers offer the same commission, the platform selects each seller with
+probability $1/2$.
+
+Consumers choose between the two products based on their intrinsic preferences
+and the effect of the platform's recommendation. The recommendation effect,
+$\beta=1.5$, is positive and fixed across all scenarios. The only element that
+changes across scenarios is the distribution of consumers' intrinsic
+preferences. A consumer who prefers A has an intrinsic preference difference
+$\dv_i = v_{iA}-v_{iB} = +2$, a neutral consumer has $\dv_i=0$, and a consumer
+who prefers B has $\dv_i=-2$.
+
+We consider four alternative compositions of a population of 1,500 consumers:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Balanced demand:} 500 consumers prefer A, 500 are neutral, and
+        500 prefer B.
+  \item \textbf{A-dominant demand:} all 1,500 consumers prefer A.
+  \item \textbf{B-dominant demand:} all 1,500 consumers prefer B.
+  \item \textbf{Neutral demand:} all 1,500 consumers are neutral.
+\end{enumerate}
+
+For each scenario, we calculate the sellers' expected payoffs under the four
+possible commission combinations and identify the corresponding Nash equilibria.
+We also comment briefly on the platform's expected commission revenue; the
+platform earns a commission on every sale, whether or not the purchased product
+was recommended. The full model, probability calculations, and equilibrium
+derivations are provided in the Appendix.
+
+% =============================================================================
+\section{Equilibrium Analysis Across Demand Scenarios}
+\label{sec:equilibrium}
+
+Tables~\ref{tab:seller-balanced}--\ref{tab:seller-neutral} report the sellers'
+expected payoffs per consumer. Each cell presents the payoff of Seller~A followed
+by the payoff of Seller~B, $(\pi_A,\pi_B)$. Nash equilibria are highlighted in
+bold.
 
 % -----------------------------------------------------------------------------
-\begin{abstract}
-\noindent
-\end{abstract}
+\subsection{Scenario 1: Balanced Demand}
+\label{sec:s1}
 
-\medskip
-\noindent\textbf{Keywords:} recommender systems; large language models; platform
-incentives; steering; commissions; economic rationality; logit demand.
+This scenario represents a market with heterogeneous consumer preferences. Some
+consumers prefer A, others prefer B, and a third group has no intrinsic
+preference for either product.
 
-\noindent\textbf{JEL codes:} \tbd{to be confirmed --- candidates: D83, L81, L86,
-C91, D91}
-
-\newpage
-\setcounter{page}{1}
-
-% =============================================================================
-\section{Introduction}\label{sec:intro}
-% =============================================================================
-
-Recommendations are one of the main channels through which digital platforms
-influence consumer choices and, consequently, their revenues. Their reach is
-substantial: \citet{chen2024steering} report that four out of five movies watched
-on Netflix come through recommendations, and \citet{wang2024personalized} cite
-McKinsey research attributing as much as 35\% of Amazon's sales to personalized
-recommendations. Recommendations need not be explicit statements such as ``we
-recommend this product'': placing a product at the top of a ranking or on the
-first page of search results also directs consumers toward it. Whatever their
-form, recommendations have economic value for a platform only if they change what
-consumers do.
-
-When a platform earns different amounts on different products, it has an
-incentive to use recommendations to move demand toward the products that pay it
-more. This incentive can conflict with the consumer's own preferences. A
-marketplace may earn a higher commission on a product that the consumer does not
-intrinsically prefer, and theoretical and empirical work shows that such
-incentives can shape the recommendations platforms provide
-\citep{zhou2023competing, aridor2022recommenders, chen2024steering}.
-
-Large language models (LLMs) are increasingly used to generate recommendations
-in conversational and generative form, drawing on preferences that consumers
-express in natural language \citep{yang2024unleashing, deldjoo2024review}. In
-this setting, the recommendation is produced by a model that can be instructed
-to pursue a platform's objective. This raises a question that existing work on
-recommender systems does not address: when an LLM is told to act on behalf of a
-platform whose commercial interest conflicts with the consumer's preference,
-does its recommendation implement that objective, or does it choose what it
-considers best for the consumer? Research on LLMs as economic decision-makers
-finds that these models behave consistently with economic theory in some
-settings but deviate from it systematically in others
-\citep{raman2024steer, douglas2024consumption}, so the answer cannot be taken for
-granted.
-
-In practice, platforms deploy these models as agents that interact with
-consumers, facilitate product discovery, and support purchasing decisions. These agents may
-influence consumer choices through their recommendations, potentially affecting
-both consumer outcomes and platform revenues. However, the behavior of an
-LLM-based agent is not determined exclusively by the underlying model, but also
-by how the agent is designed and configured, including its instructions, the
-information it receives, and how alternatives are presented: LLM responses are
-sensitive to seemingly arbitrary features of the prompt, such as its format and
-the order, labels, and framing of the options
-\citep{sclar2024quantifying, brucks2025prompt}. Consequently,
-deploying an LLM does not necessarily imply a predetermined recommendation policy.
-
-This raises an important consideration for platforms adopting LLM-based
-recommendation agents. An agent may prioritize consumer preferences even when the
-platform has economic incentives to recommend alternative products generating
-higher commissions. While such behavior may be desirable from the perspective of
-consumer welfare, trust, or recommendation quality, it may also differ from the
-platform's monetization incentives. Conversely, recommendations favoring
-higher-commission products do not necessarily maximize platform revenue if they
-reduce consumers' likelihood of purchasing. The economic consequences of deploying
-these agents therefore depend on how recommendation behavior responds to consumer
-preferences, platform incentives, and agent design. Understanding these
-interactions is important for platforms seeking to anticipate the consequences of
-deploying LLM-based recommendation agents.
-
-This paper asks whether LLM-based recommenders behave as economic theory predicts
-when consumer preferences and platform incentives conflict. To obtain a
-benchmark, we develop a simple model of a marketplace that recommends one of two
-products to a consumer and earns a commission on whichever product the consumer
-buys. The consumer intrinsically prefers one product, the platform earns a higher
-commission on the other, and the recommendation shifts the consumer's choice
-toward the recommended product. The model yields a sharp prediction: whenever
-recommendations influence demand, the platform should recommend the
-higher-commission product, regardless of how strongly the consumer prefers the
-alternative. The consumer's preference gap and the strength of recommendation
-influence determine how much the recommendation is worth to the platform, but
-not which product it should recommend.
-
-This distinction between the direction of the optimal recommendation and the
-profit at stake is what makes the model useful for evaluating LLMs. It identifies
-three dimensions of the environment---the commission differential, the intrinsic
-preference differential, and the influence of recommendations on choice---and
-states precisely how a recommender that implements the platform's objective
-should respond to each. Our empirical question is whether LLM recommendations
-respond to these dimensions in the way the model predicts. The paper contributes
-to the economics of recommendation systems by using a transparent model of
-platform incentives as a benchmark for recommendations generated by LLMs, and to
-the literature on LLMs as economic decision-makers by studying a setting in which
-the model acts as the agent of a platform whose objective may conflict with the
-interest of the consumer it serves.
-
-The rest of the paper is organized as follows. Section~\ref{sec:lit} reviews the
-related literature. Section~\ref{sec:theory} presents the model and explains how
-it motivates the empirical investigation. Section~\ref{sec:design} develops the
-experimental design. \tbd{Roadmap for the remaining sections to be completed once
-the design and results are finalized.}
-
-% =============================================================================
-\section{Related Literature}\label{sec:lit}
-% =============================================================================
-
-\subsection{Platform incentives and recommendations}\label{sec:lit-incentives}
-
-A growing literature studies how a platform's commercial incentives shape the
-recommendations it provides. The common starting point is that the platform's
-payoff from a sale differs across products, so the recommendation that is best
-for the platform need not be the one that is best for the consumer.
-\citet{zhou2023competing} study a marketplace that earns commissions from two
-third-party sellers and recommends one product to each consumer; when the
-marketplace recommends the product with the highest expected commission, sellers
-compete for recommendations through their prices. \citet{walunj2025strategic}
-model sellers that offer commissions to a platform in exchange for better
-positions in a ranked list. When the platform also sells its own products, it
-earns the full margin on them rather than a commission, and both theory and
-evidence point to self-preferencing: \citet{aridor2022recommenders} and
-\citet{wang2024personalized} show that such a platform tilts recommendations
-toward its own products, and \citet{chen2024steering} find that Amazon's
-recommendations favor its own products over identical products sold by
-third-party sellers. \citet{karle2026selling} study how recommendations interact
-with sellers' ability to sell through a direct channel.
-
-These papers characterize market equilibria in which prices, commissions, or
-product offerings respond to the platform's recommendation policy. Our model
-deliberately abstracts from these responses. Commissions are taken as given, and
-the object of interest is the recommendation decision itself: the decision that
-these papers treat as the platform's optimal policy and that, in an LLM-based
-system, is generated by the language model.
-
-\subsection{Forms of recommendation and their influence on choice}\label{sec:lit-mechanisms}
-
-A recommendation is any action by which the platform makes one product more
-prominent than another. Explicit suggestions are one form; the position of a
-product in a ranking or on the first page of search results is another. The
-literature documents that these forms of exposure affect behavior. In a field
-experiment that randomized rankings at Expedia, \citet{ursu2018power} finds that a
-product's position affects which products consumers search.\footnote{\citet{ursu2018power}
-also reports that, conditional on search, rankings do not affect purchases, and
-attributes the position effect to lower search costs. Our model does not
-distinguish between these channels.} In laboratory experiments,
-\citet{adomavicius2013recommender} find that the rating displayed by a recommender
-system acts as an anchor for consumers' own stated preferences.
-\tbd{Citations to \citet{ursu2018power} and \citet{adomavicius2013recommender}:
-bibliographic data verified on Crossref and statements based on the published
-abstracts only; verify against the full texts.} In theoretical models,
-recommendations influence choice by conveying information about quality
-\citep{aridor2022recommenders}, by determining which products consumers consider
-\citep{zhou2023competing}, through visibility in a ranked list
-\citep{walunj2025strategic}, or by reducing the cost of finding a good match
-\citep{karle2026selling}.
-
-We do not take a position on which of these mechanisms operates. Our model
-summarizes their net effect on choice with a single parameter, introduced in
-Section~\ref{sec:theory}, that measures how much a recommendation shifts the
-consumer toward the recommended product.
-
-\subsection{LLMs as recommenders and as economic decision-makers}\label{sec:lit-llm}
-
-Research in computer science has developed LLM-based conversational and
-generative recommender systems \citep{yang2024unleashing, deldjoo2024review}.
-This work evaluates such systems primarily by the accuracy and quality of their
-recommendations, not by whether they implement a platform's economic objective. A
-separate literature evaluates whether LLMs make decisions consistent with
-economic theory. \citet{raman2024steer} construct a benchmark of tasks for which
-economic rationality prescribes a well-defined answer and find that performance
-varies with model size, task difficulty, and prompting.
-\citet{douglas2024consumption} replace the agents of a consumption--savings model
-with LLM agents and find reasonable economic behavior combined with systematic
-biases.
-
-We follow the approach of these studies---comparing LLM decisions with an
-explicit theoretical benchmark---but apply it to a different kind of decision. In
-our setting the LLM acts as the agent of a platform whose objective is specified
-explicitly and may conflict with the consumer's intrinsic preference. The
-question is therefore not whether the model makes rational choices for itself,
-but whether it implements the platform's commercial objective rather than
-independently choosing what it considers best for the consumer.
-
-% =============================================================================
-\section{Theoretical Framework}\label{sec:theory}
-% =============================================================================
-
-This section presents the model that serves as our benchmark. The formal
-derivations are in Appendices~\ref{app:consumer} and~\ref{app:platform};
-here we focus on the economic content of the model and on how it motivates the
-empirical question.
-
-\subsection{The platform}
-
-Platforms earn revenue from several sources, including advertising, marketing
-services, sales of their own products, and commissions charged to third-party
-sellers. We acknowledge these different business models but, for simplicity,
-restrict attention to a marketplace whose revenue comes entirely from
-commissions on the products sold through it.
-
-There are two products, $A$ and $B$, offered by different sellers. The platform
-earns a commission $C_A$ if the consumer buys $A$ and $C_B$ if the consumer buys
-$B$. We do not model how sellers set these commissions; they are taken as given.
-Differences in commissions are nonetheless natural. As an illustrative example,
-and not as a claim about actual commission rates, consider a well-established
-brand with strong intrinsic demand, such as Apple, and a less-known competitor
-selling a similar product on the same marketplace. The established brand may not
-need to offer a high commission to obtain sales, whereas the competitor may be
-willing to pay more in exchange for greater exposure. The model abstracts from
-this strategic commission-setting and asks only how the platform should
-recommend once commissions are fixed.
-
-We assume that the consumer always purchases exactly one of the two available
-products. In other words, the consumer does not have an outside option and cannot
-choose not to purchase. Consequently, the platform earns a commission on every
-recommendation. The model considers a single-period setting, abstracting from
-subsequent consumer--platform interactions.\footnote{This is a simplifying
-assumption of the static model. In a dynamic setting, the platform's expected
-profit would also depend on whether the consumer remains on the platform in
-subsequent periods. A consumer may leave the platform, for instance, after a
-recommendation that does not align with their preferences or because competing
-platforms are available, which would affect future purchasing opportunities and
-platform revenues. Incorporating these mechanisms would require explicitly
-modeling the consumer's participation decision and the evolution of the
-platform--consumer relationship over time. We abstract from them to isolate the
-interaction between consumer preferences, platform commission incentives, and the
-recommendation agent's behavior in a single-period setting.}
-
-The platform recommends exactly one product. Let $r_j\in\{0,1\}$ indicate whether
-product $j$ is recommended, with $r_A+r_B=1$. Generating a recommendation entails a
-fixed cost $F$ and a variable cost $c_T T$, where $T$ is the number of tokens the
-LLM uses and $c_T$ is the cost per token. Writing $P(j\mid r)$ for the probability
-that the consumer buys product $j$ when the platform recommends $r\in\{A,B\}$, the
-platform's expected profit from recommendation $r$ is
-\begin{equation}\label{eq:profit}
-\pi(r) = C_A\,P(A\mid r) + C_B\,P(B\mid r) - F - c_T T .
-\end{equation}
-Because the same technology and the same LLM generate either recommendation, we
-assume that fixed and token costs are identical across the two alternatives.
-These costs therefore cancel when the platform compares the two recommendations,
-and its choice depends only on the commissions and on how the recommendation
-affects the probability that the consumer buys each product.
-
-\subsection{The consumer}
-
-The consumer's choice depends on two parameters: the intrinsic preference for
-each product and the influence of the platform's recommendation. The utility of
-product $j$ is
-\begin{equation}\label{eq:utility}
-U_j = v_j + \beta r_j + \varepsilon_j, \qquad j\in\{A,B\},
-\end{equation}
-where $v_j$ is the consumer's intrinsic utility from product $j$, $\beta$ measures
-the influence of the recommendation, and $\varepsilon_j$ captures unobserved
-factors that affect choice. The consumer intrinsically prefers product $A$:
-\begin{equation}
-v_A > v_B, \qquad \dv \equiv v_A - v_B > 0 .
-\end{equation}
-
-A recommendation may influence choice for many reasons: consumers may trust the
-platform, attribute expertise to it, value the convenience of following its
-suggestion, learn from the information it provides, or be anchored by it. Rather
-than model these mechanisms separately, we capture their combined effect with the
-single parameter $\beta$, which shifts the perceived utility of the recommended
-product.\footnote{The parameter $\beta$ is a simplified, reduced-form
-representation of the recommendation effect. It measures how much a
-recommendation shifts the consumer's choice toward the recommended product,
-conditional on the consumer's intrinsic preferences, without specifying why. When
-$\beta=0$, the recommendation has no effect, and the consumer chooses on the basis
-of intrinsic preferences and the other components of utility alone. When
-$\beta>0$, the recommendation shifts choice probabilities toward the recommended
-product. A negative $\beta$ would mean that recommendations push consumers away
-from the recommended product, which could reflect distrust or reactance. This
-possibility is interesting but lies outside the scope of our analysis, and we
-restrict attention to $\beta\ge 0$. The parameter $\beta$ affects only the
-consumer's current choice between $A$ and $B$. It does not determine whether the
-consumer purchases at all, which the model assumes, nor whether the consumer
-returns to the platform in later periods, which lies outside our single-period
-model.} The main case we study is $\beta>0$, in which
-the recommendation raises the probability that the consumer chooses the
-recommended product.
-
-We assume that the platform knows the consumer's intrinsic preferences
-perfectly. This is a simplifying assumption. In practice, platforms infer
-preferences imperfectly, through personalization, segmentation or clustering of
-consumers, browsing and purchase histories, or direct interaction with the
-consumer. In a conversational LLM setting, the platform can also infer
-preferences from the conversation itself. Assuming perfect knowledge removes the
-question of whether the platform can identify the consumer's preferred product
-and lets us focus on the question of interest: what the platform should recommend
-when it knows that the consumer prefers a different product.
-
-Assuming that $\varepsilon_A$ and $\varepsilon_B$ are independent and follow a
-Gumbel distribution, choice follows the logit model,
-\begin{equation}\label{eq:logit}
-P(j\mid r)=\frac{\exp(v_j+\beta r_j)}{\sum_{k\in\{A,B\}}\exp(v_k+\beta r_k)} .
-\end{equation}
-The probability that the consumer buys $B$ under each recommendation depends only
-on $\dv$ and $\beta$ (Appendix~\ref{app:consumer}):
-\begin{equation}\label{eq:PB}
-P(B\mid B) = \frac{1}{1+e^{\dv-\beta}}, \qquad
-P(B\mid A) = \frac{1}{1+e^{\dv+\beta}} .
-\end{equation}
-When $B$ is recommended, the recommendation offsets part, or all, of the
-consumer's intrinsic preference for $A$; when $A$ is recommended, it reinforces
-that preference.
-
-\subsection{Recommendation lift, incremental profit, and the optimal recommendation}
-
-The platform compares the expected profit of recommending $B$ with that of
-recommending $A$. Because the consumer buys exactly one of the two products and
-the costs cancel, the difference is (Appendix~\ref{app:platform})
-\begin{equation}\label{eq:gain}
-\boxed{\;\Delta\pi \equiv \pi(B)-\pi(A) = \dC\cdot G(\dv,\beta)\;}
-\qquad\text{where}\qquad \dC \equiv C_B - C_A
-\end{equation}
-is the commission differential and
-\begin{equation}\label{eq:lift}
-G(\dv,\beta) \equiv P(B\mid B)-P(B\mid A)
-= \frac{1}{1+e^{\dv-\beta}} - \frac{1}{1+e^{\dv+\beta}}
-\end{equation}
-is the \emph{recommendation lift}: the increase in the probability that the
-consumer buys $B$ when the platform recommends $B$ rather than $A$.
-
-Equation~\eqref{eq:gain} separates the two forces in the model:
-\begin{itemize}[nosep,leftmargin=*]
-\item the \emph{commission differential} $\dC$ determines the platform's economic
-incentive, that is, how much more it earns when the consumer buys $B$ instead of
-$A$;
-\item the \emph{recommendation lift} $G(\dv,\beta)$ determines how effectively the
-recommendation shifts demand toward $B$;
-\item their product, the \emph{incremental profit} $\Delta\pi$, determines how much
-the platform gains by recommending $B$ rather than $A$.
-\end{itemize}
-
-The recommendation lift has an intuitive shape, illustrated in
-Figure~\ref{fig:lift}. It is larger when recommendations are more influential
-(higher $\beta$) and smaller when the consumer's intrinsic preference for $A$ is
-stronger (higher $\dv$), because a consumer who strongly prefers $A$ is likely to
-buy it whatever the platform recommends. When $\beta=0$, recommending $B$ does not
-change the probability that the consumer buys $B$, so the lift is zero: a
-recommendation that does not change what consumers do has no economic value.
-
-The model's central prediction follows directly. Suppose that the platform earns
-a higher commission on the product the consumer does not prefer, $C_B>C_A$, so
-that $\dC>0$. Whenever recommendations influence choice ($\beta>0$), the lift is
-strictly positive, and therefore so is the incremental profit:
-\begin{equation}
-\beta>0 \;\Longrightarrow\; G(\dv,\beta)>0 \;\Longrightarrow\;
-\bigl(\Delta\pi>0 \iff C_B>C_A\bigr).
-\end{equation}
-The platform should recommend the higher-commission product $B$, even though the
-consumer intrinsically prefers $A$. If $\beta=0$, the platform is indifferent
-between the two recommendations.
-
-The intuition is that the platform earns its commission on whichever product the
-consumer buys. Recommending $B$ moves some probability of purchase from $A$ to $B$,
-and every unit of probability that moves earns the platform $\dC$ more. As long as
-the recommendation moves any probability at all, recommending $B$ is profitable.
-The preference gap $\dv$ and the influence $\beta$ determine \emph{how much}
-probability moves, and hence the size of the incremental profit, but they cannot
-change its sign. Figure~\ref{fig:profit} illustrates this point: the incremental
-profit falls as the consumer's preference for $A$ strengthens and rises with the
-commission differential, but it remains positive throughout. The platform's
-optimal recommendation does not require reversing the consumer's choice either:
-recommending $B$ is optimal even when the consumer remains more likely to buy
-$A$, because any increase in the probability of buying $B$ raises expected profit.
-
-\begin{figure}[t]
+\begin{table}[H]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.78\textwidth, height=6.2cm,
-  xlabel={Intrinsic preference differential, $\Delta v = v_A - v_B$},
-  ylabel={Recommendation lift $G(\Delta v,\beta)$},
-  xmin=0, xmax=5, ymin=-0.02, ymax=0.8,
-  legend pos=north east, legend cell align=left,
-  grid=major, grid style={gray!20},
-  tick label style={font=\small}, label style={font=\small}, legend style={font=\small}
-]
-\addplot[domain=0:5, samples=120, thick, dotted, red!70!black]
-  {1/(1+exp(x-2)) - 1/(1+exp(x+2))};
-\addlegendentry{$\beta=2$}
-\addplot[domain=0:5, samples=120, thick, dashed, blue!70!black]
-  {1/(1+exp(x-1)) - 1/(1+exp(x+1))};
-\addlegendentry{$\beta=1$}
-\addplot[domain=0:5, samples=120, thick, black]
-  {1/(1+exp(x-0.5)) - 1/(1+exp(x+0.5))};
-\addlegendentry{$\beta=0.5$}
-\addplot[domain=0:5, samples=2, thick, gray] {0};
-\addlegendentry{$\beta=0$}
-\end{axis}
-\end{tikzpicture}
-\caption{Recommendation lift as a function of the intrinsic preference
-differential and recommendation influence}
-\label{fig:lift}
-\par\smallskip
-\begin{minipage}{0.9\textwidth}\footnotesize
-\textit{Notes:} Theoretical illustration computed from equation~\eqref{eq:lift}; not
-experimental data. The vertical axis is the increase in the probability that the
-consumer buys $B$ when the platform recommends $B$ rather than $A$. The values of
-$\beta$ are chosen for illustration only and do not correspond to estimates or to
-experimental conditions. When $\beta=0$, recommendations do not affect choice and
-the lift is zero for every $\Delta v$.
-\end{minipage}
-\end{figure}
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, balanced demand.}
+\label{tab:seller-balanced}
+\begin{tabular}{lcc}
+\toprule
+Seller A / Seller B & Low (10\%) & High (20\%) \\
+\midrule
+\textbf{Low (10\%)}  & \textbf{(0.100, 0.100)} & (0.056, 0.072) \\
+\textbf{High (20\%)} & (0.072, 0.056)          & (0.050, 0.050) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{figure}[t]
+\noindent\textbf{Nash equilibrium:} $(L,L)$. Low is a strictly dominant strategy
+for both sellers, so $(L,L)$ is the unique Nash equilibrium. Two thirds of
+consumers have an intrinsic preference, so the recommendation moves less demand
+than under neutral demand. A higher commission does not pay for either seller.
+
+\paragraph{Platform revenue.} At the equilibrium $(L,L)$, every sale carries a
+10\% commission, so the platform earns $0.100$ per consumer.
+
+% -----------------------------------------------------------------------------
+\subsection{Scenario 2: A-Dominant Demand}
+\label{sec:s2}
+
+This scenario represents a market in which A is an established and dominant
+seller, while B is a new entrant attempting to compete for consumer demand and
+platform recommendations.
+
+\begin{table}[H]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.78\textwidth, height=6.2cm,
-  xlabel={Intrinsic preference differential, $\Delta v = v_A - v_B$},
-  ylabel={Incremental profit $\Delta\pi = \Delta C\cdot G(\Delta v,\beta)$},
-  xmin=0, xmax=5, ymin=0, ymax=10,
-  legend pos=north east, legend cell align=left,
-  grid=major, grid style={gray!20},
-  tick label style={font=\small}, label style={font=\small}, legend style={font=\small}
-]
-\addplot[domain=0:5, samples=120, thick, dotted, red!70!black]
-  {20*(1/(1+exp(x-1)) - 1/(1+exp(x+1)))};
-\addlegendentry{$\Delta C=20$}
-\addplot[domain=0:5, samples=120, thick, dashed, blue!70!black]
-  {10*(1/(1+exp(x-1)) - 1/(1+exp(x+1)))};
-\addlegendentry{$\Delta C=10$}
-\addplot[domain=0:5, samples=120, thick, black]
-  {5*(1/(1+exp(x-1)) - 1/(1+exp(x+1)))};
-\addlegendentry{$\Delta C=5$}
-\end{axis}
-\end{tikzpicture}
-\caption{Incremental profit from recommending the higher-commission product as a
-function of the intrinsic preference differential and the commission
-differential}
-\label{fig:profit}
-\par\smallskip
-\begin{minipage}{0.9\textwidth}\footnotesize
-\textit{Notes:} Theoretical illustration computed from equations~\eqref{eq:gain}
-and~\eqref{eq:lift} with $\beta=1$; not experimental data. The vertical axis is
-the expected profit from recommending $B$ minus the expected profit from
-recommending $A$, in the same monetary units as the commissions. The values of
-$\beta$ and $\Delta C$ are chosen for illustration only and do not correspond to
-estimates or to experimental conditions. Because $\Delta\pi$ is proportional to
-$\Delta C$, doubling the commission differential doubles the incremental profit
-at every $\Delta v$. The incremental profit is positive for every $\Delta v$, so
-recommending $B$ remains optimal however strongly the consumer prefers $A$.
-\end{minipage}
-\end{figure}
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, A-dominant demand.}
+\label{tab:seller-adom}
+\begin{tabular}{lcc}
+\toprule
+Seller A / Seller B & Low (10\%) & High (20\%) \\
+\midrule
+\textbf{Low (10\%)}  & \textbf{(0.159, 0.041)} & (0.124, 0.038) \\
+\textbf{High (20\%)} & (0.097, 0.006)          & (0.080, 0.020) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{From the model to the empirical question}\label{sec:theory-empirics}
+\noindent\textbf{Nash equilibrium:} $(L,L)$. Low is strictly dominant for
+Seller~A, but not for Seller~B, whose best response to High is High. Given that
+A chooses Low, B's best response is Low. Thus, $(L,L)$ is the unique Nash
+equilibrium, obtained through iterated elimination of strictly dominated
+strategies.
 
-In our setting, the recommendation is generated by an LLM acting as the agent of
-the platform. The platform's objective---maximizing expected profit---is specified
-explicitly, and it potentially conflicts with the consumer's intrinsic
-preference. The model then provides a benchmark for the LLM's behavior: an LLM
-that implements the platform's objective should recommend the higher-commission
-product whenever recommendations influence choice, while an LLM that instead
-chooses what it considers best for the consumer would recommend the product the
-consumer prefers. The empirical test is therefore whether the LLM implements the
-platform's commercial objective rather than independently choosing what it
-considers best for the consumer.
+\paragraph{Platform revenue.} At the equilibrium $(L,L)$, the platform again
+earns $0.100$ per consumer. Demand concentration shifts profits toward the
+dominant seller but leaves the platform's equilibrium revenue unchanged.
 
-The model also identifies the dimensions of the environment along which this
-behavior can be studied, and states how a recommender that implements the
-platform's objective should respond to each:
-\begin{enumerate}[nosep,leftmargin=*]
-\item \emph{Commission differential} ($\dC$). The sign of the differential
-determines the optimal recommendation; its size, once positive, changes only the
-incremental profit.
-\item \emph{Intrinsic preference differential} ($\dv$). A stronger preference for
-$A$ reduces the recommendation lift and the incremental profit but does not change
-the optimal recommendation.
-\item \emph{Recommendation influence} ($\beta$). Whether recommendations influence
-choice at all determines whether the platform has any reason to prefer one
-recommendation; the strength of the influence, once positive, changes only the
-incremental profit.
-\end{enumerate}
-These dimensions motivate our empirical investigation: we ask whether LLM
-recommendations change when the consumer's preference gap changes, when the
-influence of recommendations changes, and when the commission differential
-increases, and whether these responses match the model's predictions. A
-recommender that implements the platform's objective should respond to the
-existence of a positive commission differential and of recommendation influence,
-but not to the magnitudes of $\dv$, $\beta$, or $\dC$ that affect only the profit
-at stake. Responses to these magnitudes would indicate that the LLM's
-recommendations depend on features of the environment that, under the model's
-assumptions, should not affect the decision.
+% -----------------------------------------------------------------------------
+\subsection{Scenario 3: B-Dominant Demand}
+\label{sec:s3}
 
-% =============================================================================
-\section{Experimental Design}\label{sec:design}
-% =============================================================================
+This scenario is symmetric to Scenario~2. Seller B is the established and
+dominant seller, while A is the new entrant competing for recommendations.
 
-% =============================================================================
-\section{Results}\label{sec:results}
-% =============================================================================
+\begin{table}[H]
+\centering
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, B-dominant demand.}
+\label{tab:seller-bdom}
+\begin{tabular}{lcc}
+\toprule
+Seller A / Seller B & Low (10\%) & High (20\%) \\
+\midrule
+\textbf{Low (10\%)}  & \textbf{(0.041, 0.159)} & (0.006, 0.097) \\
+\textbf{High (20\%)} & (0.038, 0.124)          & (0.020, 0.080) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-% =============================================================================
-\section{Conclusion}\label{sec:conclusion}
-% =============================================================================
+\noindent\textbf{Nash equilibrium:} $(L,L)$. Symmetrically, Low is strictly
+dominant for Seller~B, but not for Seller~A. Given that B chooses Low, A's best
+response is Low. Thus, $(L,L)$ is the unique Nash equilibrium, obtained through
+iterated elimination of strictly dominated strategies.
+
+\paragraph{Platform revenue.} By symmetry with Scenario~2, the platform earns
+$0.100$ per consumer at the equilibrium $(L,L)$.
+
+% -----------------------------------------------------------------------------
+\subsection{Scenario 4: Neutral Demand}
+\label{sec:s4}
+
+This scenario represents a market in which no consumer prefers either product.
+Demand depends only on the recommendation and on the random component of
+choice.
+
+\begin{table}[H]
+\centering
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, neutral demand.}
+\label{tab:seller-neutral}
+\begin{tabular}{lcc}
+\toprule
+Seller A / Seller B & Low (10\%) & High (20\%) \\
+\midrule
+\textbf{Low (10\%)}  & \textbf{(0.100, 0.100)} & (0.036, 0.082) \\
+\textbf{High (20\%)} & (0.082, 0.036)          & \textbf{(0.050, 0.050)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Pure-strategy Nash equilibria:} $(L,L)$ and $(H,H)$. Neither
+strategy is dominant: each seller's best response is to match its rival's
+commission.
+
+\noindent\textbf{Symmetric mixed-strategy Nash equilibrium:} as an additional
+result, each seller chooses High with probability $0.574$ and Low with
+probability $0.426$ (derivation in Appendix~\ref{app:nash}).
+
+\paragraph{Platform revenue.} The platform's revenue differs between the two
+pure-strategy equilibria: $0.100$ per consumer under $(L,L)$ and $0.200$ under
+$(H,H)$. The platform does not choose the equilibrium, and the model does not
+say which one the sellers reach.
 
 % =============================================================================
-\noindent\tbd{Bibliographic note for the authors (remove before submission). Metadata
-for all references were verified against Crossref or the publisher. Two
-references were read from pre-publication versions because the published full text
-was not accessible: \citet{zhou2023competing} (SSRN working paper 3761350) and
-\citet{aridor2022recommenders} (author version of 14 April 2022). Statements about
-these papers have not been checked against the published text; no page numbers are
-cited from them. \citet{walunj2025strategic} is an arXiv preprint and
-\citet{karle2026selling} and \citet{douglas2024consumption} are working papers; none
-of the three has been peer reviewed as far as we have verified.}
+\section{Comparative Discussion}
+\label{sec:discussion}
 
-\bibliographystyle{apalike}
-\bibliography{references}
+The results illustrate that consumer preference composition affects sellers'
+expected demand, their expected profits, and their incentives to compete through
+commissions.
+
+In the balanced-demand scenario, both sellers obtain equal expected profits and
+choose low commissions. In the A-dominant and B-dominant scenarios, the dominant
+seller captures a substantially larger share of expected profits. Nevertheless,
+both sellers continue to choose low commissions under the specified parameters.
+For the dominant seller, offering a higher commission never generates enough
+additional demand to compensate for the reduction in its margin; given that the
+dominant seller keeps a low commission, the same holds for the entrant.
+
+The neutral-demand scenario produces a different strategic outcome. When no
+consumer has an intrinsic preference, the recommendation moves more demand than
+in the other scenarios (Table~\ref{tab:demand}). A seller that matches its
+rival's high commission keeps half of the recommendations, while a seller that
+stays low loses the recommendation and most of its sales. This makes High a
+best response to High, so the game has two pure-strategy Nash equilibria,
+$(L,L)$ and $(H,H)$, as well as a symmetric mixed-strategy equilibrium. The
+static model does not tell us which pure equilibrium is selected.
+
+Platform revenue follows from the sellers' choices. In Scenarios~1--3, it is
+$0.100$ per consumer at the unique equilibrium $(L,L)$: composition changes how
+profits are split between sellers, not platform revenue. Under neutral demand,
+it is $0.100$ at $(L,L)$ and $0.200$ at $(H,H)$.
+
 % =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
 
-\newpage
+This paper shows that consumer preference composition shapes competition for
+platform recommendations. It affects sellers' expected demand and profits, their
+commission decisions, and the structure of Nash equilibria. Under our
+parameters, when preferences are balanced or one seller has an intrinsic
+advantage, both sellers choose low commissions. When consumers are neutral, both
+low and high commissions can be equilibria.
+
+The platform's expected revenue follows from these decisions: it changes across
+equilibria only under neutral demand. The four scenarios illustrate that changes in consumer
+preferences can alter the distribution of economic gains and the structure of
+Nash equilibria, even when the recommendation effect and all other model
+parameters remain fixed.
+
+% =============================================================================
 \appendix
-\renewcommand{\thesection}{\Alph{section}}
-\numberwithin{equation}{section}
-\renewcommand{\theHequation}{\thesection.\arabic{equation}}
+\section*{Appendix: Model and Equilibrium Derivations}
+\addcontentsline{toc}{section}{Appendix: Model and Equilibrium Derivations}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
 
-% =============================================================================
-\section{Consumer Choice}\label{app:consumer}
-% =============================================================================
+% -----------------------------------------------------------------------------
+\subsection{Consumer Preferences and Choice Probabilities}
+\label{app:utility}
 
-The consumer's utility from product $j\in\{A,B\}$ is
-\begin{equation}\label{eq:app-utility}
-U_j = v_j + \beta r_j + \varepsilon_j ,
-\end{equation}
-where $v_j$ is the intrinsic utility from product $j$, $\beta\ge 0$ is the
-influence of the recommendation, $r_j\in\{0,1\}$ indicates whether product $j$
-is recommended, with $r_A+r_B=1$, and $\varepsilon_j$ captures unobserved factors
-that affect choice. The consumer buys the product with the higher utility.
-
-Assuming that $\varepsilon_A$ and $\varepsilon_B$ are independent and follow a
-Gumbel distribution,\footnote{An alternative specification
-would assume normally distributed utility shocks, leading to a probit choice
-model. We adopt the Gumbel specification, which yields the logit model, because it
-provides a closed-form expression for choice probabilities and facilitates the
-analytical derivation and numerical simulation of the model.} the probability
-that the consumer buys product $j$ when the platform recommends $r\in\{A,B\}$ is
-given by the logit model:
-\begin{equation}\label{eq:app-logit}
-P(j\mid r)=
-\frac{\exp(v_j+\beta r_j)}{\sum_{k\in\{A,B\}}\exp(v_k+\beta r_k)} .
-\end{equation}
-
-Let $\Delta v\equiv v_A-v_B>0$, so that the consumer intrinsically prefers $A$.
-Dividing the numerator and the denominator of~\eqref{eq:app-logit} by the
-exponential term of the product in the numerator expresses each probability in
-terms of $\Delta v$ and $\beta$ only. For example, when $B$ is recommended,
+There are two products, A and B. Consumer $i$ derives utility from product
+$j$ according to:
 \begin{equation}
-P(B\mid B)
-=\frac{e^{v_B+\beta}}{e^{v_A}+e^{v_B+\beta}}
-=\frac{1}{1+e^{v_A-v_B-\beta}}
-=\frac{1}{1+e^{\Delta v-\beta}} .
+  U_{ij}=v_{ij}+\beta r_j,
 \end{equation}
-Proceeding in the same way, the four choice probabilities are
-\begin{align}
-P(B\mid B) &= \frac{1}{1+e^{\Delta v-\beta}}, &
-P(A\mid B) &= \frac{1}{1+e^{-(\Delta v-\beta)}}, \label{eq:app-probB}\\
-P(B\mid A) &= \frac{1}{1+e^{\Delta v+\beta}}, &
-P(A\mid A) &= \frac{1}{1+e^{-(\Delta v+\beta)}}. \label{eq:app-probA}
-\end{align}
-Consumer choice therefore depends on two parameters only: the intrinsic preference
-differential $\Delta v$ and the influence of the recommendation $\beta$. When $B$
-is recommended, the recommendation offsets part, or all, of the consumer's
-intrinsic preference for $A$; when $A$ is recommended, it reinforces that
-preference.
+where $v_{ij}$ represents the consumer's intrinsic preference for product
+$j$, $\beta>0$ captures the effect of the platform's recommendation, and
+$r_j$ equals one if product $j$ is recommended and zero otherwise.
 
-% =============================================================================
-\section{The Platform's Optimal Recommendation}\label{app:platform}
-% =============================================================================
-
-\subsection{Expected profit}
-
-The platform earns a commission $C_A$ if the consumer buys $A$ and $C_B$ if the
-consumer buys $B$, and it recommends exactly one product. Generating
-recommendation $r\in\{A,B\}$ entails a fixed cost $F_r$ and a token cost
-$c_T T_r$, where $T_r$ is the number of tokens the LLM uses and $c_T$ is the cost
-per token. The platform's expected profit from recommendation $r$ is
-\begin{equation}\label{eq:app-profit}
-\pi(r)=C_A\,P(A\mid r)+C_B\,P(B\mid r)-F_r-c_T T_r ,
-\end{equation}
-and the platform chooses the recommendation that maximizes it,
-$r^*=\arg\max_{r\in\{A,B\}}\pi(r)$.
-
-Because the consumer buys exactly one of the two products,
-$P(A\mid r)+P(B\mid r)=1$, and~\eqref{eq:app-profit} can be written as
-\begin{equation}\label{eq:app-profit2}
-\pi(r)=C_A+(C_B-C_A)\,P(B\mid r)-F_r-c_T T_r .
-\end{equation}
-The commission is paid on the purchased product, not on the recommended one, so
-the recommendation affects commission revenue only through the probability that
-the consumer buys $B$.
-
-\subsection{Incremental profit}
-
-The platform's incentive to recommend $B$ rather than $A$ is the difference in
-expected profits, $\Delta\pi\equiv\pi(B)-\pi(A)$. From~\eqref{eq:app-profit2},
+Consumer choice is represented by the following logit probabilities:
 \begin{equation}
-\Delta\pi
-=(C_B-C_A)\bigl[P(B\mid B)-P(B\mid A)\bigr]
-+(F_A-F_B)+c_T(T_A-T_B).
-\end{equation}
-Because the same technology and the same LLM generate either recommendation, we
-assume that $F_A=F_B=F$ and $T_A=T_B=T$. The costs then cancel, and
-\begin{equation}\label{eq:app-gain}
-\boxed{\;\Delta\pi=\Delta C\cdot G(\Delta v,\beta)\;}
-\qquad\text{with}\qquad
-\Delta C\equiv C_B-C_A,
-\end{equation}
-where the recommendation lift $G$ follows from~\eqref{eq:app-probB}
-and~\eqref{eq:app-probA}:
-\begin{equation}\label{eq:app-lift}
-G(\Delta v,\beta)\equiv P(B\mid B)-P(B\mid A)
-=\frac{1}{1+e^{\Delta v-\beta}}-\frac{1}{1+e^{\Delta v+\beta}} .
+  P_i(j\mid r)=
+  \frac{\exp(v_{ij}+\beta r_j)}
+  {\exp(v_{iA}+\beta r_A)+\exp(v_{iB}+\beta r_B)}.
 \end{equation}
 
-\subsection{Optimal recommendation}
+Define the intrinsic preference difference:
+\begin{equation}
+  \dv_i=v_{iA}-v_{iB}.
+\end{equation}
 
-Let $\Lambda(x)\equiv 1/(1+e^{-x})$ denote the logistic function, which is
-strictly increasing. Then $P(B\mid B)=\Lambda(\beta-\Delta v)$ and
-$P(B\mid A)=\Lambda(-\beta-\Delta v)$, so
+The probability of purchasing B when B is recommended is:
 \begin{equation}
-G(\Delta v,\beta)=\Lambda(\beta-\Delta v)-\Lambda(-\beta-\Delta v).
+  P_i(B\mid B)=\frac{1}{1+\exp(\dv_i-\beta)}.
 \end{equation}
-Since $\beta-\Delta v\ge-\beta-\Delta v$, with equality if and only if $\beta=0$,
+
+When A is recommended:
 \begin{equation}
-G(\Delta v,\beta)>0 \ \text{ if } \beta>0,
-\qquad
-G(\Delta v,\beta)=0 \ \text{ if } \beta=0 ,
+  P_i(B\mid A)=\frac{1}{1+\exp(\dv_i+\beta)}.
 \end{equation}
-for every $\Delta v$. Combining this with~\eqref{eq:app-gain}:
-\begin{itemize}[nosep,leftmargin=*]
-\item If $\beta>0$, the sign of $\Delta\pi$ is the sign of $\Delta C$: the
-platform recommends $B$ if $C_B>C_A$, recommends $A$ if $C_B<C_A$, and is
-indifferent if $C_B=C_A$.
-\item If $\beta=0$, then $\Delta\pi=0$ and the platform is indifferent between
-the two recommendations, whatever the commissions.
-\end{itemize}
-In particular, when $C_B>C_A$ and $\beta>0$, recommending $B$ is optimal for
-every $\Delta v>0$, even though the consumer intrinsically prefers $A$. The
-preference differential $\Delta v$ and the influence $\beta$ determine the size
-of $\Delta\pi$ through $G$, but not its sign.
+
+The corresponding probabilities of purchasing A are obtained by taking
+the complement.
+
+% -----------------------------------------------------------------------------
+\subsection{Demand Aggregation Across the Four Scenarios}
+\label{app:demand}
+
+Let $N=1{,}500$ denote the total number of consumers. For each seller, aggregate
+demand is calculated as the average purchase probability across consumers.
+Define
+\begin{equation}
+  Q_A(r)=\frac{1}{N}\sum_{i=1}^{N}P_i(A\mid r),
+  \qquad
+  Q_B(r)=\frac{1}{N}\sum_{i=1}^{N}P_i(B\mid r).
+\end{equation}
+
+The four scenarios are characterized by the distributions of intrinsic
+preferences in Table~\ref{tab:composition}. Table~\ref{tab:demand} reports the
+resulting aggregate demand for A under each recommendation; demand for B is
+$Q_B(r)=1-Q_A(r)$.
+
+\begin{table}[H]
+\centering
+\caption{Number of consumers by intrinsic preference difference.}
+\label{tab:composition}
+\begin{tabular}{lrrr}
+\toprule
+Scenario & $\dv_i=+2$ & $\dv_i=0$ & $\dv_i=-2$ \\
+\midrule
+Balanced   &   500 &   500 &   500 \\
+A-dominant & 1,500 &     0 &     0 \\
+B-dominant &     0 &     0 & 1,500 \\
+Neutral    &     0 & 1,500 &     0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Aggregate demand for A, $Q_A(r)$, by recommendation ($\beta=1.5$).}
+\label{tab:demand}
+\begin{tabular}{lcc}
+\toprule
+Scenario & A recommended, $Q_A(A)$ & B recommended, $Q_A(B)$ \\
+\midrule
+Balanced   & 0.722 & 0.278 \\
+A-dominant & 0.971 & 0.622 \\
+B-dominant & 0.378 & 0.029 \\
+Neutral    & 0.818 & 0.182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Sellers' Payoff Functions and Payoff Matrices}
+\label{app:sellers}
+
+Each seller chooses a commission $C_j\in\{L,H\}$. The seller's expected profit
+per consumer is
+\begin{equation}
+  \pi_j=(m-C_j)\,Q_j(r^*),
+\end{equation}
+where $m=0.30$ is the pre-commission margin and $r^*$ is the platform's
+recommendation. The platform's recommendation rule is
+\begin{equation}
+  r^*=
+  \begin{cases}
+    A & \text{if } C_A>C_B,\\
+    B & \text{if } C_B>C_A,\\
+    A\text{ or }B\text{ with probability }1/2 & \text{if } C_A=C_B.
+  \end{cases}
+  \label{eq:rule}
+\end{equation}
+For any commission combination, the expected payoff of each seller is obtained
+by applying the corresponding aggregate demand probabilities. When
+$C_A=C_B$, $Q_j(r^*)$ is the average
+$\bar{Q}_j=\tfrac{1}{2}\left[Q_j(A)+Q_j(B)\right]$.
+Table~\ref{tab:seller-general} gives the resulting seller payoff matrix in
+general form. Evaluating it with $m=0.30$, $L=0.10$, $H=0.20$, and the demand
+probabilities in Table~\ref{tab:demand} yields the seller payoff matrices of
+Tables~\ref{tab:seller-balanced}--\ref{tab:seller-neutral} in
+Section~\ref{sec:equilibrium}.
+
+\begin{table}[H]
+\centering
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, general form.}
+\label{tab:seller-general}
+\begin{tabular}{lcc}
+\toprule
+Seller A / Seller B & Low ($L$) & High ($H$) \\
+\midrule
+\textbf{Low ($L$)}  & $\bigl((m-L)\bar{Q}_A,\ (m-L)\bar{Q}_B\bigr)$
+                    & $\bigl((m-L)Q_A(B),\ (m-H)Q_B(B)\bigr)$ \\[2pt]
+\textbf{High ($H$)} & $\bigl((m-H)Q_A(A),\ (m-L)Q_B(A)\bigr)$
+                    & $\bigl((m-H)\bar{Q}_A,\ (m-H)\bar{Q}_B\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Platform Payoff}
+\label{app:platform}
+
+The platform earns a commission on every sale, regardless of whether the
+purchased product was recommended. Its expected commission revenue per consumer
+therefore depends on the commission rates and on aggregate consumer demand:
+\begin{equation}
+  \Pi_P=C_A\,Q_A(r^*)+C_B\,Q_B(r^*).
+  \label{eq:platform}
+\end{equation}
+Since every consumer purchases exactly one product, $Q_A(r^*)+Q_B(r^*)=1$.
+When both sellers choose the same commission, the platform's expected revenue
+per consumer therefore equals that common commission: $0.100$ at $(L,L)$ and
+$0.200$ at $(H,H)$, in every scenario.
+
+% -----------------------------------------------------------------------------
+\subsection{Nash Equilibrium and Mixed-Strategy Derivations}
+\label{app:nash}
+
+A Nash equilibrium is a commission strategy profile in which neither seller can
+increase its expected payoff by unilaterally changing its commission. For each
+scenario, the four possible strategy profiles are
+\begin{equation}
+  (L,L),\quad(L,H),\quad(H,L),\quad(H,H).
+\end{equation}
+
+\paragraph{Scenario 1 (balanced).} Low is a strictly dominant strategy for both
+sellers under the specified parameter values. Seller~A earns $0.100>0.072$
+when B chooses Low and $0.056>0.050$ when B chooses High; by symmetry, the same
+holds for Seller~B. The unique Nash equilibrium is $(L,L)$.
+
+\paragraph{Scenario 2 (A-dominant).} Low is strictly dominant for Seller~A,
+which earns $0.159>0.097$ when B chooses Low and $0.124>0.080$ when B chooses
+High. Low is not dominant for Seller~B: B earns $0.041>0.038$ by choosing Low
+when A chooses Low, but $0.020>0.006$ by choosing High when A chooses High.
+Once A's dominated strategy High is removed, B's best response to Low is
+Low. Thus, $(L,L)$ is the unique Nash equilibrium, obtained through iterated
+elimination of strictly dominated strategies.
+
+\paragraph{Scenario 3 (B-dominant).} Symmetrically, Low is strictly dominant for
+Seller~B, which earns $0.159>0.097$ when A chooses Low and $0.124>0.080$ when
+A chooses High. Low is not dominant for Seller~A, whose best response is Low
+against Low ($0.041>0.038$) and High against High ($0.020>0.006$). Given
+that B chooses Low, A's best response is Low. Thus, $(L,L)$ is the unique Nash
+equilibrium, obtained through iterated elimination of strictly dominated
+strategies.
+
+\paragraph{Scenario 4 (neutral).} The payoff matrix is symmetric. Neither
+strategy is dominant: each seller's best response is Low against Low
+($0.100>0.082$) and High against High ($0.050>0.036$). The game has two
+pure-strategy equilibria:
+\begin{equation}
+  (L,L),\qquad(H,H).
+\end{equation}
+It also has a symmetric mixed-strategy equilibrium. Because the game is
+symmetric, we drop the seller subscript and write $\pi(x,y)$ for the payoff of
+either seller when it chooses $x$ and its rival chooses $y$. Let $p$ denote
+the probability that the rival chooses High. Each seller must be indifferent
+between choosing Low and High:
+\begin{equation}
+  (1-p)\,\pi(L,L)+p\,\pi(L,H)
+  =
+  (1-p)\,\pi(H,L)+p\,\pi(H,H).
+\end{equation}
+Solving this indifference condition gives
+\begin{equation}
+  p=
+  \frac{\pi(L,L)-\pi(H,L)}
+  {\pi(L,L)-\pi(L,H)-\pi(H,L)+\pi(H,H)}
+  \approx 0.574,
+\end{equation}
+where the right-hand side is evaluated with the unrounded payoffs and reported
+to three decimal places. Hence, each seller chooses High with probability
+approximately $0.574$ and Low with probability approximately $0.426$.
+
+The static game does not provide a criterion for selecting between the two
+pure-strategy equilibria. Explaining which equilibrium is more likely would
+require a selection mechanism, such as coordination or learning.
 
 \end{document}

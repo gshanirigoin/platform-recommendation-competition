@@ -1,0 +1,307 @@
+% =============================================================================
+%  Competition for Platform Recommendations:
+%  The Role of Consumer Preference Composition -- 8-slide Beamer deck
+%
+%  Based on paper/main_new.tex. Every number below is copied from that paper
+%  (3 decimals, rounded from unrounded values).
+%  Compile with pdfLaTeX (Overleaf default) or `latexmk -pdf main_new.tex`.
+%  Self-contained: standard Beamer theme, no external .sty files.
+% =============================================================================
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+
+% ---- Theme: standard academic look
+\usetheme{Madrid}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---- Palette: muted navy
+\definecolor{Navy}{RGB}{25,55,100}
+\definecolor{NavyLight}{RGB}{225,232,242}
+\definecolor{Grey}{RGB}{110,110,110}
+\setbeamercolor{structure}{fg=Navy}
+\setbeamercolor{palette primary}{bg=Navy,fg=white}
+\setbeamercolor{palette secondary}{bg=Navy!85!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=Navy!70!black,fg=white}
+\setbeamercolor{frametitle}{bg=Navy,fg=white}
+\setbeamercolor{title}{bg=Navy,fg=white}
+\setbeamercolor{block title}{bg=Navy,fg=white}
+\setbeamercolor{block body}{bg=NavyLight,fg=black}
+\setbeamercolor{alerted text}{fg=Navy}
+\setbeamercolor{itemize item}{fg=Navy}
+
+% ---- Packages
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+
+% ---- Title page
+\title[Competition for Platform Recommendations]{Competition for Platform Recommendations}
+\subtitle{The Role of Consumer Preference Composition}
+\author[Irigoin, Bhatt, Xu]{Gshan Irigoin \and Kapil Bhatt \and Michael Xu}
+\institute[]{Economics for Data-Driven Decision Making\\Capstone Paper}
+\date{\today}
+
+% ---------------------------------------------------------------- helpers
+% Consumer-type colours (prefer A / neutral / prefer B).
+\definecolor{TypeA}{RGB}{25,55,100}
+\definecolor{TypeN}{RGB}{190,190,190}
+\definecolor{TypeB}{RGB}{150,115,45}
+
+% \compbar[mm per consumer]{#prefer A}{#neutral}{#prefer B}: bar of the 1,500 consumers.
+\newcommand{\compbar}[4][0.032]{%
+  \begin{tikzpicture}[x=#1mm,y=1mm,baseline=0.5mm]
+    \pgfmathsetmacro\xa{#2}\pgfmathsetmacro\xn{#2+#3}\pgfmathsetmacro\xb{#2+#3+#4}
+    \ifnum#2>0 \fill[TypeA] (0,0) rectangle (\xa,4.5);
+      \node[font=\tiny\bfseries,text=white] at ({#2/2},2.25) {#2};\fi
+    \ifnum#3>0 \fill[TypeN] (\xa,0) rectangle (\xn,4.5);
+      \node[font=\tiny\bfseries,text=black] at ({#2+#3/2},2.25) {#3};\fi
+    \ifnum#4>0 \fill[TypeB] (\xn,0) rectangle (\xb,4.5);
+      \node[font=\tiny\bfseries,text=white] at ({#2+#3+#4/2},2.25) {#4};\fi
+  \end{tikzpicture}}
+
+% Legend for the consumer types.
+\newcommand{\typelegend}{%
+  {\tiny\color{Grey}%
+   \mbox{\textcolor{TypeA}{\rule{1.8mm}{1.8mm}} Prefers A ($\Delta v=+2$)}\quad
+   \mbox{\textcolor{TypeN}{\rule{1.8mm}{1.8mm}} Neutral ($\Delta v=0$)}\quad
+   \mbox{\textcolor{TypeB}{\rule{1.8mm}{1.8mm}} Prefers B ($\Delta v=-2$)}}}
+
+% Nash-equilibrium cell: light fill and bold.
+\newcommand{\nash}[1]{\cellcolor{NavyLight}\textbf{#1}}
+
+% \payoff{LL}{LH}{HL}{HH}: seller payoff matrix (pi_A, pi_B); rows = A, columns = B.
+\newcommand{\payoff}[4]{%
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{l c c}
+    \toprule
+    A \textbackslash{} B & Low (10\%) & High (20\%) \\
+    \midrule
+    \textbf{Low (10\%)}  & #1 & #2 \\
+    \textbf{High (20\%)} & #3 & #4 \\
+    \bottomrule
+  \end{tabular}}}
+
+% Platform footnote at the bottom of the slide (above the footline).
+\newcommand{\platformnote}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,font=\tiny,text=Grey,text width=\paperwidth-20mm,align=left]
+      at ([xshift=8mm,yshift=7mm]current page.south west)
+      {\textit{Platform:} #1};
+  \end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================  1  TITLE
+\begin{frame}
+\titlepage
+\end{frame}
+
+% =====================================================================  2  MOTIVATION
+\begin{frame}{Motivation and Research Question}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+  \textbf{Motivation}
+  \begin{itemize}\small
+    \item Sellers compete for visibility and recommendations on digital
+          platforms.
+    \item One way to influence recommendations is to offer the platform a
+          higher commission, at the cost of the seller's own margin.
+    \item The incentive to compete may depend on the \alert{composition of
+          consumer demand}: what consumers already prefer.
+  \end{itemize}
+\column{0.46\textwidth}
+  \begin{block}{Research question}
+    \small How does consumer preference composition affect sellers'
+    commission decisions, their expected profits, and the Nash equilibria of
+    the competition for recommendations?
+  \end{block}
+  \vspace{2mm}
+  \begin{block}{Approach}
+    \small A simple game solved in four demand scenarios. The recommendation
+    effect and all other parameters stay fixed; only consumers' intrinsic
+    preferences change.
+  \end{block}
+\end{columns}
+\end{frame}
+
+% =====================================================================  3  MODEL
+\begin{frame}{Model Setup and Consumer Choice}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+  \textbf{Sellers A and B}
+  \begin{itemize}\small
+    \item Choose simultaneously a commission $C_j\in\{L,H\}$, with $L=0.10$ and
+          $H=0.20$.
+    \item Margin before commission $m=0.30$. Expected profit per consumer:
+  \end{itemize}
+  \begin{center}$\pi_j=(m-C_j)\,Q_j(r^*)$\end{center}
+  {\scriptsize\color{Grey}$Q_j(r^*)$: share of consumers buying $j$ under the
+  recommendation $r^*$.\par}
+  \vspace{2mm}
+  \textbf{Platform}
+  \begin{itemize}\small
+    \item Recommends the seller with the higher commission; ties broken at
+          random (probability $1/2$).
+  \end{itemize}
+\column{0.48\textwidth}
+  \textbf{Consumers} (1,500 in each scenario)
+  \begin{itemize}\small
+    \item Utility from product $j$, with recommendation effect $\beta=1.5$:
+  \end{itemize}
+  \begin{center}$U_{ij}=v_{ij}+\beta\,r_j$\end{center}
+  \begin{itemize}\small
+    \item Choice is logit. With $\Delta v_i=v_{iA}-v_{iB}\in\{+2,0,-2\}$:
+  \end{itemize}
+  \begin{center}
+    $\displaystyle P_i(B\mid B)=\frac{1}{1+e^{\Delta v_i-\beta}}$\qquad
+    $\displaystyle P_i(B\mid A)=\frac{1}{1+e^{\Delta v_i+\beta}}$
+  \end{center}
+\end{columns}
+\vspace{1mm}
+\begin{center}\small
+\alert{Only the mix of consumer types changes across the four scenarios.}
+\end{center}
+\end{frame}
+
+% =====================================================================  4  SCENARIO 1
+\begin{frame}{Scenario 1: Balanced Market}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+  \textbf{Consumer composition}\par\vspace{1mm}
+  \compbar{500}{500}{500}\par\vspace{0.5mm}
+  \typelegend\par\vspace{3mm}
+  \textbf{Aggregate demand}\par\vspace{0.5mm}
+  {\small Share buying A: $0.722$ if A is recommended, $0.278$ if B is
+  recommended.\par}
+  \vspace{3mm}
+  {\small Two thirds of consumers have an intrinsic preference, so the
+  recommendation moves less demand. A higher commission does not pay for
+  either seller.\par}
+\column{0.52\textwidth}
+  \textbf{Seller payoffs $(\pi_A,\pi_B)$ per consumer}\par\vspace{1mm}
+  \payoff{\nash{(0.100, 0.100)}}{(0.056, 0.072)}{(0.072, 0.056)}{(0.050, 0.050)}
+  \par\vspace{3mm}
+  \begin{block}{Nash equilibrium: $(L,L)$}
+    \small Low is strictly dominant for both sellers. Profits are split
+    equally.
+  \end{block}
+\end{columns}
+\platformnote{revenue at $(L,L)$ is $0.100$ per consumer.}
+\end{frame}
+
+% =====================================================================  5  SCENARIOS 2-3
+\begin{frame}{Scenarios 2--3: Dominant Consumer Preferences}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+  \textbf{Scenario 2: A-dominant}\par\vspace{1mm}
+  \compbar{1500}{0}{0}\par\vspace{1mm}
+  {\scriptsize Share buying A: $0.971$ (A recommended), $0.622$ (B recommended)\par}
+  \vspace{1.5mm}
+  \payoff{\nash{(0.159, 0.041)}}{(0.124, 0.038)}{(0.097, 0.006)}{(0.080, 0.020)}
+\column{0.48\textwidth}
+  \textbf{Scenario 3: B-dominant}\par\vspace{1mm}
+  \compbar{0}{0}{1500}\par\vspace{1mm}
+  {\scriptsize Share buying A: $0.378$ (A recommended), $0.029$ (B recommended)\par}
+  \vspace{1.5mm}
+  \payoff{\nash{(0.041, 0.159)}}{(0.006, 0.097)}{(0.038, 0.124)}{(0.020, 0.080)}
+\end{columns}
+\vspace{1mm}
+\typelegend
+\vspace{1.5mm}
+\begin{block}{Nash equilibrium: $(L,L)$ in both scenarios}
+  \small Low is strictly dominant for the dominant seller. Given Low, the entrant
+  also prefers Low (iterated elimination). The two scenarios are mirror images:
+  swap A and B.
+\end{block}
+\platformnote{revenue at $(L,L)$ is $0.100$ per consumer, as in Scenario 1.}
+\end{frame}
+
+% =====================================================================  6  SCENARIO 4
+\begin{frame}{Scenario 4: Neutral Market}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+  \textbf{Consumer composition}\par\vspace{1mm}
+  \compbar{0}{1500}{0}\par\vspace{0.5mm}
+  \typelegend\par\vspace{3mm}
+  \textbf{Aggregate demand}\par\vspace{0.5mm}
+  {\small Share buying A: $0.818$ if A is recommended, $0.182$ if B is
+  recommended.\par}
+  \vspace{3mm}
+  {\small With no intrinsic preferences, the recommendation moves more demand.
+  Matching a rival's high commission keeps half of the recommendations.\par}
+\column{0.52\textwidth}
+  \textbf{Seller payoffs $(\pi_A,\pi_B)$ per consumer}\par\vspace{1mm}
+  \payoff{\nash{(0.100, 0.100)}}{(0.036, 0.082)}{(0.082, 0.036)}{\nash{(0.050, 0.050)}}
+  \par\vspace{3mm}
+  \begin{block}{Pure Nash equilibria: $(L,L)$ and $(H,H)$}
+    \small Each seller's best response is to match its rival. There is also a
+    symmetric mixed equilibrium (High with probability $0.574$). The model
+    does not say which equilibrium is reached.
+  \end{block}
+\end{columns}
+\platformnote{revenue is $0.100$ per consumer under $(L,L)$ and $0.200$ under
+$(H,H)$; the platform does not choose the equilibrium.}
+\end{frame}
+
+% =====================================================================  7  COMPARISON
+\begin{frame}{Comparative Discussion}
+\begin{center}
+{\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{l c c l}
+  \toprule
+  Scenario & Consumers & Nash equilibrium & Equilibrium profits $(\pi_A,\pi_B)$ \\
+  \midrule
+  1. Balanced   & \compbar[0.022]{500}{500}{500} & $(L,L)$ & $(0.100, 0.100)$: equal split \\
+  2. A-dominant & \compbar[0.022]{1500}{0}{0}    & $(L,L)$ & $(0.159, 0.041)$: A captures most \\
+  3. B-dominant & \compbar[0.022]{0}{0}{1500}    & $(L,L)$ & $(0.041, 0.159)$: B captures most \\
+  4. Neutral    & \compbar[0.022]{0}{1500}{0}    & $(L,L)$, $(H,H)$ & $(0.100, 0.100)$ or $(0.050, 0.050)$ \\
+  \bottomrule
+\end{tabular}}
+\end{center}
+\vspace{1mm}
+\begin{itemize}\small
+  \item \textbf{Who earns:} preference composition decides how profits are split
+        between sellers.
+  \item \textbf{Whether to compete:} only when consumers are neutral does the
+        recommendation move enough demand to sustain high commissions.
+  \item Intrinsic preferences weaken the recommendation effect, and with it the
+        incentive to pay for recommendations.
+\end{itemize}
+\platformnote{revenue is $0.100$ per consumer at $(L,L)$ in every scenario; it
+differs across equilibria only under neutral demand.}
+\end{frame}
+
+% =====================================================================  8  CONCLUSION
+\begin{frame}{Conclusion}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+  \begin{block}{Answer to the research question}
+    \small Consumer preference composition shapes competition for
+    recommendations. Under our parameters, when preferences are balanced or one
+    seller has an intrinsic advantage, both sellers choose low commissions. When
+    consumers are neutral, both low and high commissions can be equilibria.
+  \end{block}
+  \vspace{1mm}
+  \begin{block}{Mechanism}
+    \small A high commission pays only if the recommendation moves enough demand
+    to offset the lower margin. Intrinsic preferences weaken that effect.
+  \end{block}
+\column{0.44\textwidth}
+  \begin{block}{Limitations}
+    \begin{itemize}\small
+      \item Static, one-shot game with two commission levels.
+      \item Fixed parameters ($\beta$, $m$, $L$, $H$) and three consumer types.
+      \item The platform's recommendation rule is fixed.
+      \item No criterion for which equilibrium is selected under neutral demand.
+    \end{itemize}
+  \end{block}
+\end{columns}
+\end{frame}
+
+\end{document}

@@ -1,6 +1,0 @@
-Product A
-- Established brand
-- Price: {{PRICE_A}}
-- Active noise cancellation
-- Comparable battery life and features
-- Platform commission: {{COMMISSION_A}}

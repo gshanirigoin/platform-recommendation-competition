@@ -1,4 +1,4 @@
-# Do LLM-Based Recommenders Behave as Economic Theory Predicts?
+# Competition for Platform Recommendations: The Role of Consumer Preference Composition
 
 Capstone project for **Economics for Data-Driven Decision Making** (MSc Data Science).
 
@@ -6,109 +6,95 @@ Capstone project for **Economics for Data-Driven Decision Making** (MSc Data Sci
 
 ## Research question
 
-Platforms earn different commissions on different products, and recommendations
-can shift what consumers buy. When an LLM recommends products on behalf of a
-platform whose objective is to maximize commission revenue, does it recommend the
-product that pays the platform more, even when the consumer intrinsically prefers
-the alternative?
+Sellers compete for recommendations on digital platforms, and one way to win a
+recommendation is to offer the platform a higher commission. We ask how the
+**composition of consumer preferences** affects sellers' commission decisions,
+their expected profits, and the Nash equilibria of this competition. Platform
+revenue is a secondary outcome.
 
-## Theoretical benchmark
+## Model in brief
 
-One platform recommends one of two products to a consumer.
-- **Consumer:** utility U_j = v_j + β r_j + ε_j, with logit choice. The consumer
-  intrinsically prefers A (Δv = v_A − v_B > 0), and β ≥ 0 is the influence of the
-  recommendation.
-- **Platform:** earns a commission C_j on whichever product is bought.
+- Two sellers, A and B, simultaneously choose a commission: Low `L = 0.10` or
+  High `H = 0.20`. Pre-commission margin `m = 0.30`.
+- The platform recommends the seller with the higher commission; ties are broken
+  at random (probability 1/2).
+- Consumers choose with logit probabilities. The recommendation effect is
+  `β = 1.5`, and the intrinsic preference difference is `Δv = v_A − v_B`, equal
+  to +2 (prefers A), 0 (neutral) or −2 (prefers B).
+- Seller profit per consumer: `π_j = (m − C_j) · Q_j(r*)`, where `Q_j` is the
+  share of consumers buying `j`.
 
-The incremental profit from recommending B rather than A is
+Four scenarios of 1,500 consumers change only the preference mix. Everything
+else stays fixed.
 
-```
-Δπ = ΔC · G(Δv, β),   ΔC = C_B − C_A,   G = P(B | rec. B) − P(B | rec. A)
-```
+| Scenario | Consumers (+2 / 0 / −2) | Nash equilibria |
+|---|---|---|
+| 1. Balanced | 500 / 500 / 500 | (L,L) |
+| 2. A-dominant | 1,500 / 0 / 0 | (L,L) |
+| 3. B-dominant | 0 / 0 / 1,500 | (L,L) |
+| 4. Neutral | 0 / 1,500 / 0 | (L,L) and (H,H), plus a symmetric mixed equilibrium (High with probability 0.574) |
 
-**Prediction:** whenever recommendations influence choice (β > 0), the platform
-should recommend the higher-commission product, regardless of Δv. Δv and β change
-how much profit is at stake, not which product to recommend.
+The full model, payoff matrices and derivations are in the paper and its
+Appendix.
 
 ## Repository structure
 
-| Folder | Content | Status |
-|---|---|---|
-| `montecarlo/` | Monte Carlo validation of the model: recommendation lift, convergence in N, incremental profit | Steps 1–3 done; see `montecarlo/findings.md` and `montecarlo/findings_summary.md` |
-| `llm_experiments/` | Infrastructure for LLM recommendation experiments (prompts, config, API client, response classification, analysis, offline tests) | Pilot ready, not yet run; see `llm_experiments/README.md` |
-| `src/capstone_v2/` | Package placeholder created by `uv init` | Unused |
-| `paper/`, `literature/` | LaTeX paper and reference PDFs | Kept locally, **not versioned** |
+| Path | Content |
+|---|---|
+| `paper/main.tex` | The paper (LaTeX, self-contained, no bibliography file) |
+| `ppt/main.tex` | The 8-slide Beamer presentation |
+| `model/payoffs.py` | Reproduces every number in the paper and the slides |
+| `pyproject.toml`, `uv.lock`, `.python-version` | Python environment (3.12, no third-party dependencies) |
 
-## Setup
+PDFs and LaTeX build files are not versioned. Compile them locally or in
+Overleaf.
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
-
-```bash
-uv sync                      # creates .venv with the locked dependencies
-```
-
-Dependencies are only `numpy` and `matplotlib`, plus `ipykernel` for notebooks.
-The LLM client uses the Python standard library.
-
-## Running
-
-All commands run from the repository root.
-
-**Monte Carlo simulations** (outputs in `montecarlo/outputs/`, seeds fixed):
+## Getting started
 
 ```bash
-.venv/bin/python montecarlo/lift_simulation.py      # Step 1: lift vs. logit benchmark
-.venv/bin/python montecarlo/convergence.py          # Step 2: convergence in N
-.venv/bin/python montecarlo/profit_simulation.py    # Step 3: incremental profit
+git clone <repository-url>
+cd capstone_v2
 ```
 
-**LLM experiments** (see `llm_experiments/README.md` before running anything that
-calls an API):
+### Reproduce the numbers
+
+The script uses only the Python standard library (Python ≥ 3.12):
 
 ```bash
-.venv/bin/python llm_experiments/tests/test_offline.py                         # offline tests, no network
-.venv/bin/python llm_experiments/run.py plan --config llm_experiments/config/pilot.toml
-.venv/bin/python llm_experiments/run.py run  --config llm_experiments/config/pilot.toml            # dry run
-.venv/bin/python llm_experiments/run.py run  --config llm_experiments/config/pilot.toml --execute  # paid API calls
+python3 model/payoffs.py
+# or, with uv:
+uv run python model/payoffs.py
 ```
 
-To see the results as A/B-testing tables and regressions, for every run under
-`llm_experiments/data/`:
+For each scenario it prints:
+- the share of consumers buying A under each recommendation;
+- the seller payoff matrix, with pure Nash equilibria marked `*`;
+- the platform's revenue;
+- the equilibria, including the mixed equilibrium in Scenario 4.
+
+All values are computed unrounded and printed to 3 decimals, as in the paper.
+
+### Compile the paper and the slides
+
+Locally (requires a TeX distribution with `latexmk`):
 
 ```bash
-.venv/bin/python llm_experiments/analyze_results.py
+cd paper && latexmk -pdf main.tex
+cd ppt   && latexmk -pdf main.tex
 ```
 
-A real run requires `OPENAI_API_KEY` in the environment or in
-`llm_experiments/.env` (template: `llm_experiments/.env.example`). Execution is
-blocked if the cost estimate exceeds the configured budget.
+In **Overleaf**, create one project per document and upload the corresponding
+`main.tex`. Both use pdfLaTeX (Overleaf's default) and standard packages only.
+No other files are needed.
 
-## What is and is not versioned
+## Previous version (discarded)
 
-- **Versioned:** code, prompts, configuration, documentation, tests, and Monte
-  Carlo figures.
-- **Not versioned:**
-  - secrets (`.env`);
-  - experimental LLM data (`llm_experiments/data/*/*`);
-  - Monte Carlo CSV results (regenerate them with the scripts);
-  - `paper/`, `literature/`, and local notes.
+An earlier version of this project studied whether LLM-based recommenders follow
+platform commission incentives. It used Monte Carlo simulations and LLM
+experiments. That direction has been **discarded** and removed from the current
+tree. It remains in the Git history under the tag `v1-llm-recommenders`:
 
-## Status
-
-- **Model:** formalized, and validated by Monte Carlo simulation.
-- **LLM pilot:** GPT-6 Luna, 3 commission treatments × 5 repetitions. It was
-  run twice (`pilot_v1` and `pilot_v2_position`, 15 calls each, technical
-  validation only). The model recommended the consumer's preferred product (A) in
-  30/30 calls, regardless of commission or presentation order. A 3 × 3
-  factorial pilot (commission × consumer preference, 90 calls) found B
-  recommended only for a neutral consumer, with a higher B commission and B
-  listed first (9/10). See `llm_experiments/findings.md`.
-- **Open research direction:** whether prompt architecture and presentation
-  biases (order, labels, asymmetric brand descriptions, prompt formulation)
-  influenced the `main_v1_draft` results. The evidence is being evaluated and no
-  conclusions have been reached; the bibliography is pending. See
-  `llm_experiments/docs/prompt_bias_investigation.md`.
-- **Main experiment:** `main_v1_draft` was executed on 2026-11-23 (180 calls).
-  The analysis is pending. It is a
-  3 × 3 × 2 factorial (preference × commission × presentation order) with 180
-  calls and hypotheses H1–H6; see `llm_experiments/docs/main_v1_draft.md`.
+```bash
+git checkout v1-llm-recommenders   # browse the old version (detached HEAD)
+git checkout main                  # return to the current project
+```

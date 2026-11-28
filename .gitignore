@@ -1,21 +1,13 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
 
-# Virtual environments
+# Virtual environment
 .venv
 
 # Environment / secrets
 .env
 .env.*
-!.env.example
-
-# Jupyter
-.ipynb_checkpoints/
 
 # macOS
 .DS_Store
@@ -24,7 +16,7 @@ wheels/
 .vscode/
 .idea/
 
-# LaTeX build artifacts (regenerate with: cd paper && latexmk -pdf main.tex)
+# LaTeX build artifacts (regenerate with: latexmk -pdf main.tex)
 *.aux
 *.bbl
 *.blg
@@ -38,35 +30,23 @@ wheels/
 *.lot
 *.bcf
 *.run.xml
+*.nav
+*.snm
+*.vrb
 
-# Paper folder: only the LaTeX sources are versioned (PDF, archive and build
-# artifacts are not). Literature PDFs are not versioned.
+# Paper and slides: only the LaTeX sources are versioned (PDFs are not).
 paper/*
 !paper/main.tex
-!paper/references.bib
-!paper/math.md
-literature/
+ppt/*
+!ppt/main.tex
 
-# Other files
+# Discarded first version of the project (LLM experiments, Monte Carlo, old
+# paper and deck). Kept locally only; recover from Git with the tag
+# v1-llm-recommenders.
+archive_v1/
+
+# Local files
 notes_gshan.txt
 CLAUDE.md
 capstone_guide.pdf
-
-
-
-# Monte Carlo outputs: CSV results (regenerate by running the scripts)
-montecarlo/outputs/*.csv
-
-# LLM experiments: code, prompts, config, docs and tests are versioned.
-# Secrets stay excluded through the .env rules above.
-# Experimental data (raw, processed, logs) are NOT versioned; only the empty
-# folder markers are kept.
-llm_experiments/data/**
-!llm_experiments/data/*/
-!llm_experiments/data/*/.gitkeep
-
-
-
-#Other fikes
 demo_interactive.py
-

@@ -1,21 +1,15 @@
 [project]
 name = "capstone-v2"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Competition for platform recommendations: the role of consumer preference composition"
 readme = "README.md"
 authors = [
-    { name = "Gshan Irigoin", email = "gshan.irigoin@pucp.pe" }
+    { name = "Gshan Irigoin" },
+    { name = "Kapil Bhatt" },
+    { name = "Michael Xu" },
 ]
 requires-python = ">=3.12"
-dependencies = [
-    "ipykernel>=7.4.0",
-    "matplotlib>=3.11.2",
-    "numpy>=2.5.5",
-]
+dependencies = []
 
-[project.scripts]
-capstone-v2 = "capstone_v2:main"
-
-[build-system]
-requires = ["uv_build>=0.12.10,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
