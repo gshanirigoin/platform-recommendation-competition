@@ -34,11 +34,15 @@ __pycache__/
 *.snm
 *.vrb
 
-# Paper and slides: only the LaTeX sources are versioned (PDFs are not).
+# Paper: only the LaTeX source and the compiled PDF are versioned.
 paper/*
 !paper/main.tex
+!paper/main.pdf
+
+# Slides: only the LaTeX source and the compiled PDF are versioned.
 ppt/*
 !ppt/main.tex
+!ppt/main.pdf
 
 # Discarded first version of the project (LLM experiments, Monte Carlo, old
 # paper and deck). Kept locally only; recover from Git with the tag

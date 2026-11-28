@@ -41,13 +41,14 @@ Appendix.
 
 | Path | Content |
 |---|---|
-| `paper/main.tex` | The paper (LaTeX, self-contained, no bibliography file) |
-| `ppt/main.tex` | The 8-slide Beamer presentation |
+| `paper/main.tex`, `paper/main.pdf` | The paper (LaTeX, self-contained, no bibliography file) and its PDF |
+| `ppt/main.tex`, `ppt/main.pdf` | The 8-slide Beamer presentation and its PDF |
 | `model/payoffs.py` | Reproduces every number in the paper and the slides |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Python environment (3.12, no third-party dependencies) |
 
-PDFs and LaTeX build files are not versioned. Compile them locally or in
-Overleaf.
+Both PDFs are versioned, so you can read them without compiling. LaTeX build
+files are not versioned. After editing a `main.tex`, recompile it and commit the
+updated PDF together with the source, so the two stay in sync.
 
 ## Getting started
 
@@ -76,16 +77,23 @@ All values are computed unrounded and printed to 3 decimals, as in the paper.
 
 ### Compile the paper and the slides
 
-Locally (requires a TeX distribution with `latexmk`):
+To compile, first download the source file: clone the repository (above) or
+download `paper/main.tex` and/or `ppt/main.tex` from it. Each `main.tex` is
+self-contained: it needs no other file (no images, no `.bib`, no custom style).
+Both documents are also available already compiled: `paper/main.pdf` and
+`ppt/main.pdf`.
+
+**Locally** (requires a TeX distribution with `latexmk`, e.g. TeX Live or
+MacTeX), from the repository root:
 
 ```bash
-cd paper && latexmk -pdf main.tex
-cd ppt   && latexmk -pdf main.tex
+(cd paper && latexmk -pdf main.tex)   # creates paper/main.pdf
+(cd ppt   && latexmk -pdf main.tex)   # creates ppt/main.pdf
 ```
 
-In **Overleaf**, create one project per document and upload the corresponding
-`main.tex`. Both use pdfLaTeX (Overleaf's default) and standard packages only.
-No other files are needed.
+**In Overleaf:** create one project per document (New Project → Upload Project,
+or Blank Project), upload the downloaded `main.tex`, and compile. Both files use
+pdfLaTeX (Overleaf's default) and standard packages only.
 
 ## Previous version (discarded)
 
