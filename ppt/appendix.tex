@@ -13,8 +13,8 @@
   {\small\color{Grey}
   \begin{tabular}{@{}l l@{\hspace{10mm}}l l@{}}
     \multicolumn{2}{@{}l}{\textbf{A. Scenario details}} & \multicolumn{2}{l@{}}{\textbf{B. Calculations}} \\[1mm]
-    A1 & \hyperlink{app-scen1}{Scenario 1 (balanced)}       & B1 & \hyperlink{app-choice}{Individual choice probabilities} \\
-    A2 & \hyperlink{app-scen23}{Scenarios 2--3 (dominant)}  & B2 & \hyperlink{app-demand}{Aggregate demand} \\
+    A1 & \hyperlink{app-scen1}{Scenario 1 (diverse market)} & B1 & \hyperlink{app-choice}{Individual choice probabilities} \\
+    A2 & \hyperlink{app-scen23}{Scenarios 2--3 (concentrated)} & B2 & \hyperlink{app-demand}{Aggregate demand} \\
        &                                                    & B3 & \hyperlink{app-formulas}{Payoff formulas} \\
        &                                                    & B4 & \hyperlink{app-worked14}{Worked payoffs: Scenarios 1 and 4} \\
        &                                                    & B5 & \hyperlink{app-worked23}{Worked payoffs: Scenarios 2 and 3} \\
@@ -28,7 +28,7 @@
 \end{frame}
 
 % --------------------------------------------------------------------- A1
-\begin{frame}[label=app-scen1]{Appendix A1: Scenario 1 (Balanced) in Detail}
+\begin{frame}[label=app-scen1]{Appendix A1: Scenario 1 (Diverse Market) in Detail}
 \begin{columns}[T,onlytextwidth]
 \column{0.44\textwidth}
   \textbf{Consumer composition}\par\vspace{1mm}
@@ -39,7 +39,7 @@
   recommended.\par}
   \vspace{3mm}
   {\small Two thirds of consumers have an intrinsic preference, so the
-  recommendation moves less demand than under neutral demand. A higher commission does not pay for
+  recommendation moves less demand than in the new market. A higher commission does not pay for
   either seller.\par}
 \column{0.52\textwidth}
   \textbf{Seller payoffs $(\pi_A,\pi_B)$ per consumer}\par\vspace{1mm}
@@ -55,16 +55,16 @@
 \end{frame}
 
 % --------------------------------------------------------------------- A2
-\begin{frame}[label=app-scen23]{Appendix A2: Scenarios 2--3 (Dominant Preferences) in Detail}
+\begin{frame}[label=app-scen23]{Appendix A2: Scenarios 2--3 (Concentrated Markets) in Detail}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-  \textbf{Scenario 2: A-dominant}\par\vspace{1mm}
+  \textbf{Scenario 2: Concentrated market (A)}\par\vspace{1mm}
   \compbar{1500}{0}{0}\par\vspace{1mm}
   {\scriptsize Share buying A: $0.971$ / $0.622$ if A / B is recommended\par}
   \vspace{1.5mm}
   \payoff{\nash{(0.159, 0.041)}}{(0.124, 0.038)}{(0.097, 0.006)}{(0.080, 0.020)}
 \column{0.48\textwidth}
-  \textbf{Scenario 3: B-dominant}\par\vspace{1mm}
+  \textbf{Scenario 3: Concentrated market (B)}\par\vspace{1mm}
   \compbar{0}{0}{1500}\par\vspace{1mm}
   {\scriptsize Share buying A: $0.378$ / $0.029$ if A / B is recommended\par}
   \vspace{1.5mm}
@@ -138,15 +138,16 @@
 \column{0.49\textwidth}
   \textbf{Share buying A}\par\vspace{1mm}
   {\footnotesize
+  \setlength{\tabcolsep}{4pt}%
   \renewcommand{\arraystretch}{1.4}
   \begin{tabular}{l c c c}
     \toprule
     Scenario & $Q_A(A)$ & $Q_A(B)$ & $\bar Q_A$ (tie) \\
     \midrule
-    1. Balanced   & 0.722 & 0.278 & 0.500 \\
-    2. A-dominant & 0.971 & 0.622 & 0.797 \\
-    3. B-dominant & 0.378 & 0.029 & 0.203 \\
-    4. Neutral    & 0.818 & 0.182 & 0.500 \\
+    1. Diverse          & 0.722 & 0.278 & 0.500 \\
+    2. Concentrated (A) & 0.971 & 0.622 & 0.797 \\
+    3. Concentrated (B) & 0.378 & 0.029 & 0.203 \\
+    4. New              & 0.818 & 0.182 & 0.500 \\
     \bottomrule
   \end{tabular}}\par\vspace{2mm}
   {\scriptsize\color{Grey}$\bar Q_A=\tfrac12\left[Q_A(A)+Q_A(B)\right]$ is
@@ -189,7 +190,7 @@ commission; with equal commissions, $Q_j(r^*)=\bar Q_j$.\par}
 \begin{frame}[label=app-worked14]{Appendix B4: Worked Payoffs, Scenarios 1 and 4}
 \begin{columns}[T,onlytextwidth]
 \column{0.49\textwidth}
-  \textbf{Scenario 1: Balanced}\par\vspace{1mm}
+  \textbf{Scenario 1: Diverse market}\par\vspace{1mm}
   {\tiny
   \setlength{\tabcolsep}{3.5pt}%
   \renewcommand{\arraystretch}{1.5}
@@ -204,7 +205,7 @@ commission; with equal commissions, $Q_j(r^*)=\bar Q_j$.\par}
     \bottomrule
   \end{tabular}}
 \column{0.49\textwidth}
-  \textbf{Scenario 4: Neutral}\par\vspace{1mm}
+  \textbf{Scenario 4: New market}\par\vspace{1mm}
   {\tiny
   \setlength{\tabcolsep}{3.5pt}%
   \renewcommand{\arraystretch}{1.5}
@@ -230,7 +231,7 @@ $\pi_B=(m-C_B)(1-Q_A)$, using the shares in Appendix~B2.\par}
 \begin{frame}[label=app-worked23]{Appendix B5: Worked Payoffs, Scenarios 2 and 3}
 \begin{columns}[T,onlytextwidth]
 \column{0.49\textwidth}
-  \textbf{Scenario 2: A-dominant}\par\vspace{1mm}
+  \textbf{Scenario 2: Concentrated market (A)}\par\vspace{1mm}
   {\tiny
   \setlength{\tabcolsep}{3.5pt}%
   \renewcommand{\arraystretch}{1.5}
@@ -245,7 +246,7 @@ $\pi_B=(m-C_B)(1-Q_A)$, using the shares in Appendix~B2.\par}
     \bottomrule
   \end{tabular}}
 \column{0.49\textwidth}
-  \textbf{Scenario 3: B-dominant}\par\vspace{1mm}
+  \textbf{Scenario 3: Concentrated market (B)}\par\vspace{1mm}
   {\tiny
   \setlength{\tabcolsep}{3.5pt}%
   \renewcommand{\arraystretch}{1.5}
@@ -270,7 +271,7 @@ and B swaps the payoffs.\par}
 \begin{frame}[label=app-br]{Appendix B6: Best Responses and Nash Equilibria}
 \begin{center}
 {\scriptsize
-\setlength{\tabcolsep}{3.8pt}%
+\setlength{\tabcolsep}{3.4pt}%
 \renewcommand{\arraystretch}{1.6}
 \begin{tabular}{l c c c c c}
   \toprule
@@ -278,10 +279,10 @@ and B swaps the payoffs.\par}
   \cmidrule(lr){2-3}\cmidrule(lr){4-5}
   Scenario & B plays $L$ & B plays $H$ & A plays $L$ & A plays $H$ & Nash eq. \\
   \midrule
-  1. Balanced   & $L$: $0.100>0.072$ & $L$: $0.056>0.050$ & $L$: $0.100>0.072$ & $L$: $0.056>0.050$ & $(L,L)$ \\
-  2. A-dominant & $L$: $0.159>0.097$ & $L$: $0.124>0.080$ & $L$: $0.041>0.038$ & $H$: $0.020>0.006$ & $(L,L)$ \\
-  3. B-dominant & $L$: $0.041>0.038$ & $H$: $0.020>0.006$ & $L$: $0.159>0.097$ & $L$: $0.124>0.080$ & $(L,L)$ \\
-  4. Neutral    & $L$: $0.100>0.082$ & $H$: $0.050>0.036$ & $L$: $0.100>0.082$ & $H$: $0.050>0.036$ & $(L,L)$, $(H,H)$ \\
+  1. Diverse          & $L$: $0.100>0.072$ & $L$: $0.056>0.050$ & $L$: $0.100>0.072$ & $L$: $0.056>0.050$ & $(L,L)$ \\
+  2. Concentrated (A) & $L$: $0.159>0.097$ & $L$: $0.124>0.080$ & $L$: $0.041>0.038$ & $H$: $0.020>0.006$ & $(L,L)$ \\
+  3. Concentrated (B) & $L$: $0.041>0.038$ & $H$: $0.020>0.006$ & $L$: $0.159>0.097$ & $L$: $0.124>0.080$ & $(L,L)$ \\
+  4. New              & $L$: $0.100>0.082$ & $H$: $0.050>0.036$ & $L$: $0.100>0.082$ & $H$: $0.050>0.036$ & $(L,L)$, $(H,H)$ \\
   \bottomrule
 \end{tabular}}
 \end{center}
@@ -305,9 +306,10 @@ it is indifferent between Low and High:\par}
 \[
   (1-p)\,\pi(L,L)+p\,\pi(L,H)=(1-p)\,\pi(H,L)+p\,\pi(H,H)
 \]
-{\small Solving for $p$ and plugging in the payoffs (4 decimals):\par}
+{\small Solving for $p$ and plugging in the payoffs (4 decimals; $p$ uses unrounded
+payoffs, the rounded inputs shown give $0.0317$):\par}
 \begin{align*}
-  p&=\frac{\pi(L,L)-\pi(H,L)}{\pi(L,L)-\pi(L,H)-\pi(H,L)+\pi(H,H)}\\[1mm]
+  p&=\frac{\pi(L,L)-\pi(H,L)}{\pi(L,L)-\pi(L,H)-\pi(H,L)+\pi(H,H)}\\[0mm]
    &=\frac{0.1000-0.0818}{0.1000-0.0365-0.0818+0.0500}
    =\frac{0.0182}{0.0318}\approx0.574
 \end{align*}
@@ -332,7 +334,7 @@ This holds above a scenario-specific threshold for $\beta$ ($L$, $H$, $m$ fixed)
 \renewcommand{\arraystretch}{1.45}
 \begin{tabular}{l c c c l}
   \toprule
-  $\beta$ & Neutral & Balanced & Dominant & Equilibria differ by composition? \\
+  $\beta$ & New & Diverse & Concentrated & Equilibria differ by composition? \\
   \midrule
   $\beta<1.099$ (e.g.\ $1$) & $(L,L)$ & $(L,L)$ & $(L,L)$ & No: nobody competes \\
   \rowcolor{AccentLight}
@@ -341,18 +343,18 @@ This holds above a scenario-specific threshold for $\beta$ ($L$, $H$, $m$ fixed)
   $\beta>2.707$ (e.g.\ $3$) & $(L,L)$, $(H,H)$ & $(L,L)$, $(H,H)$ & $(L,L)$, $(H,H)$ & No: all may compete \\
   \bottomrule
 \end{tabular}}\par\vspace{0.5mm}
-{\tiny\color{Grey}Thresholds: neutral $\ln 3\approx1.099$ (losing share
-$1/(1+e^{\beta})=1/4$); balanced $\approx1.708$; dominant $\approx2.707$, where
+{\tiny\color{Grey}Thresholds: new market $\ln 3\approx1.099$ (losing share
+$1/(1+e^{\beta})=1/4$); diverse $\approx1.708$; concentrated $\approx2.707$, where
 the dominant seller starts to match. $(L,L)$ is an equilibrium for every
 $\beta$.\par}
 \end{center}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-  {\footnotesize\textbf{$\beta=1$, neutral:} a seller that loses the
+  {\footnotesize\textbf{$\beta=1$, new market:} a seller that loses the
   recommendation keeps $0.20\times0.269=0.054>0.10\times0.500=0.050$, so it
   does not match High.\par}
 \column{0.48\textwidth}
-  {\footnotesize\textbf{$\beta=3$, A-dominant:} the dominant seller at $(H,H)$
+  {\footnotesize\textbf{$\beta=3$, concentrated (A):} the dominant seller at $(H,H)$
   earns $0.063>0.054$ from Low, so it matches High.\par}
 \end{columns}
 \begin{center}\footnotesize
@@ -365,7 +367,7 @@ it changes the profit split at every $\beta$.}
 % --------------------------------------------------------------------- B9
 \begin{frame}[label=app-rho]{Appendix B9: Sensitivity to the Margin Ratio \texorpdfstring{$\rho$}{rho}}
 \begin{columns}[T,onlytextwidth]
-\column{0.40\textwidth}
+\column{0.36\textwidth}
   {\footnotesize Let $Q_j^{\text{win}}$, $Q_j^{\text{lose}}$ be seller $j$'s
   demand when it is or is not recommended, and
   $Q_j^{\text{tie}}=(Q_j^{\text{win}}+Q_j^{\text{lose}})/2$. Margins
@@ -378,7 +380,7 @@ it changes the profit split at every $\beta$.}
   {\footnotesize Since $Q_j^{\text{tie}}/Q_j^{\text{win}}>1/2$ always,
   $\rho\le1/2$, i.e.\ $H\ge(m+L)/2=0.20$, guarantees $(L,L)$ for every mix
   and $\beta$. Our $H$ is exactly on this bound.\par}
-\column{0.57\textwidth}
+\column{0.61\textwidth}
   {\scriptsize
   \setlength{\tabcolsep}{1.5pt}%
   \renewcommand{\arraystretch}{1.3}
@@ -386,19 +388,19 @@ it changes the profit split at every $\beta$.}
     \toprule
      & $(L,L)$ if & $(H,H)$ if & Asymmetric if & $(H,H)$ if \\
     \midrule
-    Balanced   & $\rho\le0.693$ & $\rho\ge0.556$ & never & $|\Delta v|<1.598$ \\
-    Dominant   & $\rho\le0.539$ & $\rho\ge0.781$ & $0.539\le\rho\le0.781$ & $|\Delta v|<0.645$ \\
-    Neutral    & $\rho\le0.612$ & $\rho\ge0.365$ & never & any \\
+    Diverse      & $\rho\le0.693$ & $\rho\ge0.556$ & never & $|\Delta v|<1.598$ \\
+    Concentrated & $\rho\le0.539$ & $\rho\ge0.781$ & $0.539\le\rho\le0.781$ & $|\Delta v|<0.645$ \\
+    New          & $\rho\le0.612$ & $\rho\ge0.365$ & never & any \\
     \bottomrule
   \end{tabular}\par}
   \vspace{0.5mm}
   {\tiny\color{Grey}Other parameters at baseline ($\beta=1.5$, $\rho=0.5$,
   $|\Delta v|=2$). Asymmetric: the entrant chooses High, the dominant seller
-  Low. Dominant = A- or B-dominant.\par}
+  Low. Concentrated = market (A) or (B).\par}
   \vspace{2mm}
   {\footnotesize\textbf{Example, $H=0.15$ ($\rho=0.75$):} $(H,H)$ is the
-  unique pure equilibrium under balanced and neutral demand; under dominant
-  demand the entrant pays High and the dominant seller stays Low.\par}
+  unique pure equilibrium in the diverse and new markets; in concentrated
+  markets the entrant pays High and the dominant seller stays Low.\par}
   \vspace{1.5mm}
   {\footnotesize\textbf{Continuous commissions:} on grids from $0$ to $m$
   with steps $\le0.05$, no scenario has a pure equilibrium.\par}

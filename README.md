@@ -29,10 +29,10 @@ else stays fixed.
 
 | Scenario | Consumers (+2 / 0 / −2) | Nash equilibria |
 |---|---|---|
-| 1. Balanced | 500 / 500 / 500 | (L,L) |
-| 2. A-dominant | 1,500 / 0 / 0 | (L,L) |
-| 3. B-dominant | 0 / 0 / 1,500 | (L,L) |
-| 4. Neutral | 0 / 1,500 / 0 | (L,L) and (H,H), plus a symmetric mixed equilibrium (High with probability 0.574) |
+| 1. Diverse market | 500 / 500 / 500 | (L,L) |
+| 2. Concentrated market (A) | 1,500 / 0 / 0 | (L,L) |
+| 3. Concentrated market (B) | 0 / 0 / 1,500 | (L,L) |
+| 4. New market | 0 / 1,500 / 0 | (L,L) and (H,H), plus a symmetric mixed equilibrium (High with probability 0.574) |
 
 The full model, payoff matrices and derivations are in the paper and its
 Appendix.
@@ -76,14 +76,14 @@ For each scenario it prints:
 - the platform's revenue;
 - the equilibria, including the mixed equilibrium in Scenario 4.
 
-It then prints the mechanism, equilibrium selection in the neutral market,
+It then prints the mechanism, equilibrium selection in the new market,
 consumer mismatch, robustness checks, and a sensitivity analysis: how the
 equilibria change when the recommendation effect β, the margin ratio
 (m − H)/(m − L), the preference intensity |Δv| or the consumer mix change. The
 analysis is exact (no simulation); its closed-form conditions are checked
 against a brute-force search when the script runs.
 
-All values are computed unrounded and printed to 3 decimals, as in the paper.
+All values are computed unrounded and printed to 4 decimals, as in the paper (the slides round to 3).
 
 ### Compile the paper and the slides
 

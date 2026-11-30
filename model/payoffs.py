@@ -12,7 +12,7 @@ Model (see the paper's Appendix):
 The script prints, in order:
   1. the baseline results (demand, payoff matrices, equilibria, platform revenue);
   2. the mechanism (demand ratios compared with the margin ratio (m - L)/(m - H));
-  3. equilibrium selection in the neutral market (payoff and risk dominance);
+  3. equilibrium selection in the new market (payoff and risk dominance);
   4. consumer mismatch at the equilibrium (share buying their less-preferred product);
   5. robustness: the critical beta for (H,H), the H ranges at beta = 1.5, and H = 0.15;
   6. sensitivity analysis (exact comparative statics, no simulation): equilibria as
@@ -20,7 +20,7 @@ The script prints, in order:
      the consumer mix change, one at a time, plus beta x rho maps per scenario;
   7. many commission levels: pure equilibria on finer grids of commissions in [0, m].
 
-All values are computed unrounded and printed to 3 decimals, as in the paper.
+All values are computed unrounded and printed to 4 decimals, as in the paper.
 Standard library only. Run from the repository root:
 
     python model/payoffs.py
@@ -35,10 +35,10 @@ LOW, HIGH = 0.10, 0.20
 
 # Number of consumers with dv = +2, 0, -2 in each scenario (1,500 in total).
 SCENARIOS = {
-    "1 Balanced": {+2: 500, 0: 500, -2: 500},
-    "2 A-dominant": {+2: 1500, 0: 0, -2: 0},
-    "3 B-dominant": {+2: 0, 0: 0, -2: 1500},
-    "4 Neutral": {+2: 0, 0: 1500, -2: 0},
+    "1 Diverse": {+2: 500, 0: 500, -2: 500},
+    "2 Concentrated-A": {+2: 1500, 0: 0, -2: 0},
+    "3 Concentrated-B": {+2: 0, 0: 0, -2: 1500},
+    "4 New": {+2: 0, 0: 1500, -2: 0},
 }
 
 Table = dict[tuple[str, str], tuple[float, float, float]]
@@ -158,7 +158,7 @@ def baseline() -> None:
         equilibria = pure_nash(table)
 
         print(f"\nScenario {name}")
-        print(f"  Share buying A: {qa['A']:.3f} if A recommended, {qa['B']:.3f} if B recommended")
+        print(f"  Share buying A: {qa['A']:.4f} if A recommended, {qa['B']:.4f} if B recommended")
         print("  Seller payoffs (pi_A, pi_B) per consumer; * = pure Nash equilibrium")
         print("               Low (10%)          High (20%)")
         for a in "LH":
@@ -166,48 +166,50 @@ def baseline() -> None:
             for b in "LH":
                 pa, pb, _ = table[(a, b)]
                 mark = "*" if (a, b) in equilibria else " "
-                cells.append(f"({pa:.3f}, {pb:.3f}){mark}")
+                cells.append(f"({pa:.4f}, {pb:.4f}){mark}")
             label = "Low (10%) " if a == "L" else "High (20%)"
             print(f"  {label}   {cells[0]:<18} {cells[1]}")
         print("  Platform revenue per consumer:",
-              ", ".join(f"({a},{b}) {table[(a, b)][2]:.3f}" for a, b in table))
+              ", ".join(f"({a},{b}) {table[(a, b)][2]:.4f}" for a, b in table))
         print("  Pure Nash equilibria:", fmt_profiles(equilibria))
         if len(equilibria) > 1:
             p = symmetric_mixed(table)
-            print(f"  Symmetric mixed equilibrium: High with probability {p:.3f}, "
-                  f"Low with probability {1 - p:.3f}")
+            print(f"  Symmetric mixed equilibrium: High with probability {p:.4f}, "
+                  f"Low with probability {1 - p:.4f}")
 
 
 def mechanism() -> None:
     ratio = (MARGIN - LOW) / (MARGIN - HIGH)
-    print(f"\n=== Mechanism: margin ratio (m - L)/(m - H) = {ratio:.3f} ===")
+    print(f"\n=== Mechanism: margin ratio (m - L)/(m - H) = {ratio:.4f} ===")
     print("  Raising from a tie pays iff win/tie > ratio; matching High pays iff tie/lose > ratio.")
     print("  Recommendation lift = Q_A(A) - Q_A(B).")
     for name, composition in SCENARIOS.items():
         qa = demand_a(composition)
-        print(f"  {name:<13} lift {qa['A'] - qa['B']:.3f}")
+        print(f"  {name:<13} lift {qa['A'] - qa['B']:.4f}")
         for seller in "AB":
             win, tie, lose = seller_demand(qa, seller)
-            print(f"    seller {seller}: win {win:.3f} tie {tie:.3f} lose {lose:.3f} | "
-                  f"win/tie {win / tie:.3f} | tie/lose {tie / lose:.3f}")
+            print(f"    seller {seller}: win {win:.4f} tie {tie:.4f} lose {lose:.4f} | "
+                  f"win/tie {win / tie:.4f} | tie/lose {tie / lose:.4f}")
 
 
 def selection() -> None:
-    table = game(SCENARIOS["4 Neutral"])
+    table = game(SCENARIOS["4 New"])
     ll, lh = table[("L", "L")][0], table[("L", "H")][0]
     hl, hh = table[("H", "L")][0], table[("H", "H")][0]
     p = symmetric_mixed(table)
     mixed_payoff = (1 - p) * ll + p * lh
-    print("\n=== Equilibrium selection, neutral market ===")
-    print(f"  Payoff dominance: (L,L) {ll:.3f} vs (H,H) {hh:.3f}")
-    print(f"  Risk dominance: loss from deviating at (L,L) {ll - hl:.3f}, at (H,H) {hh - lh:.3f}")
-    print(f"  Mixed equilibrium: High with probability {p:.3f}, payoff per seller {mixed_payoff:.3f}")
+    print("\n=== Equilibrium selection, new market ===")
+    print(f"  Payoff dominance: (L,L) {ll:.4f} vs (H,H) {hh:.4f}")
+    print(f"  Risk dominance: loss from deviating at (L,L) {ll - hl:.4f}, at (H,H) {hh - lh:.4f}")
+    print(f"  Mixed equilibrium: High with probability {p:.4f}, payoff per seller {mixed_payoff:.4f}")
+    print(f"  Outcomes in the mixed equilibrium: both High {p * p:.4f}, both Low {(1 - p) ** 2:.4f}, "
+          f"no match {2 * p * (1 - p):.4f}")
 
 
 def welfare() -> None:
     print("\n=== Consumer mismatch (share of all consumers buying their less-preferred product) ===")
     for name, composition in SCENARIOS.items():
-        parts = [f"{prof[0]}{prof[1]} {mismatch(composition, prof):.3f}"
+        parts = [f"{prof[0]}{prof[1]} {mismatch(composition, prof):.4f}"
                  for prof in [("H", "L"), ("L", "H"), ("L", "L")]]
         print(f"  {name:<13} A recommended / B recommended / tie: " + " / ".join(parts))
 
@@ -215,22 +217,22 @@ def welfare() -> None:
 def robustness() -> None:
     print("\n=== Robustness ===")
     print(f"  (L,L) is an equilibrium for every beta and every mix when H >= (m + L)/2 = "
-          f"{(MARGIN + LOW) / 2:.3f}")
+          f"{(MARGIN + LOW) / 2:.4f}")
     print("  Critical beta above which (H,H) is also an equilibrium (L = 0.10, H = 0.20):")
     for name, composition in SCENARIOS.items():
-        print(f"    {name:<13} {critical_beta(composition):.3f}")
+        print(f"    {name:<13} {critical_beta(composition):.4f}")
     print(f"  At beta = {BETA}: (L,L) fails if H < h_LL; (H,H) holds if H <= h_HH")
     for name, composition in SCENARIOS.items():
         h_ll, h_hh = high_thresholds(composition)
-        print(f"    {name:<13} h_LL {h_ll:.3f}   h_HH {h_hh:.3f}")
+        print(f"    {name:<13} h_LL {h_ll:.4f}   h_HH {h_hh:.4f}")
     alt = 0.15
     print(f"  Alternative high commission H = {alt} (beta = {BETA}):")
     for name, composition in SCENARIOS.items():
         table = game(composition, high=alt)
         equilibria = pure_nash(table)
-        cells = "  ".join(f"{a}{b} ({table[(a, b)][0]:.3f}, {table[(a, b)][1]:.3f})"
+        cells = "  ".join(f"{a}{b} ({table[(a, b)][0]:.4f}, {table[(a, b)][1]:.4f})"
                           for a, b in table)
-        revenue = ", ".join(f"{table[e][2]:.3f}" for e in equilibria)
+        revenue = ", ".join(f"{table[e][2]:.4f}" for e in equilibria)
         print(f"    {name:<13} NE {fmt_profiles(equilibria):<8} platform {revenue}  | {cells}")
 
 
@@ -349,7 +351,7 @@ def sensitivity() -> None:
     print(f"Baseline: beta = {BETA}, m = {MARGIN}, L = {LOW}, H = {HIGH}, |dv| = 2.")
     check_rho_invariance()
     check_closed_form()
-    print(f"Margins enter only through rho = (m - H)/(m - L), baseline {rho0:.3f}: changing m,")
+    print(f"Margins enter only through rho = (m - H)/(m - L), baseline {rho0:.4f}: changing m,")
     print("L or H matters only through rho (checked numerically). Closed-form rho intervals")
     print("checked against a brute-force equilibrium search (beta 0.5-4, 66 mixes, rho 0.01-0.99).")
     names = list(SCENARIOS)
@@ -362,7 +364,7 @@ def sensitivity() -> None:
         row = "".join(f"{eq_label(equilibria(c, beta)):<18}" for c in SCENARIOS.values())
         print(f"  {beta:<6}{row}")
     print("  Thresholds (above them (H,H) is also an equilibrium):",
-          ", ".join(f"{n.split()[1]} {critical_beta(c):.3f}" for n, c in SCENARIOS.items()))
+          ", ".join(f"{n.split()[1]} {critical_beta(c):.4f}" for n, c in SCENARIOS.items()))
 
     # S2. Margin ratio rho (equivalently H, L or m)
     print("\n--- S2. Margin ratio rho = (m - H)/(m - L) (shown with L = 0.10, m = 0.30) ---")
@@ -372,18 +374,18 @@ def sensitivity() -> None:
         parts = []
         for p in PROFILES:
             lo, hi = ints[p]
-            parts.append(f"({p[0]},{p[1]}) " + (f"[{lo:.3f}, {hi:.3f}]" if lo <= hi else "never"))
+            parts.append(f"({p[0]},{p[1]}) " + (f"[{lo:.4f}, {hi:.4f}]" if lo <= hi else "never"))
         print(f"    {name:<13} " + "  ".join(parts))
     print(f"  {'H':<6}{'rho':<7}{head}")
     for high in [0.12, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.20, 0.22, 0.24, 0.26, 0.28]:
         row = "".join(f"{eq_label(equilibria(c, high=high)):<18}" for c in SCENARIOS.values())
-        print(f"  {high:<6.2f}{margin_ratio(high=high):<7.3f}{row}")
+        print(f"  {high:<6.2f}{margin_ratio(high=high):<7.4f}{row}")
     print(f"  (L,L) is an equilibrium for every beta and mix iff rho <= 1/2 (H >= (m + L)/2),")
     print(f"  because tie/win = (win + lose)/(2 win) > 1/2 always, and tends to 1/2 as beta grows;")
-    print(f"  the baseline rho = {rho0:.3f} sits exactly on this boundary.")
+    print(f"  the baseline rho = {rho0:.4f} sits exactly on this boundary.")
 
     # S3. Preference intensity |dv|
-    print("\n--- S3. Preference intensity |dv| (same mixes; neutral market unaffected) ---")
+    print("\n--- S3. Preference intensity |dv| (same mixes; new market unaffected) ---")
     print(f"  {'|dv|':<6}{head}")
     for d in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0]:
         row = "".join(f"{eq_label(equilibria(scaled(c, d))):<18}" for c in SCENARIOS.values())
@@ -391,7 +393,7 @@ def sensitivity() -> None:
     for name in names[:3]:
         c = SCENARIOS[name]
         d_star = critical(lambda d: ("H", "H") in equilibria(scaled(c, d)), 0.0, 4.0)
-        print(f"  {name:<13} (H,H) stops being an equilibrium above |dv| = {d_star:.3f}")
+        print(f"  {name:<13} (H,H) stops being an equilibrium above |dv| = {d_star:.4f}")
 
     # S4. Composition, continuously
     print("\n--- S4. Composition: share of neutral consumers s (beta = 1.5) ---")
@@ -403,7 +405,7 @@ def sensitivity() -> None:
         print(f"  {s:<6.1f}{bal:<24}{dom:<24}")
     for label, prefer_a in [("rest split 50:50", lambda s: (1 - s) / 2), ("rest all prefer A", lambda s: 1 - s)]:
         s_star = critical(lambda s: ("H", "H") in equilibria(mix(prefer_a(s), s)), 0.0, 1.0)
-        print(f"  {label:<18}: (H,H) is an equilibrium iff neutral share s >= {s_star:.3f}")
+        print(f"  {label:<18}: (H,H) is an equilibrium iff neutral share s >= {s_star:.4f}")
 
     print("\n  Figure data (paper, Figure 1): rho_LL = largest rho with (L,L) an equilibrium,")
     print("  rho_HH = smallest rho with (H,H) an equilibrium; between them: asymmetric eq. if")
@@ -413,8 +415,8 @@ def sensitivity() -> None:
         s = k / 20
         bal = rho_intervals(mix((1 - s) / 2, s))
         dom = rho_intervals(mix(1 - s, s))
-        print(f"  {s:<6.2f}{bal[('L', 'L')][1]:<15.3f}{bal[('H', 'H')][0]:<9.3f}"
-              f"{dom[('L', 'L')][1]:<15.3f}{dom[('H', 'H')][0]:<9.3f}")
+        print(f"  {s:<6.2f}{bal[('L', 'L')][1]:<15.4f}{bal[('H', 'H')][0]:<9.4f}"
+              f"{dom[('L', 'L')][1]:<15.4f}{dom[('H', 'H')][0]:<9.4f}")
 
     print("\n  Map over all mixes (rows: share preferring A; columns: neutral share; rest prefer B).")
     print("  L = only (L,L); B = (L,L) and (H,H); H = only (H,H); a = asymmetric eq.; - = none")

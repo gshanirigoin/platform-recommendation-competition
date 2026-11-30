@@ -7,8 +7,18 @@
 
 % =====================================================================  1  MOTIVATION
 \begin{frame}[label=motivation]{Motivation and Research Question}
+\begin{center}
+\begin{minipage}{0.78\textwidth}
+  \begin{beamercolorbox}[rounded=true,shadow=false,center,sep=2.5mm]{block body}
+    \large\bfseries How does consumer preference composition affect sellers'
+    commission decisions, their expected profits, and the Nash equilibria of
+    the competition for recommendations?
+  \end{beamercolorbox}
+\end{minipage}
+\end{center}
+\vspace{3.5mm}
 \begin{columns}[T,onlytextwidth]
-\column{0.50\textwidth}
+\column{0.46\textwidth}
   \textbf{Motivation}
   \begin{itemize}\small
     \item Sellers compete for visibility and recommendations on digital
@@ -18,18 +28,25 @@
     \item The incentive to compete may depend on the \alert{composition of
           consumer demand}: what consumers already prefer.
   \end{itemize}
-\column{0.46\textwidth}
-  \begin{block}{Research question}
-    \small How does consumer preference composition affect sellers'
-    commission decisions, their expected profits, and the Nash equilibria of
-    the competition for recommendations?
-  \end{block}
-  \vspace{2mm}
-  \begin{block}{Approach}
-    \small A simple game solved in four demand scenarios. The recommendation
-    effect and all other parameters are held at baseline values; only
-    consumers' intrinsic preferences change.
-  \end{block}
+\column{0.50\textwidth}
+  \textbf{Approach}\par\vspace{1mm}
+  {\small A simple simultaneous game in which two sellers choose
+    commissions, in four markets of $1{,}500$ consumers:\par}
+    \vspace{1.5mm}
+    {\footnotesize\renewcommand{\arraystretch}{1.25}%
+    \begin{tabular}{@{}l l@{}}
+      1.\ \textbf{Diverse market}            & \compbar[0.016]{500}{500}{500} \\
+      2.\ \textbf{Concentrated market (A)}   & \compbar[0.016]{1500}{0}{0} \\
+      3.\ \textbf{Concentrated market (B)}   & \compbar[0.016]{0}{0}{1500} \\
+      4.\ \textbf{New market}                & \compbar[0.016]{0}{1500}{0} \\
+    \end{tabular}}\par
+    \vspace{0.5mm}
+    {\tiny\color{Grey}%
+     \textcolor{TypeA}{\rule{1.6mm}{1.6mm}} Prefers A\quad
+     \textcolor{TypeN}{\rule{1.6mm}{1.6mm}} Neutral\quad
+     \textcolor{TypeB}{\rule{1.6mm}{1.6mm}} Prefers B\par}
+    \vspace{1mm}
+    {\small\alert{Only the mix of consumer types changes.}\par}
 \end{columns}
 \end{frame}
 
@@ -61,64 +78,64 @@
     \item Each buys one product; $Q_j$ is the share buying $j$.
   \end{itemize}
 \end{columns}
-\vspace{6mm}
-\begin{columns}[T,onlytextwidth]
-\column{0.63\textwidth}
-  \textbf{Four scenarios} ($N=1{,}500$ consumers)\par\vspace{1mm}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.4}
-  \begin{tabular}{@{}l l@{\hspace{4mm}}l l@{}}
-    1. Balanced   & \compbar[0.011]{500}{500}{500} &
-    2. A-dominant & \compbar[0.011]{1500}{0}{0} \\
-    3. B-dominant & \compbar[0.011]{0}{0}{1500} &
-    4. Neutral    & \compbar[0.011]{0}{1500}{0} \\
-  \end{tabular}}\par\vspace{0.5mm}
-  {\tiny\color{Grey}%
-   \textcolor{TypeA}{\rule{1.8mm}{1.8mm}} Prefers A ($\Delta v=v_{iA}-v_{iB}=+2$)\quad
-   \textcolor{TypeN}{\rule{1.8mm}{1.8mm}} Neutral ($\Delta v=0$)\quad
-   \textcolor{TypeB}{\rule{1.8mm}{1.8mm}} Prefers B ($\Delta v=-2$)\par}
-\column{0.33\textwidth}
-  \begin{block}{Design}
-    \footnotesize $\beta$, $m$, $L$, $H$ and the platform's rule are held at
-    baseline.
-    \alert{Only the mix of consumer types changes.}
-  \end{block}
-\end{columns}
-\vspace{2mm}
-\begin{center}\footnotesize
-\textbf{Timing:}\ \
-\textcolor{Accent}{\textbf{1}} Sellers set $C_A,C_B$
-\ $\rightarrow$\ \textcolor{Accent}{\textbf{2}} Platform recommends $r^*$
-\ $\rightarrow$\ \textcolor{Accent}{\textbf{3}} Consumers buy
-\ $\rightarrow$\ \textcolor{Accent}{\textbf{4}} Payoffs%
-\applinks{\applink{app-choice}{Choice probabilities}\ \applink{app-demand}{Demand}}
+\vspace{1mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=0.8mm,font=\scriptsize,
+    arr/.style={-{Stealth[length=1.6mm]},thick,Ink!70},
+    lab/.style={font=\tiny,text=Grey}]
+  % column headings
+  \node[font=\footnotesize\bfseries] at (6,16) {Sellers};
+  \node[font=\footnotesize\bfseries] at (50,16) {Platform};
+  \node[font=\footnotesize\bfseries] at (100,16) {Consumers};
+  % sellers
+  \node[font=\small\bfseries] (A) at (6,7)  {A};
+  \node[font=\small\bfseries] (B) at (6,-7) {B};
+  % platform
+  \node[draw=Accent,fill=AccentLight,rounded corners=2mm,thick,
+        minimum width=26mm,minimum height=13mm,align=center] (P) at (50,0)
+        {\footnotesize\textbf{Platform}\\[-0.5mm]\tiny recommends the higher $C_j$};
+  \draw[arr] (A) to[bend left=12] node[lab,above,sloped] {$C_A\in\{L,H\}$} (P.west);
+  \draw[arr] (B) to[bend right=12] node[lab,below,sloped] {$C_B\in\{L,H\}$} (P.west);
+  % consumers: one icon per type
+  \foreach \y/\col/\txt in {9/TypeA/{Prefers A ($\Delta v=+2$)},
+                            0/TypeB/{Prefers B ($\Delta v=-2$)},
+                           -9/TypeN/{Neutral ($\Delta v=0$)}} {
+    \fill[\col] (88,\y+2) circle [radius=1.1mm];
+    \fill[\col] (86.4,\y-2.6) rectangle (89.6,\y+0.4);
+    \node[anchor=west] at (91,\y) {\txt};
+    \draw[arr] (P.east) to[bend left={(\y)*1.2}] (85,\y);
+    \draw[arr] (118,\y) -- (128,\y);
+  }
+  \node[lab,above] at (71,8.5) {recommends A or B};
+  \node[lab,above] at (123,10) {buys A or B};
+\end{tikzpicture}
 \end{center}
+\applinks{\applink{app-choice}{Choice probabilities}\ \applink{app-demand}{Demand}}
 \end{frame}
 
 % =====================================================================  3  RESULTS: PREFERENCES
 \begin{frame}[label=results-pref]{Results (1/2): With Intrinsic Preferences, Both Sellers Choose Low}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-  \textbf{Scenario 1: Balanced}\par\vspace{1mm}
+  \textbf{Scenario 1: Diverse market}\par\vspace{1mm}
   \compbar{500}{500}{500}\par\vspace{2mm}
   \payoff{\nash{(0.100, 0.100)}}{(0.056, 0.072)}{(0.072, 0.056)}{(0.050, 0.050)}
 \column{0.48\textwidth}
-  \textbf{Scenario 2: A-dominant}\par\vspace{1mm}
+  \textbf{Scenario 2: Concentrated market (A)}\par\vspace{1mm}
   \compbar{1500}{0}{0}\par\vspace{2mm}
   \payoff{\nash{(0.159, 0.041)}}{(0.124, 0.038)}{(0.097, 0.006)}{(0.080, 0.020)}
 \end{columns}
 \vspace{1mm}
 {\tiny\color{Grey}Payoffs $(\pi_A,\pi_B)$ per consumer; shaded: Nash
-equilibrium.\quad}\typelegend
+equilibrium.\par}
 \vspace{1mm}
-\begin{block}{Unique Nash equilibrium $(L,L)$ in Scenarios 1--3}
-  \footnotesize \textbf{Balanced:} Low is strictly dominant for both sellers;
-  profits are split equally. \textbf{A-dominant:} Low is strictly dominant for
+\begin{block}{Unique Pure Nash equilibrium $(L,L)$ in Scenarios 1--3}
+  \footnotesize \textbf{Diverse:} Low is strictly dominant for both sellers;
+  profits are split equally. \textbf{Concentrated (A):} Low is strictly dominant for
   A; given Low, B also prefers Low (iterated elimination).
-  \textbf{B-dominant:} the mirror image (swap A and B).
+  \textbf{Concentrated (B):} the same outcome with the roles reversed: B is
+  the dominant seller and A the entrant.
 \end{block}
-\platformnote{revenue at $(L,L)$ is $0.100$ per consumer in all three
-scenarios.}
 \applinks{\applink{app-scen1}{Scenario 1}\ \applink{app-scen23}{Scenarios 2--3}\
 \applink{app-br}{Best responses}}
 \end{frame}
@@ -126,49 +143,51 @@ scenarios.}
 % =====================================================================  4  RESULTS: NEUTRAL
 \begin{frame}[label=results-neutral]{Results (2/2): Neutral Consumers Sustain High Commissions}
 \begin{columns}[T,onlytextwidth]
-\column{0.47\textwidth}
-  \textbf{Scenario 4: Neutral}\par\vspace{1mm}
+\column{0.465\textwidth}
+  \textbf{Scenario 4: New market}\par\vspace{1mm}
   \compbar{0}{1500}{0}\par\vspace{2mm}
   \payoff{\nash{(0.100, 0.100)}}{(0.036, 0.082)}{(0.082, 0.036)}{\nash{(0.050, 0.050)}}
   \par\vspace{1.5mm}
-  \begin{block}{Pure Nash equilibria: $(L,L)$ and $(H,H)$}
-    \footnotesize Each seller's best response is to match its rival. A
-    symmetric mixed equilibrium also exists (High with probability $0.574$).
+  \begin{block}{Three Nash equilibria}
+    \footnotesize \textbf{Pure:} $(L,L)$ and $(H,H)$; each seller's best
+    response is to match its rival.\\
+    \textbf{Mixed:} each seller chooses High with probability $0.574$
+    (expected payoff $0.064$ each).\\
     The model does not say which one is reached.
   \end{block}
-\column{0.49\textwidth}
+\column{0.51\textwidth}
   \textbf{Mechanism}\par
-  {\footnotesize Recommendation lift, $Q_A(A)-Q_A(B)$: the demand a seller
-  gains from being recommended.\par}
-  \vspace{0.5mm}
-  \begin{tikzpicture}[x=38mm,y=3.6mm,font=\scriptsize]
-    \foreach \y/\lab/\v/\c in {0/Neutral/0.635/Accent, 1/Balanced/0.444/Ink!35,
-                               2/Dominant/0.348/Ink!35} {
-      \fill[\c] (0,-\y) rectangle (\v,-\y+0.75);
-      \node[anchor=east] at (0,-\y+0.375) {\lab};
-      \node[anchor=west] at (\v,-\y+0.375) {$\v$};
-    }
-  \end{tikzpicture}\par
-  \vspace{1.5mm}
-  {\footnotesize High halves the margin ($0.10$ vs $0.20$), so matching a High
-  rival pays only if the share at a tie is at least twice the share kept when
-  losing the recommendation. $(H,H)$ needs \emph{both} sellers to match:\par}
-  \vspace{0.5mm}
+  {\footnotesize Share of consumers who buy A when the platform recommends A
+  or B. Lift = how much demand the recommendation moves:\par}
   {\scriptsize
-  \renewcommand{\arraystretch}{1.1}
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.0}
   \begin{tabular}{@{}l c c c@{}}
     \toprule
-    Seller & Tie & Lose & Ratio {\tiny\color{Grey}(unrounded)} \\
+    Market & A rec. & B rec. & Lift \\
     \midrule
-    Neutral, either      & $0.500$ & $0.182$ & $\mathbf{2.741}>2$ \\
-    Balanced, either     & $0.500$ & $0.278$ & $1.798<2$ \\
+    \textcolor{Accent}{\textbf{New}} & \textcolor{Accent}{$0.818$} & \textcolor{Accent}{$0.182$} & \textcolor{Accent}{$\mathbf{0.635}$} \\
+    Diverse          & $0.722$ & $0.278$ & $0.444$ \\
+    Concentrated (A) & $0.971$ & $0.622$ & $0.348$ \\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{3.5mm}
+  {\footnotesize If the rival goes High, following halves the margin but keeps
+  half the recommendations: it pays only if a tie brings $\ge2\times$ the
+  demand of losing. $(H,H)$ needs \emph{both} to follow:\par}
+  {\scriptsize
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{@{}l c c c@{}}
+    \toprule
+    Seller & Tie & Lose & Ratio \\
+    \midrule
+    New, either          & $0.500$ & $0.182$ & $\mathbf{2.741}>2$ \\
+    Diverse, either      & $0.500$ & $0.278$ & $1.798<2$ \\
     Dominant seller      & $0.797$ & $0.622$ & $1.280<2$ \\
     Its rival (entrant)  & $0.203$ & $0.029$ & $6.940>2$ \\
     \bottomrule
   \end{tabular}\par}
 \end{columns}
-\platformnote{revenue per consumer is $0.100$ at $(L,L)$ and $0.200$ at
-$(H,H)$; the platform does not choose the equilibrium.}
 \applinks{\applink{app-worked14}{Worked payoffs}\ \applink{app-mixed}{Mixed equilibrium}}
 \end{frame}
 
@@ -176,17 +195,19 @@ $(H,H)$; the platform does not choose the equilibrium.}
 \begin{frame}[label=conclusion]{Comparison and Conclusion}
 \begin{center}
 {\scriptsize
+\setlength{\tabcolsep}{2.5pt}%
 \renewcommand{\arraystretch}{1.0}
 \begin{tabular}{l c c l}
   \toprule
   Scenario & Consumers & Nash equilibrium & Equilibrium profits $(\pi_A,\pi_B)$ \\
   \midrule
-  1. Balanced   & \compbar[0.016]{500}{500}{500} & $(L,L)$ & $(0.100, 0.100)$: equal split \\
-  2. A-dominant & \compbar[0.016]{1500}{0}{0}    & $(L,L)$ & $(0.159, 0.041)$: A captures most \\
-  3. B-dominant & \compbar[0.016]{0}{0}{1500}    & $(L,L)$ & $(0.041, 0.159)$: B captures most \\
-  4. Neutral    & \compbar[0.016]{0}{1500}{0}    & $(L,L)$, $(H,H)$ & $(0.100, 0.100)$ or $(0.050, 0.050)$ \\
+  1. Diverse          & \compbar[0.012]{500}{500}{500} & $(L,L)$ & $(0.100, 0.100)$: equal split \\
+  2. Concentrated (A) & \compbar[0.012]{1500}{0}{0}    & $(L,L)$ & $(0.159, 0.041)$: A captures most \\
+  3. Concentrated (B) & \compbar[0.012]{0}{0}{1500}    & $(L,L)$ & $(0.041, 0.159)$: B captures most \\
+  4. New              & \compbar[0.012]{0}{1500}{0}    & $(L,L)$, $(H,H)$, mixed$^{*}$ & $(0.100, 0.100)$, $(0.050, 0.050)$, $(0.064, 0.064)$ \\
   \bottomrule
-\end{tabular}}
+\end{tabular}}\par
+{\tiny\color{Grey}$^{*}$Mixed: each seller chooses High with probability $0.574$.\par}
 \end{center}
 \vspace{-2mm}
 \begin{columns}[T,onlytextwidth]
@@ -194,14 +215,9 @@ $(H,H)$; the platform does not choose the equilibrium.}
   \begin{block}{Answer to the research question}
     \footnotesize Composition decides \alert{who earns}: how profits are
     split. It also decides \alert{whether sellers compete}: at our parameters,
-    balanced or one-sided preferences lead both to choose Low; only neutral
-    consumers let the recommendation move enough demand to sustain High.
+    in diverse or concentrated markets both choose Low; only in the new market
+    does the recommendation move enough demand to sustain High.
   \end{block}
-  {\scriptsize\textbf{Sensitivity:} neutral demand always sustains $(H,H)$
-  most easily; with the others split A/B it needs $\ge52.9\%$ neutral
-  consumers. $(L,L)$ is guaranteed only because High costs half the margin,
-  $(m-H)/(m-L)=0.5$; if High is cheaper, the entrant pays High and the
-  dominant seller stays Low.\par}
 \column{0.41\textwidth}
   \begin{block}{Limitations}
     \scriptsize

@@ -72,7 +72,8 @@ between a low and a high commission. The platform recommends the seller offering
 the higher commission, breaking ties randomly.
 
 We examine four demand scenarios that represent different market structures:
-balanced demand, A-dominant demand, B-dominant demand, and neutral demand. By
+a diverse market, two concentrated markets (one for each seller), and a new
+market. By
 keeping the recommendation effect and all other model parameters fixed, we
 isolate the role of consumers' intrinsic preferences in shaping strategic
 outcomes. We then vary the parameters one at a time, and the share of neutral
@@ -116,11 +117,11 @@ who prefers B has $\dv_i=-2$.
 
 We consider four alternative compositions of a population of 1,500 consumers:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Balanced demand:} 500 consumers prefer A, 500 are neutral, and
+  \item \textbf{Diverse market:} 500 consumers prefer A, 500 are neutral, and
         500 prefer B.
-  \item \textbf{A-dominant demand:} all 1,500 consumers prefer A.
-  \item \textbf{B-dominant demand:} all 1,500 consumers prefer B.
-  \item \textbf{Neutral demand:} all 1,500 consumers are neutral.
+  \item \textbf{Concentrated market (A):} all 1,500 consumers prefer A.
+  \item \textbf{Concentrated market (B):} all 1,500 consumers prefer B.
+  \item \textbf{New market:} all 1,500 consumers are neutral.
 \end{enumerate}
 
 For each scenario, we calculate the sellers' expected payoffs under the four
@@ -140,7 +141,7 @@ by the payoff of Seller~B, $(\pi_A,\pi_B)$. Nash equilibria are highlighted in
 bold.
 
 % -----------------------------------------------------------------------------
-\subsection{Scenario 1: Balanced Demand}
+\subsection{Scenario 1: Diverse Market}
 \label{sec:s1}
 
 This scenario represents a market with heterogeneous consumer preferences. Some
@@ -149,14 +150,14 @@ preference for either product.
 
 \begin{table}[H]
 \centering
-\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, balanced demand.}
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, diverse market.}
 \label{tab:seller-balanced}
 \begin{tabular}{lcc}
 \toprule
 Seller A / Seller B & Low (10\%) & High (20\%) \\
 \midrule
-\textbf{Low (10\%)}  & \textbf{(0.100, 0.100)} & (0.056, 0.072) \\
-\textbf{High (20\%)} & (0.072, 0.056)          & (0.050, 0.050) \\
+\textbf{Low (10\%)}  & \textbf{(0.1000, 0.1000)} & (0.0556, 0.0722) \\
+\textbf{High (20\%)} & (0.0722, 0.0556)          & (0.0500, 0.0500) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -164,13 +165,13 @@ Seller A / Seller B & Low (10\%) & High (20\%) \\
 \noindent\textbf{Nash equilibrium:} $(L,L)$. Low is a strictly dominant strategy
 for both sellers, so $(L,L)$ is the unique Nash equilibrium. Two thirds of
 consumers have an intrinsic preference, so the recommendation moves less demand
-than under neutral demand. A higher commission does not pay for either seller.
+than in the new market. A higher commission does not pay for either seller.
 
 \paragraph{Platform revenue.} At the equilibrium $(L,L)$, every sale carries a
-10\% commission, so the platform earns $0.100$ per consumer.
+10\% commission, so the platform earns $0.1000$ per consumer.
 
 % -----------------------------------------------------------------------------
-\subsection{Scenario 2: A-Dominant Demand}
+\subsection{Scenario 2: Concentrated Market (A)}
 \label{sec:s2}
 
 This scenario represents a market in which A is an established and dominant
@@ -179,14 +180,14 @@ platform recommendations.
 
 \begin{table}[H]
 \centering
-\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, A-dominant demand.}
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, concentrated market (A).}
 \label{tab:seller-adom}
 \begin{tabular}{lcc}
 \toprule
 Seller A / Seller B & Low (10\%) & High (20\%) \\
 \midrule
-\textbf{Low (10\%)}  & \textbf{(0.159, 0.041)} & (0.124, 0.038) \\
-\textbf{High (20\%)} & (0.097, 0.006)          & (0.080, 0.020) \\
+\textbf{Low (10\%)}  & \textbf{(0.1593, 0.0407)} & (0.1245, 0.0378) \\
+\textbf{High (20\%)} & (0.0971, 0.0059)          & (0.0797, 0.0203) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -198,11 +199,11 @@ equilibrium, obtained through iterated elimination of strictly dominated
 strategies.
 
 \paragraph{Platform revenue.} At the equilibrium $(L,L)$, the platform again
-earns $0.100$ per consumer. Demand concentration shifts profits toward the
+earns $0.1000$ per consumer. Demand concentration shifts profits toward the
 dominant seller but leaves the platform's equilibrium revenue unchanged.
 
 % -----------------------------------------------------------------------------
-\subsection{Scenario 3: B-Dominant Demand}
+\subsection{Scenario 3: Concentrated Market (B)}
 \label{sec:s3}
 
 This scenario is symmetric to Scenario~2. Seller B is the established and
@@ -210,14 +211,14 @@ dominant seller, while A is the new entrant competing for recommendations.
 
 \begin{table}[H]
 \centering
-\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, B-dominant demand.}
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, concentrated market (B).}
 \label{tab:seller-bdom}
 \begin{tabular}{lcc}
 \toprule
 Seller A / Seller B & Low (10\%) & High (20\%) \\
 \midrule
-\textbf{Low (10\%)}  & \textbf{(0.041, 0.159)} & (0.006, 0.097) \\
-\textbf{High (20\%)} & (0.038, 0.124)          & (0.020, 0.080) \\
+\textbf{Low (10\%)}  & \textbf{(0.0407, 0.1593)} & (0.0059, 0.0971) \\
+\textbf{High (20\%)} & (0.0378, 0.1245)          & (0.0203, 0.0797) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -228,40 +229,51 @@ response is Low. Thus, $(L,L)$ is the unique Nash equilibrium, obtained through
 iterated elimination of strictly dominated strategies.
 
 \paragraph{Platform revenue.} By symmetry with Scenario~2, the platform earns
-$0.100$ per consumer at the equilibrium $(L,L)$.
+$0.1000$ per consumer at the equilibrium $(L,L)$.
 
 % -----------------------------------------------------------------------------
-\subsection{Scenario 4: Neutral Demand}
+\subsection{Scenario 4: New Market}
 \label{sec:s4}
 
-This scenario represents a market in which no consumer prefers either product.
+This scenario represents a new market, in which no consumer has yet formed a
+preference for either product.
 Demand depends only on the recommendation and on the random component of
 choice.
 
 \begin{table}[H]
 \centering
-\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, neutral demand.}
+\caption{Sellers' expected payoffs $(\pi_A,\pi_B)$ per consumer, new market.}
 \label{tab:seller-neutral}
 \begin{tabular}{lcc}
 \toprule
 Seller A / Seller B & Low (10\%) & High (20\%) \\
 \midrule
-\textbf{Low (10\%)}  & \textbf{(0.100, 0.100)} & (0.036, 0.082) \\
-\textbf{High (20\%)} & (0.082, 0.036)          & \textbf{(0.050, 0.050)} \\
+\textbf{Low (10\%)}  & \textbf{(0.1000, 0.1000)} & (0.0365, 0.0818) \\
+\textbf{High (20\%)} & (0.0818, 0.0365)          & \textbf{(0.0500, 0.0500)} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent\textbf{Pure-strategy Nash equilibria:} $(L,L)$ and $(H,H)$. Neither
-strategy is dominant: each seller's best response is to match its rival's
-commission.
+\noindent\textbf{Nash equilibria:} three. Neither strategy is dominant: each
+seller's best response is to match its rival's commission. This gives two
+pure-strategy equilibria, $(L,L)$ and $(H,H)$, and a third, symmetric
+mixed-strategy equilibrium in which each seller chooses High with probability
+$0.5744$ and Low with probability $0.4256$ (derivation in
+Appendix~\ref{app:nash}). Each seller then earns an expected $0.0635$ per
+consumer: less than at $(L,L)$, more than at $(H,H)$.
 
-\noindent\textbf{Symmetric mixed-strategy Nash equilibrium:} as an additional
-result, each seller chooses High with probability $0.574$ and Low with
-probability $0.426$ (derivation in Appendix~\ref{app:nash}).
+The mixed equilibrium describes sellers who have not settled on a common
+commission. Each seller randomises so that its rival is indifferent between
+Low and High. Matching a Low rival is worth more to a seller ($0.1000-0.0818=0.0182$)
+than matching a High rival ($0.0500-0.0365=0.0135$), so the rival is only
+indifferent if High is the more likely choice. The weight on High therefore
+does not mean that sellers prefer high commissions; both would earn more at
+$(L,L)$. In this equilibrium both sellers choose High with probability
+$0.3300$, both choose Low with probability $0.1811$, and they fail to match
+with probability $0.4889$.
 
 \paragraph{Platform revenue.} The platform's revenue differs between the two
-pure-strategy equilibria: $0.100$ per consumer under $(L,L)$ and $0.200$ under
+pure-strategy equilibria: $0.1000$ per consumer under $(L,L)$ and $0.2000$ under
 $(H,H)$. The platform does not choose the equilibrium, and the model does not
 say which one the sellers reach.
 
@@ -339,16 +351,16 @@ conditions~\eqref{eq:cond-ll} and~\eqref{eq:cond-hh}, with $\beta=1.5$.
   legend style={font=\footnotesize, at={(0.97,0.97)}, anchor=north east, fill=white},
   legend cell align=left]
 \addplot[thick, black] coordinates {
-  (0.00,0.742) (0.05,0.734) (0.10,0.726) (0.15,0.719) (0.20,0.711) (0.25,0.704)
-  (0.30,0.697) (0.35,0.690) (0.40,0.684) (0.45,0.677) (0.50,0.670) (0.55,0.664)
-  (0.60,0.658) (0.65,0.652) (0.70,0.646) (0.75,0.640) (0.80,0.634) (0.85,0.628)
-  (0.90,0.622) (0.95,0.617) (1.00,0.612)};
+  (0.00,0.7417) (0.05,0.7339) (0.10,0.7263) (0.15,0.7188) (0.20,0.7114) (0.25,0.7042)
+  (0.30,0.6972) (0.35,0.6903) (0.40,0.6835) (0.45,0.6769) (0.50,0.6704) (0.55,0.6640)
+  (0.60,0.6577) (0.65,0.6516) (0.70,0.6455) (0.75,0.6396) (0.80,0.6338) (0.85,0.6281)
+  (0.90,0.6225) (0.95,0.6170) (1.00,0.6116)};
 \addlegendentry{$(L,L)$ is an equilibrium below}
 \addplot[thick, black, dashed] coordinates {
-  (0.00,0.652) (0.05,0.637) (0.10,0.623) (0.15,0.609) (0.20,0.594) (0.25,0.580)
-  (0.30,0.566) (0.35,0.551) (0.40,0.537) (0.45,0.523) (0.50,0.508) (0.55,0.494)
-  (0.60,0.480) (0.65,0.465) (0.70,0.451) (0.75,0.437) (0.80,0.422) (0.85,0.408)
-  (0.90,0.394) (0.95,0.379) (1.00,0.365)};
+  (0.00,0.6518) (0.05,0.6374) (0.10,0.6231) (0.15,0.6087) (0.20,0.5944) (0.25,0.5800)
+  (0.30,0.5657) (0.35,0.5513) (0.40,0.5370) (0.45,0.5227) (0.50,0.5083) (0.55,0.4940)
+  (0.60,0.4796) (0.65,0.4653) (0.70,0.4509) (0.75,0.4366) (0.80,0.4222) (0.85,0.4079)
+  (0.90,0.3935) (0.95,0.3792) (1.00,0.3649)};
 \addlegendentry{$(H,H)$ is an equilibrium above}
 \addplot[gray, dotted, thick] coordinates {(0,0.5) (1,0.5)};
 \addlegendentry{Our value, $\rho=0.5$}
@@ -362,15 +374,15 @@ conditions~\eqref{eq:cond-ll} and~\eqref{eq:cond-hh}, with $\beta=1.5$.
   xmin=0, xmax=1, ymin=0.3, ymax=0.9,
   tick label style={font=\footnotesize}, label style={font=\small}]
 \addplot[thick, black] coordinates {
-  (0.00,0.539) (0.05,0.546) (0.10,0.553) (0.15,0.559) (0.20,0.564) (0.25,0.569)
-  (0.30,0.574) (0.35,0.578) (0.40,0.582) (0.45,0.585) (0.50,0.589) (0.55,0.592)
-  (0.60,0.594) (0.65,0.597) (0.70,0.600) (0.75,0.602) (0.80,0.604) (0.85,0.606)
-  (0.90,0.608) (0.95,0.610) (1.00,0.612)};
+  (0.00,0.5388) (0.05,0.5463) (0.10,0.5529) (0.15,0.5589) (0.20,0.5644) (0.25,0.5693)
+  (0.30,0.5738) (0.35,0.5780) (0.40,0.5818) (0.45,0.5853) (0.50,0.5886) (0.55,0.5916)
+  (0.60,0.5944) (0.65,0.5971) (0.70,0.5995) (0.75,0.6019) (0.80,0.6040) (0.85,0.6061)
+  (0.90,0.6080) (0.95,0.6098) (1.00,0.6116)};
 \addplot[thick, black, dashed] coordinates {
-  (0.00,0.781) (0.05,0.768) (0.10,0.754) (0.15,0.740) (0.20,0.725) (0.25,0.709)
-  (0.30,0.693) (0.35,0.676) (0.40,0.659) (0.45,0.640) (0.50,0.621) (0.55,0.601)
-  (0.60,0.579) (0.65,0.557) (0.70,0.534) (0.75,0.509) (0.80,0.484) (0.85,0.456)
-  (0.90,0.428) (0.95,0.397) (1.00,0.365)};
+  (0.00,0.7814) (0.05,0.7681) (0.10,0.7543) (0.15,0.7399) (0.20,0.7249) (0.25,0.7093)
+  (0.30,0.6931) (0.35,0.6762) (0.40,0.6585) (0.45,0.6401) (0.50,0.6208) (0.55,0.6006)
+  (0.60,0.5794) (0.65,0.5572) (0.70,0.5339) (0.75,0.5093) (0.80,0.4835) (0.85,0.4563)
+  (0.90,0.4275) (0.95,0.3971) (1.00,0.3649)};
 \addplot[gray, dotted, thick] coordinates {(0,0.5) (1,0.5)};
 \end{axis}
 \end{tikzpicture}
@@ -393,9 +405,9 @@ an equilibrium, as Section~\ref{sec:conditions} showed. The dashed lines fall
 as the share of neutral consumers grows: the more neutral consumers there are,
 the more demand the recommendation moves, and the easier it is to sustain high
 commissions. With the other consumers split equally, $(H,H)$ is an equilibrium
-if and only if at least $52.9\%$ of consumers are neutral. When the other
-consumers all prefer A, it takes at least $76.8\%$. One-sided preferences
-therefore make high commissions harder to sustain than balanced ones: the
+if and only if at least $52.90\%$ of consumers are neutral. When the other
+consumers all prefer A, it takes at least $76.84\%$. Concentrated preferences
+therefore make high commissions harder to sustain than diverse ones: the
 dominant seller has a loyal base it does not want to pay for.
 
 % -----------------------------------------------------------------------------
@@ -411,16 +423,17 @@ baseline values.
 \caption{Parameter values at which each equilibrium exists.}
 \label{tab:sensitivity}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{3}{c}{Margin ratio $\rho$} & Recommendation & Preference \\
 \cmidrule(lr){2-4}
 Scenario & $(L,L)$ if & $(H,H)$ if & Asymmetric if & $(H,H)$ if & $(H,H)$ if \\
 \midrule
-Balanced   & $\rho\le0.693$ & $\rho\ge0.556$ & never                     & $\beta>1.708$ & $|\dv|<1.598$ \\
-A-dominant & $\rho\le0.539$ & $\rho\ge0.781$ & $0.539\le\rho\le0.781$ & $\beta>2.707$ & $|\dv|<0.645$ \\
-B-dominant & $\rho\le0.539$ & $\rho\ge0.781$ & $0.539\le\rho\le0.781$ & $\beta>2.707$ & $|\dv|<0.645$ \\
-Neutral    & $\rho\le0.612$ & $\rho\ge0.365$ & never                     & $\beta>1.099$ & any \\
+Diverse          & $\rho\le0.6926$ & $\rho\ge0.5561$ & never                     & $\beta>1.7076$ & $|\dv|<1.5975$ \\
+Concentrated (A) & $\rho\le0.5388$ & $\rho\ge0.7814$ & $0.5388\le\rho\le0.7814$ & $\beta>2.7066$ & $|\dv|<0.6451$ \\
+Concentrated (B) & $\rho\le0.5388$ & $\rho\ge0.7814$ & $0.5388\le\rho\le0.7814$ & $\beta>2.7066$ & $|\dv|<0.6451$ \\
+New              & $\rho\le0.6116$ & $\rho\ge0.3649$ & never                     & $\beta>1.0986$ & any \\
 \bottomrule
 \end{tabular}
 
@@ -432,41 +445,41 @@ at baseline; the $\beta$ column holds $\rho$ and $|\dv|$ at baseline; the
 $|\dv|$ column holds $\beta$ and $\rho$ at baseline. $(L,L)$ is an equilibrium
 for every $\beta$ and every $|\dv|$ at $\rho=0.5$. In the asymmetric
 equilibrium the entrant chooses High and the dominant seller Low. Thresholds
-rounded to three decimals.
+rounded to four decimals.
 \end{minipage}
 \end{table}
 
 \paragraph{Recommendation effect.} A stronger recommendation effect makes high
 commissions easier to sustain. $(H,H)$ becomes an equilibrium for $\beta$ above
-$1.099$ under neutral demand, $1.708$ under balanced demand and $2.707$ under
-dominant demand. Because $\rho=0.5$, $(L,L)$ remains an equilibrium for every
+$1.0986$ in the new market, $1.7076$ in the diverse market and $2.7066$ in
+concentrated markets. Because $\rho=0.5$, $(L,L)$ remains an equilibrium for every
 $\beta$. Composition therefore changes which equilibria exist only for a
-moderate recommendation effect, between $1.099$ and $2.707$; it changes how
+moderate recommendation effect, between $1.0986$ and $2.7066$; it changes how
 profits are split at every $\beta$.
 
 \paragraph{Commission levels.} The margin ratio has the largest effect. When a
 high commission costs less of the margin ($\rho$ above $0.5$), low
 commissions stop being an equilibrium. For example, with $H=0.15$
-($\rho=0.75$), $(H,H)$ is the unique pure-strategy equilibrium under balanced
-and neutral demand, and dominant demand has an asymmetric equilibrium in which
+($\rho=0.75$), $(H,H)$ is the unique pure-strategy equilibrium in the diverse and
+new markets, and concentrated markets have an asymmetric equilibrium in which
 the entrant chooses High and the dominant seller Low: the entrant pays for the
 recommendation, while the dominant seller relies on the consumers who already
-prefer it. Below $\rho=0.365$ (for example, with $H=0.24$), $(L,L)$ is the
+prefer it. Below $\rho=0.3649$ (for example, with $H=0.24$), $(L,L)$ is the
 unique equilibrium in every scenario.
 
 \paragraph{Preference intensity.} Stronger intrinsic preferences weaken the
-recommendation. Under balanced demand, $(H,H)$ is an equilibrium only if
-$|\dv|<1.598$; under dominant demand, only if $|\dv|<0.645$. At our value
-$|\dv|=2$, neither holds, which is why only neutral demand sustains high
-commissions in Section~\ref{sec:equilibrium}. Neutral demand does not depend on
+recommendation. In the diverse market, $(H,H)$ is an equilibrium only if
+$|\dv|<1.5975$; in concentrated markets, only if $|\dv|<0.6451$. At our value
+$|\dv|=2$, neither holds, which is why only the new market sustains high
+commissions in Section~\ref{sec:equilibrium}. The new market does not depend on
 $|\dv|$.
 
 \paragraph{What is robust.} Two results hold across all the variations above.
-First, neutral demand is always the most favourable to high commissions: it
+First, the new market is always the most favourable to high commissions: it
 sustains $(H,H)$ at the lowest recommendation effect and the lowest margin
 ratio. Second, composition always decides how profits are split between the
-sellers. Whether low commissions are the only equilibrium under balanced or
-dominant demand, however, depends on how much of the margin a high commission
+sellers. Whether low commissions are the only equilibrium in diverse or
+concentrated markets, however, depends on how much of the margin a high commission
 costs; at our parameter values it costs exactly half, the point at which low
 commissions are guaranteed to be an equilibrium.
 
@@ -478,8 +491,8 @@ The results illustrate that consumer preference composition affects sellers'
 expected demand, their expected profits, and their incentives to compete through
 commissions.
 
-In the balanced-demand scenario, both sellers obtain equal expected profits and
-choose low commissions. In the A-dominant and B-dominant scenarios, the dominant
+In the diverse market, both sellers obtain equal expected profits and
+choose low commissions. In the two concentrated markets, the dominant
 seller captures a substantially larger share of expected profits. Nevertheless,
 both sellers continue to choose low commissions under the specified parameters.
 For the dominant seller, offering a higher commission never generates enough
@@ -487,22 +500,23 @@ additional demand to compensate for the reduction in its margin; given that the
 dominant seller keeps a low commission, the same holds for the entrant.
 Section~\ref{sec:sensitivity} shows that this depends on how costly the high
 commission is: if it costs somewhat less than half of the margin ($\rho$
-between $0.539$ and $0.781$), the entrant chooses High while the dominant seller
+between $0.5388$ and $0.7814$), the entrant chooses High while the dominant seller
 stays Low.
 
-The neutral-demand scenario produces a different strategic outcome. When no
+The new market produces a different strategic outcome. When no
 consumer has an intrinsic preference, the recommendation moves more demand than
 in the other scenarios (Table~\ref{tab:demand}). A seller that matches its
 rival's high commission keeps half of the recommendations, while a seller that
 stays low loses the recommendation and most of its sales. This makes High a
-best response to High, so the game has two pure-strategy Nash equilibria,
-$(L,L)$ and $(H,H)$, as well as a symmetric mixed-strategy equilibrium. The
-static model does not tell us which pure equilibrium is selected.
+best response to High, so the game has three Nash equilibria: two in pure
+strategies, $(L,L)$ and $(H,H)$, and a symmetric mixed-strategy equilibrium in
+which each seller chooses High with probability $0.5744$. The static model
+does not tell us which of them is selected.
 
 Platform revenue follows from the sellers' choices. In Scenarios~1--3, it is
-$0.100$ per consumer at the unique equilibrium $(L,L)$: composition changes how
-profits are split between sellers, not platform revenue. Under neutral demand,
-it is $0.100$ at $(L,L)$ and $0.200$ at $(H,H)$.
+$0.1000$ per consumer at the unique equilibrium $(L,L)$: composition changes how
+profits are split between sellers, not platform revenue. In the new market,
+it is $0.1000$ at $(L,L)$ and $0.2000$ at $(H,H)$.
 
 % =============================================================================
 \section{Conclusion}
@@ -511,14 +525,16 @@ it is $0.100$ at $(L,L)$ and $0.200$ at $(H,H)$.
 This paper shows that consumer preference composition shapes competition for
 platform recommendations. It affects sellers' expected demand and profits, their
 commission decisions, and the structure of Nash equilibria. Under our
-parameters, when preferences are balanced or one seller has an intrinsic
-advantage, both sellers choose low commissions. When consumers are neutral, both
-low and high commissions can be equilibria.
+parameters, in a diverse market or a market concentrated on one seller, both
+sellers choose low commissions. In a new market, where consumers are neutral,
+there are three equilibria: both sellers choose low commissions, both choose
+high commissions, or each chooses the high commission with probability
+$0.5744$.
 
-The sensitivity analysis qualifies these results. Neutral demand is always the
+The sensitivity analysis qualifies these results. The new market is always the
 most favourable to high commissions, and composition always shapes how profits
 are split. With the other consumers split equally between the two products,
-high commissions can be sustained once at least $52.9\%$ of consumers are
+high commissions can be sustained once at least $52.90\%$ of consumers are
 neutral. Low commissions, however, are guaranteed to be an equilibrium only
 because, at our parameter values, a high commission costs half of the seller's
 margin. When it costs less, high commissions or asymmetric outcomes, in which
@@ -526,7 +542,7 @@ the entrant pays for the recommendation, appear even without neutral
 consumers.
 
 The platform's expected revenue follows from these decisions: it changes across
-equilibria only under neutral demand. The four scenarios illustrate that changes in consumer
+equilibria only in the new market. The four scenarios illustrate that changes in consumer
 preferences can alter the distribution of economic gains and the structure of
 Nash equilibria, even when the recommendation effect and all other model
 parameters remain fixed.
@@ -603,10 +619,10 @@ $Q_B(r)=1-Q_A(r)$.
 \toprule
 Scenario & $\dv_i=+2$ & $\dv_i=0$ & $\dv_i=-2$ \\
 \midrule
-Balanced   &   500 &   500 &   500 \\
-A-dominant & 1,500 &     0 &     0 \\
-B-dominant &     0 &     0 & 1,500 \\
-Neutral    &     0 & 1,500 &     0 \\
+Diverse market          &   500 &   500 &   500 \\
+Concentrated market (A) & 1,500 &     0 &     0 \\
+Concentrated market (B) &     0 &     0 & 1,500 \\
+New market              &     0 & 1,500 &     0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -619,10 +635,10 @@ Neutral    &     0 & 1,500 &     0 \\
 \toprule
 Scenario & A recommended, $Q_A(A)$ & B recommended, $Q_A(B)$ \\
 \midrule
-Balanced   & 0.722 & 0.278 \\
-A-dominant & 0.971 & 0.622 \\
-B-dominant & 0.378 & 0.029 \\
-Neutral    & 0.818 & 0.182 \\
+Diverse market          & 0.7219 & 0.2781 \\
+Concentrated market (A) & 0.9707 & 0.6225 \\
+Concentrated market (B) & 0.3775 & 0.0293 \\
+New market              & 0.8176 & 0.1824 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -686,8 +702,8 @@ therefore depends on the commission rates and on aggregate consumer demand:
 \end{equation}
 Since every consumer purchases exactly one product, $Q_A(r^*)+Q_B(r^*)=1$.
 When both sellers choose the same commission, the platform's expected revenue
-per consumer therefore equals that common commission: $0.100$ at $(L,L)$ and
-$0.200$ at $(H,H)$, in every scenario.
+per consumer therefore equals that common commission: $0.1000$ at $(L,L)$ and
+$0.2000$ at $(H,H)$, in every scenario.
 
 % -----------------------------------------------------------------------------
 \subsection{Nash Equilibrium and Mixed-Strategy Derivations}
@@ -700,30 +716,30 @@ scenario, the four possible strategy profiles are
   (L,L),\quad(L,H),\quad(H,L),\quad(H,H).
 \end{equation}
 
-\paragraph{Scenario 1 (balanced).} Low is a strictly dominant strategy for both
-sellers under the specified parameter values. Seller~A earns $0.100>0.072$
-when B chooses Low and $0.056>0.050$ when B chooses High; by symmetry, the same
+\paragraph{Scenario 1 (diverse market).} Low is a strictly dominant strategy for both
+sellers under the specified parameter values. Seller~A earns $0.1000>0.0722$
+when B chooses Low and $0.0556>0.0500$ when B chooses High; by symmetry, the same
 holds for Seller~B. The unique Nash equilibrium is $(L,L)$.
 
-\paragraph{Scenario 2 (A-dominant).} Low is strictly dominant for Seller~A,
-which earns $0.159>0.097$ when B chooses Low and $0.124>0.080$ when B chooses
-High. Low is not dominant for Seller~B: B earns $0.041>0.038$ by choosing Low
-when A chooses Low, but $0.020>0.006$ by choosing High when A chooses High.
+\paragraph{Scenario 2 (concentrated market A).} Low is strictly dominant for Seller~A,
+which earns $0.1593>0.0971$ when B chooses Low and $0.1245>0.0797$ when B chooses
+High. Low is not dominant for Seller~B: B earns $0.0407>0.0378$ by choosing Low
+when A chooses Low, but $0.0203>0.0059$ by choosing High when A chooses High.
 Once A's dominated strategy High is removed, B's best response to Low is
 Low. Thus, $(L,L)$ is the unique Nash equilibrium, obtained through iterated
 elimination of strictly dominated strategies.
 
-\paragraph{Scenario 3 (B-dominant).} Symmetrically, Low is strictly dominant for
-Seller~B, which earns $0.159>0.097$ when A chooses Low and $0.124>0.080$ when
+\paragraph{Scenario 3 (concentrated market B).} Symmetrically, Low is strictly dominant for
+Seller~B, which earns $0.1593>0.0971$ when A chooses Low and $0.1245>0.0797$ when
 A chooses High. Low is not dominant for Seller~A, whose best response is Low
-against Low ($0.041>0.038$) and High against High ($0.020>0.006$). Given
+against Low ($0.0407>0.0378$) and High against High ($0.0203>0.0059$). Given
 that B chooses Low, A's best response is Low. Thus, $(L,L)$ is the unique Nash
 equilibrium, obtained through iterated elimination of strictly dominated
 strategies.
 
-\paragraph{Scenario 4 (neutral).} The payoff matrix is symmetric. Neither
+\paragraph{Scenario 4 (new market).} The payoff matrix is symmetric. Neither
 strategy is dominant: each seller's best response is Low against Low
-($0.100>0.082$) and High against High ($0.050>0.036$). The game has two
+($0.1000>0.0818$) and High against High ($0.0500>0.0365$). The game has two
 pure-strategy equilibria:
 \begin{equation}
   (L,L),\qquad(H,H).
@@ -743,14 +759,14 @@ Solving this indifference condition gives
   p=
   \frac{\pi(L,L)-\pi(H,L)}
   {\pi(L,L)-\pi(L,H)-\pi(H,L)+\pi(H,H)}
-  \approx 0.574,
+  \approx 0.5744,
 \end{equation}
 where the right-hand side is evaluated with the unrounded payoffs and reported
-to three decimal places. Hence, each seller chooses High with probability
-approximately $0.574$ and Low with probability approximately $0.426$.
+to four decimal places. Hence, each seller chooses High with probability
+approximately $0.5744$ and Low with probability approximately $0.4256$.
 
-The static game does not provide a criterion for selecting between the two
-pure-strategy equilibria. Explaining which equilibrium is more likely would
+The static game does not provide a criterion for selecting among the three
+equilibria. Explaining which equilibrium is more likely would
 require a selection mechanism, such as coordination or learning.
 
 % -----------------------------------------------------------------------------
@@ -782,7 +798,7 @@ $Q_j^{\text{lose}}>0$ under logit choice,
 $Q_j^{\text{tie}}/Q_j^{\text{win}}>1/2$ for every seller, composition and
 $\beta$. Hence condition~\eqref{eq:cond-ll} holds whenever $\rho\le1/2$. The
 bound cannot be improved: as $\beta$ grows, $Q_j^{\text{lose}}$ tends to zero
-under neutral demand and the ratio tends to $1/2$, so for any $\rho>1/2$ a
+in the new market and the ratio tends to $1/2$, so for any $\rho>1/2$ a
 large enough recommendation effect breaks $(L,L)$.
 
 \paragraph{Computation.} The thresholds for $\rho$ in
@@ -799,8 +815,8 @@ $\rho\in[0.01,0.99]$.
 each seller choose any commission on a grid from $0$ to $m=0.30$, with the same
 recommendation rule and demand. With a step of $0.10$ (commissions $0$, $0.10$,
 $0.20$, $0.30$), the pure-strategy equilibria are $(0,0)$ and $(0.10,0.10)$
-under balanced demand, $(0,0.10)$ under A-dominant demand, $(0.10,0)$ under
-B-dominant demand and $(0.10,0.10)$ under neutral demand. With steps of $0.05$,
+in the diverse market, $(0,0.10)$ in concentrated market (A), $(0.10,0)$ in
+concentrated market (B) and $(0.10,0.10)$ in the new market. With steps of $0.05$,
 $0.02$, $0.01$ and $0.005$, no scenario has a pure-strategy equilibrium, for
 the reasons given in the footnote of Section~\ref{sec:model}.
 
