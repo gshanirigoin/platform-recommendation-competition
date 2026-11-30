@@ -3,7 +3,7 @@
 %  The Role of Consumer Preference Composition
 %  Revised design -- Economics for Data-Driven Decision Making capstone
 %
-%  Compile:  latexmk -pdf main_new.tex      (pdflatex)
+%  Compile:  latexmk -pdf main.tex      (pdflatex)
 %
 %  All payoffs are per consumer and were computed from the model in the
 %  Appendix (beta = 1.5, m = 0.30, L = 0.10, H = 0.20, Delta v in {+2, 0, -2}).
@@ -32,6 +32,10 @@
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \usepackage{enumitem}
+
+% ---- Figures
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 % ---- Colour, links
 \usepackage{xcolor}
@@ -71,7 +75,9 @@ We examine four demand scenarios that represent different market structures:
 balanced demand, A-dominant demand, B-dominant demand, and neutral demand. By
 keeping the recommendation effect and all other model parameters fixed, we
 isolate the role of consumers' intrinsic preferences in shaping strategic
-outcomes.
+outcomes. We then vary the parameters one at a time, and the share of neutral
+consumers continuously, to see which of these results depend on the chosen
+values.
 
 % =============================================================================
 \section{Model Overview}
@@ -79,7 +85,21 @@ outcomes.
 
 There are two sellers, A and B, competing for a platform recommendation. Each
 seller chooses between a low commission, $L=0.10$, and a high commission,
-$H=0.20$. Both sellers have an identical pre-commission margin of $m=0.30$.
+$H=0.20$.\footnote{We restrict commissions to two levels, which can be read as a
+standard and a promoted commission tier. If each seller could choose any
+commission between $0$ and $m$, the game would have no pure-strategy
+equilibrium, much as in Bertrand competition, except that sellers bid each
+other up instead of undercutting prices. At any common commission below $m$, a
+seller gains by offering slightly more: it wins the recommendation outright
+at almost no cost in margin. At a common commission of $m$ both sellers earn
+zero, and either gains by cutting its commission to zero. And when commissions
+differ, the seller that loses the recommendation prefers a zero commission,
+after which its rival wants the smallest positive commission, which does not
+exist. Any equilibrium would therefore involve randomised commissions. A
+numerical check on grids of commissions from $0$ to $m$ confirms this: with
+steps of $0.05$ or finer, none of the four scenarios has a pure-strategy
+equilibrium (Appendix~\ref{app:sensitivity}).} Both sellers have an identical
+pre-commission margin of $m=0.30$.
 
 The platform recommends the seller offering the higher commission. If both
 sellers offer the same commission, the platform selects each seller with
@@ -87,7 +107,8 @@ probability $1/2$.
 
 Consumers choose between the two products based on their intrinsic preferences
 and the effect of the platform's recommendation. The recommendation effect,
-$\beta=1.5$, is positive and fixed across all scenarios. The only element that
+$\beta=1.5$, is positive and fixed across all scenarios (Section~\ref{sec:sensitivity}
+varies it). The only element that
 changes across scenarios is the distribution of consumers' intrinsic
 preferences. A consumer who prefers A has an intrinsic preference difference
 $\dv_i = v_{iA}-v_{iB} = +2$, a neutral consumer has $\dv_i=0$, and a consumer
@@ -245,6 +266,211 @@ $(H,H)$. The platform does not choose the equilibrium, and the model does not
 say which one the sellers reach.
 
 % =============================================================================
+\section{Sensitivity Analysis}
+\label{sec:sensitivity}
+
+The results in Section~\ref{sec:equilibrium} use one set of parameter values.
+This section asks which of them depend on those values. We change one element
+at a time and solve the game again. All values are computed exactly from the
+model, without simulation; the script \texttt{model/payoffs.py} reproduces them.
+
+% -----------------------------------------------------------------------------
+\subsection{What the Equilibrium Conditions Depend On}
+\label{sec:conditions}
+
+For each seller $j$, let $Q_j^{\text{win}}$ be its demand when it is
+recommended, $Q_j^{\text{lose}}$ its demand when its rival is recommended, and
+$Q_j^{\text{tie}}=\tfrac12\bigl(Q_j^{\text{win}}+Q_j^{\text{lose}}\bigr)$ its
+expected demand when commissions are equal. Every equilibrium condition
+compares a profit at margin $m-L$ with a profit at margin $m-H$, so the
+commission levels and the margin matter only through the ratio
+\begin{equation}
+  \rho=\frac{m-H}{m-L},
+\end{equation}
+the share of its margin that a seller keeps when it raises its commission from
+Low to High. At our parameter values, $\rho=0.10/0.20=0.5$. The two symmetric
+profiles are equilibria under simple conditions (derivations in
+Appendix~\ref{app:sensitivity}):
+\begin{align}
+  (L,L)\ \text{is an equilibrium} &\iff
+  \rho\le\frac{Q_j^{\text{tie}}}{Q_j^{\text{win}}}\ \text{for both sellers,}
+  \label{eq:cond-ll}\\
+  (H,H)\ \text{is an equilibrium} &\iff
+  \rho\ge\frac{Q_j^{\text{lose}}}{Q_j^{\text{tie}}}\ \text{for both sellers.}
+  \label{eq:cond-hh}
+\end{align}
+Condition~\eqref{eq:cond-ll} says that winning the recommendation must not raise
+demand enough to make up for the lower margin. Condition~\eqref{eq:cond-hh} says
+that a seller facing a High rival must lose enough demand by staying Low to make
+matching worthwhile.
+
+Since
+$Q_j^{\text{tie}}/Q_j^{\text{win}}=\tfrac12+Q_j^{\text{lose}}/(2Q_j^{\text{win}})$
+is always above $1/2$, condition~\eqref{eq:cond-ll} holds whenever
+$\rho\le1/2$, that is, whenever $H\ge(m+L)/2$. In that case $(L,L)$ is an
+equilibrium for every composition of demand and every recommendation effect.
+Our value $H=0.20$ equals $(m+L)/2$ exactly. The fact that $(L,L)$ is an
+equilibrium in all four scenarios is therefore partly a consequence of this
+choice: a high commission costs half of the seller's margin. The scenarios
+still differ in whether $(H,H)$ is also an equilibrium, which is where
+composition matters at our parameter values.
+
+% -----------------------------------------------------------------------------
+\subsection{Composition as a Continuous Variable}
+\label{sec:continuous-mix}
+
+The four scenarios are points in a wider set of possible markets. Let $s$ be
+the share of neutral consumers. We follow two paths from $s=0$ to $s=1$: in the
+first, the remaining consumers are split equally between those who prefer A and
+those who prefer B; in the second, they all prefer A. For each value of $s$,
+Figure~\ref{fig:mix} plots the largest $\rho$ at which $(L,L)$ is an
+equilibrium and the smallest $\rho$ at which $(H,H)$ is an equilibrium, from
+conditions~\eqref{eq:cond-ll} and~\eqref{eq:cond-hh}, with $\beta=1.5$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.49\textwidth, height=6.2cm,
+  title={\small (a) Others split equally between A and B},
+  xlabel={Share of neutral consumers, $s$}, ylabel={Margin ratio $\rho$},
+  xmin=0, xmax=1, ymin=0.3, ymax=0.9,
+  tick label style={font=\footnotesize}, label style={font=\small},
+  legend style={font=\footnotesize, at={(0.97,0.97)}, anchor=north east, fill=white},
+  legend cell align=left]
+\addplot[thick, black] coordinates {
+  (0.00,0.742) (0.05,0.734) (0.10,0.726) (0.15,0.719) (0.20,0.711) (0.25,0.704)
+  (0.30,0.697) (0.35,0.690) (0.40,0.684) (0.45,0.677) (0.50,0.670) (0.55,0.664)
+  (0.60,0.658) (0.65,0.652) (0.70,0.646) (0.75,0.640) (0.80,0.634) (0.85,0.628)
+  (0.90,0.622) (0.95,0.617) (1.00,0.612)};
+\addlegendentry{$(L,L)$ is an equilibrium below}
+\addplot[thick, black, dashed] coordinates {
+  (0.00,0.652) (0.05,0.637) (0.10,0.623) (0.15,0.609) (0.20,0.594) (0.25,0.580)
+  (0.30,0.566) (0.35,0.551) (0.40,0.537) (0.45,0.523) (0.50,0.508) (0.55,0.494)
+  (0.60,0.480) (0.65,0.465) (0.70,0.451) (0.75,0.437) (0.80,0.422) (0.85,0.408)
+  (0.90,0.394) (0.95,0.379) (1.00,0.365)};
+\addlegendentry{$(H,H)$ is an equilibrium above}
+\addplot[gray, dotted, thick] coordinates {(0,0.5) (1,0.5)};
+\addlegendentry{Our value, $\rho=0.5$}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.49\textwidth, height=6.2cm,
+  title={\small (b) Others all prefer A},
+  xlabel={Share of neutral consumers, $s$},
+  xmin=0, xmax=1, ymin=0.3, ymax=0.9,
+  tick label style={font=\footnotesize}, label style={font=\small}]
+\addplot[thick, black] coordinates {
+  (0.00,0.539) (0.05,0.546) (0.10,0.553) (0.15,0.559) (0.20,0.564) (0.25,0.569)
+  (0.30,0.574) (0.35,0.578) (0.40,0.582) (0.45,0.585) (0.50,0.589) (0.55,0.592)
+  (0.60,0.594) (0.65,0.597) (0.70,0.600) (0.75,0.602) (0.80,0.604) (0.85,0.606)
+  (0.90,0.608) (0.95,0.610) (1.00,0.612)};
+\addplot[thick, black, dashed] coordinates {
+  (0.00,0.781) (0.05,0.768) (0.10,0.754) (0.15,0.740) (0.20,0.725) (0.25,0.709)
+  (0.30,0.693) (0.35,0.676) (0.40,0.659) (0.45,0.640) (0.50,0.621) (0.55,0.601)
+  (0.60,0.579) (0.65,0.557) (0.70,0.534) (0.75,0.509) (0.80,0.484) (0.85,0.456)
+  (0.90,0.428) (0.95,0.397) (1.00,0.365)};
+\addplot[gray, dotted, thick] coordinates {(0,0.5) (1,0.5)};
+\end{axis}
+\end{tikzpicture}
+\caption{Equilibria by share of neutral consumers and margin ratio
+$\rho=(m-H)/(m-L)$.}
+\label{fig:mix}
+\begin{minipage}{0.95\textwidth}
+\footnotesize\textit{Notes:} Computed exactly from the model with $\beta=1.5$
+and $\dv_i\in\{+2,0,-2\}$; no simulation. Below the solid line $(L,L)$ is an
+equilibrium; above the dashed line $(H,H)$ is an equilibrium. Where the dashed
+line lies below the solid line, both are equilibria. Where it lies above, as in
+panel~(b) for low $s$, neither symmetric profile is an equilibrium between the
+lines, and the equilibrium is asymmetric: the entrant chooses High and the
+dominant seller Low. Values at $s=0,0.05,\dots,1$, from \texttt{model/payoffs.py}.
+\end{minipage}
+\end{figure}
+
+At our value $\rho=0.5$, the solid lines stay above $0.5$, so $(L,L)$ is always
+an equilibrium, as Section~\ref{sec:conditions} showed. The dashed lines fall
+as the share of neutral consumers grows: the more neutral consumers there are,
+the more demand the recommendation moves, and the easier it is to sustain high
+commissions. With the other consumers split equally, $(H,H)$ is an equilibrium
+if and only if at least $52.9\%$ of consumers are neutral. When the other
+consumers all prefer A, it takes at least $76.8\%$. One-sided preferences
+therefore make high commissions harder to sustain than balanced ones: the
+dominant seller has a loyal base it does not want to pay for.
+
+% -----------------------------------------------------------------------------
+\subsection{Recommendation Effect, Commission Levels and Preference Intensity}
+\label{sec:other-params}
+
+Table~\ref{tab:sensitivity} summarises how the equilibria of the four scenarios
+change with the remaining parameters, each varied with the others at their
+baseline values.
+
+\begin{table}[H]
+\centering
+\caption{Parameter values at which each equilibrium exists.}
+\label{tab:sensitivity}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Margin ratio $\rho$} & Recommendation & Preference \\
+\cmidrule(lr){2-4}
+Scenario & $(L,L)$ if & $(H,H)$ if & Asymmetric if & $(H,H)$ if & $(H,H)$ if \\
+\midrule
+Balanced   & $\rho\le0.693$ & $\rho\ge0.556$ & never                     & $\beta>1.708$ & $|\dv|<1.598$ \\
+A-dominant & $\rho\le0.539$ & $\rho\ge0.781$ & $0.539\le\rho\le0.781$ & $\beta>2.707$ & $|\dv|<0.645$ \\
+B-dominant & $\rho\le0.539$ & $\rho\ge0.781$ & $0.539\le\rho\le0.781$ & $\beta>2.707$ & $|\dv|<0.645$ \\
+Neutral    & $\rho\le0.612$ & $\rho\ge0.365$ & never                     & $\beta>1.099$ & any \\
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\begin{minipage}{0.95\textwidth}
+\footnotesize\textit{Notes:} Baseline: $\beta=1.5$, $\rho=0.5$ ($m=0.30$,
+$L=0.10$, $H=0.20$), $|\dv|=2$. The $\rho$ columns hold $\beta$ and $|\dv|$
+at baseline; the $\beta$ column holds $\rho$ and $|\dv|$ at baseline; the
+$|\dv|$ column holds $\beta$ and $\rho$ at baseline. $(L,L)$ is an equilibrium
+for every $\beta$ and every $|\dv|$ at $\rho=0.5$. In the asymmetric
+equilibrium the entrant chooses High and the dominant seller Low. Thresholds
+rounded to three decimals.
+\end{minipage}
+\end{table}
+
+\paragraph{Recommendation effect.} A stronger recommendation effect makes high
+commissions easier to sustain. $(H,H)$ becomes an equilibrium for $\beta$ above
+$1.099$ under neutral demand, $1.708$ under balanced demand and $2.707$ under
+dominant demand. Because $\rho=0.5$, $(L,L)$ remains an equilibrium for every
+$\beta$. Composition therefore changes which equilibria exist only for a
+moderate recommendation effect, between $1.099$ and $2.707$; it changes how
+profits are split at every $\beta$.
+
+\paragraph{Commission levels.} The margin ratio has the largest effect. When a
+high commission costs less of the margin ($\rho$ above $0.5$), low
+commissions stop being an equilibrium. For example, with $H=0.15$
+($\rho=0.75$), $(H,H)$ is the unique pure-strategy equilibrium under balanced
+and neutral demand, and dominant demand has an asymmetric equilibrium in which
+the entrant chooses High and the dominant seller Low: the entrant pays for the
+recommendation, while the dominant seller relies on the consumers who already
+prefer it. Below $\rho=0.365$ (for example, with $H=0.24$), $(L,L)$ is the
+unique equilibrium in every scenario.
+
+\paragraph{Preference intensity.} Stronger intrinsic preferences weaken the
+recommendation. Under balanced demand, $(H,H)$ is an equilibrium only if
+$|\dv|<1.598$; under dominant demand, only if $|\dv|<0.645$. At our value
+$|\dv|=2$, neither holds, which is why only neutral demand sustains high
+commissions in Section~\ref{sec:equilibrium}. Neutral demand does not depend on
+$|\dv|$.
+
+\paragraph{What is robust.} Two results hold across all the variations above.
+First, neutral demand is always the most favourable to high commissions: it
+sustains $(H,H)$ at the lowest recommendation effect and the lowest margin
+ratio. Second, composition always decides how profits are split between the
+sellers. Whether low commissions are the only equilibrium under balanced or
+dominant demand, however, depends on how much of the margin a high commission
+costs; at our parameter values it costs exactly half, the point at which low
+commissions are guaranteed to be an equilibrium.
+
+% =============================================================================
 \section{Comparative Discussion}
 \label{sec:discussion}
 
@@ -259,6 +485,10 @@ both sellers continue to choose low commissions under the specified parameters.
 For the dominant seller, offering a higher commission never generates enough
 additional demand to compensate for the reduction in its margin; given that the
 dominant seller keeps a low commission, the same holds for the entrant.
+Section~\ref{sec:sensitivity} shows that this depends on how costly the high
+commission is: if it costs somewhat less than half of the margin ($\rho$
+between $0.539$ and $0.781$), the entrant chooses High while the dominant seller
+stays Low.
 
 The neutral-demand scenario produces a different strategic outcome. When no
 consumer has an intrinsic preference, the recommendation moves more demand than
@@ -284,6 +514,16 @@ commission decisions, and the structure of Nash equilibria. Under our
 parameters, when preferences are balanced or one seller has an intrinsic
 advantage, both sellers choose low commissions. When consumers are neutral, both
 low and high commissions can be equilibria.
+
+The sensitivity analysis qualifies these results. Neutral demand is always the
+most favourable to high commissions, and composition always shapes how profits
+are split. With the other consumers split equally between the two products,
+high commissions can be sustained once at least $52.9\%$ of consumers are
+neutral. Low commissions, however, are guaranteed to be an equilibrium only
+because, at our parameter values, a high commission costs half of the seller's
+margin. When it costs less, high commissions or asymmetric outcomes, in which
+the entrant pays for the recommendation, appear even without neutral
+consumers.
 
 The platform's expected revenue follows from these decisions: it changes across
 equilibria only under neutral demand. The four scenarios illustrate that changes in consumer
@@ -512,5 +752,56 @@ approximately $0.574$ and Low with probability approximately $0.426$.
 The static game does not provide a criterion for selecting between the two
 pure-strategy equilibria. Explaining which equilibrium is more likely would
 require a selection mechanism, such as coordination or learning.
+
+% -----------------------------------------------------------------------------
+\subsection{Equilibrium Conditions and Sensitivity Analysis}
+\label{app:sensitivity}
+
+\paragraph{Equilibrium conditions.} Using the notation of
+Section~\ref{sec:conditions}, each profile is an equilibrium when neither seller
+gains by switching its commission. At $(L,L)$, seller $j$ must not gain by
+raising its commission and winning the recommendation:
+$(m-L)\,Q_j^{\text{tie}}\ge(m-H)\,Q_j^{\text{win}}$, which is
+condition~\eqref{eq:cond-ll} after dividing by $m-L$. At $(H,H)$, seller $j$
+must not gain by cutting its commission and losing the recommendation:
+$(m-H)\,Q_j^{\text{tie}}\ge(m-L)\,Q_j^{\text{lose}}$, which is
+condition~\eqref{eq:cond-hh}. At $(H,L)$, Seller~A must keep High,
+$(m-H)\,Q_A^{\text{win}}\ge(m-L)\,Q_A^{\text{tie}}$, and Seller~B must keep
+Low, $(m-L)\,Q_B^{\text{lose}}\ge(m-H)\,Q_B^{\text{tie}}$. Together these give
+\begin{equation}
+  (H,L)\ \text{is an equilibrium}\iff
+  \frac{Q_A^{\text{tie}}}{Q_A^{\text{win}}}\le\rho\le
+  \frac{Q_B^{\text{lose}}}{Q_B^{\text{tie}}},
+\end{equation}
+and $(L,H)$ is the mirror image. All conditions depend on $m$, $L$ and $H$ only
+through $\rho$.
+
+\paragraph{Low commissions when $\rho\le1/2$.} Because
+$Q_j^{\text{tie}}=\tfrac12(Q_j^{\text{win}}+Q_j^{\text{lose}})$ and
+$Q_j^{\text{lose}}>0$ under logit choice,
+$Q_j^{\text{tie}}/Q_j^{\text{win}}>1/2$ for every seller, composition and
+$\beta$. Hence condition~\eqref{eq:cond-ll} holds whenever $\rho\le1/2$. The
+bound cannot be improved: as $\beta$ grows, $Q_j^{\text{lose}}$ tends to zero
+under neutral demand and the ratio tends to $1/2$, so for any $\rho>1/2$ a
+large enough recommendation effect breaks $(L,L)$.
+
+\paragraph{Computation.} The thresholds for $\rho$ in
+Table~\ref{tab:sensitivity} and Figure~\ref{fig:mix} are the ratios above,
+evaluated with unrounded demands. The thresholds for $\beta$, $|\dv|$ and the
+share of neutral consumers $s$ are found by bisection on the exact payoffs;
+along each of these parameters the result switches only once, which we checked
+on fine grids. The script \texttt{model/payoffs.py} also checks the closed-form
+conditions against a direct search over all four profiles, for
+$\beta\in[0.5,4]$, all mixes of the three consumer types in steps of $0.1$, and
+$\rho\in[0.01,0.99]$.
+
+\paragraph{Many commission levels.} To check the two-level restriction, we let
+each seller choose any commission on a grid from $0$ to $m=0.30$, with the same
+recommendation rule and demand. With a step of $0.10$ (commissions $0$, $0.10$,
+$0.20$, $0.30$), the pure-strategy equilibria are $(0,0)$ and $(0.10,0.10)$
+under balanced demand, $(0,0.10)$ under A-dominant demand, $(0.10,0)$ under
+B-dominant demand and $(0.10,0.10)$ under neutral demand. With steps of $0.05$,
+$0.02$, $0.01$ and $0.005$, no scenario has a pure-strategy equilibrium, for
+the reasons given in the footnote of Section~\ref{sec:model}.
 
 \end{document}

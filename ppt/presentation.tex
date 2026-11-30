@@ -1,0 +1,24 @@
+% =============================================================================
+%  Competition for Platform Recommendations -- PRESENTATION deck (live talk)
+%  Title slide + the same 5 main slides as submission.tex + appendix.
+%  Main slides show buttons linking to the appendix; appendix slides link back.
+%
+%  Files: preamble.tex (theme, macros), core.tex (the 5 slides),
+%         appendix.tex (appendix slides, only in this deck).
+%  Compile: latexmk -pdf presentation.tex   (pdfLaTeX; in Overleaf, upload the
+%  whole ppt/ folder and set presentation.tex as the main document).
+% =============================================================================
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\input{preamble}
+\withappendixtrue
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\end{frame}
+
+\input{core}
+\input{appendix}
+
+\end{document}

@@ -42,13 +42,16 @@ Appendix.
 | Path | Content |
 |---|---|
 | `paper/main.tex`, `paper/main.pdf` | The paper (LaTeX, self-contained, no bibliography file) and its PDF |
-| `ppt/main.tex`, `ppt/main.pdf` | The 8-slide Beamer presentation and its PDF |
+| `ppt/submission.tex`, `ppt/submission.pdf` | 5-slide deck sent to the professors (title + 5 slides, no appendix) |
+| `ppt/presentation.tex`, `ppt/presentation.pdf` | Deck for the live talk: the same 5 slides + appendix, with links between them |
+| `ppt/core.tex`, `ppt/appendix.tex`, `ppt/preamble.tex` | Shared sources: the 5 main slides (only copy), the appendix slides, theme and macros |
 | `model/payoffs.py` | Reproduces every number in the paper and the slides |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Python environment (3.12, no third-party dependencies) |
 
-Both PDFs are versioned, so you can read them without compiling. LaTeX build
-files are not versioned. After editing a `main.tex`, recompile it and commit the
-updated PDF together with the source, so the two stay in sync.
+All PDFs are versioned, so you can read them without compiling. LaTeX build
+files are not versioned. After editing a source, recompile and commit the
+updated PDFs together with the sources, so they stay in sync. The 5 main slides
+live only in `ppt/core.tex`: after editing it, recompile **both** decks.
 
 ## Getting started
 
@@ -73,27 +76,38 @@ For each scenario it prints:
 - the platform's revenue;
 - the equilibria, including the mixed equilibrium in Scenario 4.
 
+It then prints the mechanism, equilibrium selection in the neutral market,
+consumer mismatch, robustness checks, and a sensitivity analysis: how the
+equilibria change when the recommendation effect β, the margin ratio
+(m − H)/(m − L), the preference intensity |Δv| or the consumer mix change. The
+analysis is exact (no simulation); its closed-form conditions are checked
+against a brute-force search when the script runs.
+
 All values are computed unrounded and printed to 3 decimals, as in the paper.
 
 ### Compile the paper and the slides
 
-To compile, first download the source file: clone the repository (above) or
-download `paper/main.tex` and/or `ppt/main.tex` from it. Each `main.tex` is
-self-contained: it needs no other file (no images, no `.bib`, no custom style).
-Both documents are also available already compiled: `paper/main.pdf` and
-`ppt/main.pdf`.
+To compile, first get the sources: clone the repository (above) or download
+`paper/main.tex` and/or the whole `ppt/` folder. `paper/main.tex` is
+self-contained. The decks share files, so `ppt/submission.tex` and
+`ppt/presentation.tex` each need `preamble.tex` and `core.tex`
+(`presentation.tex` also needs `appendix.tex`) in the same folder. No images,
+`.bib` or custom styles are needed. Everything is also available already
+compiled: `paper/main.pdf`, `ppt/submission.pdf` and `ppt/presentation.pdf`.
 
 **Locally** (requires a TeX distribution with `latexmk`, e.g. TeX Live or
 MacTeX), from the repository root:
 
 ```bash
 (cd paper && latexmk -pdf main.tex)   # creates paper/main.pdf
-(cd ppt   && latexmk -pdf main.tex)   # creates ppt/main.pdf
+(cd ppt   && latexmk -pdf submission.tex presentation.tex)   # creates both decks
 ```
 
 **In Overleaf:** create one project per document (New Project → Upload Project,
-or Blank Project), upload the downloaded `main.tex`, and compile. Both files use
-pdfLaTeX (Overleaf's default) and standard packages only.
+or Blank Project). For the paper, upload `main.tex`. For the slides, upload all
+five `.tex` files from `ppt/` and choose the deck to build in Menu → Main
+document (`submission.tex` or `presentation.tex`). Everything uses pdfLaTeX
+(Overleaf's default) and standard packages only.
 
 ## Previous version (discarded)
 
