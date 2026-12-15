@@ -18,7 +18,9 @@ The script prints, in order:
   6. sensitivity analysis (exact comparative statics, no simulation): equilibria as
      beta, the margin ratio rho = (m - H)/(m - L), the preference intensity |dv| and
      the consumer mix change, one at a time, plus beta x rho maps per scenario;
-  7. many commission levels: pure equilibria on finer grids of commissions in [0, m].
+  7. Figures 2-3 of the paper: the gain from choosing High instead of Low, by market,
+     as beta goes from 0 to 4 and as H goes from 0.10 to 0.30 (thresholds and coordinates);
+  8. many commission levels: pure equilibria on finer grids of commissions in [0, m].
 
 All values are computed unrounded and printed to 4 decimals, as in the paper.
 Standard library only. Run from the repository root:
@@ -182,14 +184,22 @@ def mechanism() -> None:
     ratio = (MARGIN - LOW) / (MARGIN - HIGH)
     print(f"\n=== Mechanism: margin ratio (m - L)/(m - H) = {ratio:.4f} ===")
     print("  Raising from a tie pays iff win/tie > ratio; matching High pays iff tie/lose > ratio.")
-    print("  Recommendation lift = Q_A(A) - Q_A(B).")
+    print("  Recommendation lift = Q_A(A) - Q_A(B) (absolute); relative gain R = win/lose.")
+    print("  With rho = (m - H)/(m - L): raising vs Low pays iff rho >= tie/win = (1 + 1/R)/2;")
+    print("  following High pays iff rho >= lose/tie = 2/(1 + R), i.e. R >= 2/rho - 1.")
+    a_d = seller_demand(demand_a(SCENARIOS["2 Concentrated-A"]), "A")
+    a_e = seller_demand(demand_a(SCENARIOS["2 Concentrated-A"]), "B")
+    r_d, r_e = a_d[0] / a_d[2], a_e[0] / a_e[2]
+    print(f"  Concentrated market: asymmetric eq. (entrant High, dominant Low) iff "
+          f"{(1 + 1 / r_e) / 2:.4f} <= rho <= {2 / (1 + r_d):.4f}")
     for name, composition in SCENARIOS.items():
         qa = demand_a(composition)
         print(f"  {name:<13} lift {qa['A'] - qa['B']:.4f}")
         for seller in "AB":
             win, tie, lose = seller_demand(qa, seller)
             print(f"    seller {seller}: win {win:.4f} tie {tie:.4f} lose {lose:.4f} | "
-                  f"win/tie {win / tie:.4f} | tie/lose {tie / lose:.4f}")
+                  f"win/tie {win / tie:.4f} | tie/lose {tie / lose:.4f} | "
+                  f"relative gain R = win/lose {win / lose:.4f} | tie/win {tie / win:.4f} | lose/tie {lose / tie:.4f}")
 
 
 def selection() -> None:
@@ -407,7 +417,7 @@ def sensitivity() -> None:
         s_star = critical(lambda s: ("H", "H") in equilibria(mix(prefer_a(s), s)), 0.0, 1.0)
         print(f"  {label:<18}: (H,H) is an equilibrium iff neutral share s >= {s_star:.4f}")
 
-    print("\n  Figure data (paper, Figure 1): rho_LL = largest rho with (L,L) an equilibrium,")
+    print("\n  Figure data (paper, Appendix Figure A1): rho_LL = largest rho with (L,L) an equilibrium,")
     print("  rho_HH = smallest rho with (H,H) an equilibrium; between them: asymmetric eq. if")
     print("  rho_LL < rho_HH, both symmetric eq. if rho_HH < rho_LL.")
     print(f"  {'s':<6}{'split: rho_LL':<15}{'rho_HH':<9}{'all A: rho_LL':<15}{'rho_HH':<9}")
@@ -463,6 +473,77 @@ def continuous_check() -> None:
     print("  prefers commission 0, and the winner then wants the smallest positive commission.")
 
 
+# --------------------------------------------------------------------------
+# Figures 2 and 3 of the paper: the gain from choosing High instead of Low,
+# one parameter at a time (beta in [0, 4]; H in [0.10, 0.30]), others at baseline.
+# --------------------------------------------------------------------------
+
+FIGURE_MARKETS = {  # scenario 3 is the mirror image of scenario 2
+    "Diverse": [("A", SCENARIOS["1 Diverse"])],
+    "Concentrated (A)": [("A", SCENARIOS["2 Concentrated-A"]), ("B", SCENARIOS["2 Concentrated-A"])],
+    "New": [("A", SCENARIOS["4 New"])],
+}
+ROLE = {"Diverse": {"A": "either seller"}, "New": {"A": "either seller"},
+        "Concentrated (A)": {"A": "dominant (A)", "B": "entrant (B)"}}
+
+
+def gains(composition: dict, seller: str, beta: float = BETA,
+          high: float = HIGH, low: float = LOW, margin: float = MARGIN) -> tuple[float, float]:
+    """Gain in expected payoff per consumer from choosing High instead of Low,
+    (1) when the rival plays Low:  (m - H) Q_win - (m - L) Q_tie,
+    (2) when the rival plays High: (m - H) Q_tie - (m - L) Q_lose."""
+    win, tie, lose = seller_demand(demand_a(composition, beta), seller)
+    return (margin - high) * win - (margin - low) * tie, (margin - high) * tie - (margin - low) * lose
+
+
+def zero_crossing(f, lo: float, hi: float) -> float | None:
+    """Root of a function that changes sign once on [lo, hi] (None if no sign change)."""
+    if (f(lo) > 0) == (f(hi) > 0):
+        return None
+    return critical(lambda x: f(x) > 0, lo, hi)
+
+
+def figures() -> None:
+    print("\n" + "=" * 78)
+    print("FIGURES 2-3: gain from choosing High instead of Low (per consumer)")
+    print("=" * 78)
+    print("Figure 2: beta from 0 to 4 (H = 0.20). Figure 3: H from 0.10 to 0.30 (beta = 1.5).")
+    print("Positive 'rival Low' gain: (L,L) breaks. Positive 'rival High' gain: matching pays.")
+    for b in (BETA, 4.0):
+        print(f"  beta = {b}: a neutral consumer buys the recommended product with probability "
+              f"{prob_buy_a(0, 'A', b):.4f}; a consumer who prefers A buys A with probability "
+              f"{prob_buy_a(2, 'B', b):.4f} when B is recommended")
+    for market, sellers in FIGURE_MARKETS.items():
+        for seller, comp in sellers:
+            role = ROLE[market][seller]
+            b_low = zero_crossing(lambda b: gains(comp, seller, beta=b)[0], 0.0, 4.0)
+            b_high = zero_crossing(lambda b: gains(comp, seller, beta=b)[1], 0.0, 4.0)
+            h_low = zero_crossing(lambda h: gains(comp, seller, high=h)[0], 0.10, 0.30)
+            h_high = zero_crossing(lambda h: gains(comp, seller, high=h)[1], 0.10, 0.30)
+            fmt = lambda x: "never" if x is None else f"{x:.4f}"
+            print(f"  {market:<17}{role:<15} beta: rival-Low gain > 0 above {fmt(b_low)}, "
+                  f"rival-High gain > 0 above {fmt(b_high)} | H: rival-Low gain > 0 below "
+                  f"{fmt(h_low)}, rival-High gain > 0 below {fmt(h_high)}")
+    print("\n  Baseline gains (beta = 1.5, H = 0.20): rival Low / rival High")
+    for market, sellers in FIGURE_MARKETS.items():
+        for seller, comp in sellers:
+            g = gains(comp, seller)
+            print(f"    {market:<17}{ROLE[market][seller]:<15}{g[0]:8.4f} {g[1]:8.4f}")
+    print("\n  Equilibria along H at beta = 1.5 (changes only at the thresholds above):")
+    for high in [0.12, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.20, 0.22, 0.24, 0.26, 0.28]:
+        row = "".join(f"{eq_label(equilibria(c, high=high)):<18}" for c in SCENARIOS.values())
+        print(f"    H = {high:<6.2f}{row}")
+    print("\n  Figure coordinates (x, gain rival Low, gain rival High):")
+    for label, xs, kw in [("Figure 2, beta", [i / 10 for i in range(41)], "beta"),
+                          ("Figure 3, H", [0.10 + i / 100 for i in range(21)], "high")]:
+        for market, sellers in FIGURE_MARKETS.items():
+            for seller, comp in sellers:
+                pts = [(x, *gains(comp, seller, **{kw: x})) for x in xs]
+                print(f"  {label} | {market} | {ROLE[market][seller]}")
+                print("    rival Low : " + " ".join(f"({x:.2f},{g0:.4f})" for x, g0, _ in pts))
+                print("    rival High: " + " ".join(f"({x:.2f},{g1:.4f})" for x, _, g1 in pts))
+
+
 def main() -> None:
     baseline()
     mechanism()
@@ -470,6 +551,7 @@ def main() -> None:
     welfare()
     robustness()
     sensitivity()
+    figures()
     continuous_check()
 
 

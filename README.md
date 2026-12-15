@@ -81,7 +81,10 @@ consumer mismatch, robustness checks, and a sensitivity analysis: how the
 equilibria change when the recommendation effect β, the margin ratio
 (m − H)/(m − L), the preference intensity |Δv| or the consumer mix change. The
 analysis is exact (no simulation); its closed-form conditions are checked
-against a brute-force search when the script runs.
+against a brute-force search when the script runs. Finally, it prints the data
+of the paper's Figures 2 and 3: each seller's gain from choosing High instead
+of Low, by market, as β goes from 0 to 4 and as H goes from 0.10 to 0.30, with
+the thresholds quoted in Section 4.
 
 All values are computed unrounded and printed to 4 decimals, as in the paper (the slides round to 3).
 
