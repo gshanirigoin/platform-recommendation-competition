@@ -24,15 +24,18 @@ revenue is a secondary outcome.
 - Seller profit per consumer: `π_j = (m − C_j) · Q_j(r*)`, where `Q_j` is the
   share of consumers buying `j`.
 
-Four scenarios of 1,500 consumers change only the preference mix. Everything
-else stays fixed.
+The paper studies three markets of 1,500 consumers that differ only in the
+preference mix; everything else stays fixed. In the concentrated market all
+consumers prefer A. The script and the slides also report the symmetric case
+in which all consumers prefer B (Concentrated market (B)), which gives the same
+result with the roles of A and B swapped.
 
 | Scenario | Consumers (+2 / 0 / −2) | Nash equilibria |
 |---|---|---|
 | 1. Diverse market | 500 / 500 / 500 | (L,L) |
 | 2. Concentrated market (A) | 1,500 / 0 / 0 | (L,L) |
-| 3. Concentrated market (B) | 0 / 0 / 1,500 | (L,L) |
-| 4. New market | 0 / 1,500 / 0 | (L,L) and (H,H), plus a symmetric mixed equilibrium (High with probability 0.574) |
+| 3. Concentrated market (B), slides and script only | 0 / 0 / 1,500 | (L,L) |
+| 4. New market | 0 / 1,500 / 0 | (L,L) and (H,H), plus a symmetric mixed equilibrium (High with probability 0.5744) |
 
 The full model, payoff matrices and derivations are in the paper and its
 Appendix.
@@ -56,8 +59,8 @@ live only in `ppt/core.tex`: after editing it, recompile **both** decks.
 ## Getting started
 
 ```bash
-git clone <repository-url>
-cd capstone_v2
+git clone https://github.com/gshanirigoin/platform-recommendation-competition.git
+cd platform-recommendation-competition
 ```
 
 ### Reproduce the numbers
@@ -84,7 +87,7 @@ analysis is exact (no simulation); its closed-form conditions are checked
 against a brute-force search when the script runs. Finally, it prints the data
 of the paper's Figures 2 and 3: each seller's gain from choosing High instead
 of Low, by market, as β goes from 0 to 4 and as H goes from 0.10 to 0.30, with
-the thresholds quoted in Section 4.
+the thresholds quoted in Section 4 and Appendix E.
 
 All values are computed unrounded and printed to 4 decimals, as in the paper (the slides round to 3).
 
