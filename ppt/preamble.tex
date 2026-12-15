@@ -1,0 +1,171 @@
+% =============================================================================
+%  Shared preamble for both decks (do not compile this file on its own):
+%    submission.tex   -> 5 slides sent to the professors
+%    presentation.tex -> the same 5 slides plus the appendix, for the talk
+%  Loaded with \input{preamble} right after \documentclass.
+%  Every number in the slides comes from model/payoffs.py (3 decimals, rounded
+%  from unrounded values) unless a slide says otherwise.
+% =============================================================================
+
+% ---- Switch: presentation.tex sets \withappendixtrue to show appendix links.
+\newif\ifwithappendix
+\withappendixfalse
+
+% ---- Theme: light, in the style of the course slides. White background, no
+%      title bar: frame titles are dark Raleway Light text, body text is Source
+%      Sans Pro, accents in orange. Math stays in Latin Modern.
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+
+% ---- Palette
+\definecolor{Ink}{RGB}{35,35,35}            % titles and text
+\definecolor{Accent}{RGB}{226,118,18}       % orange accent (course style)
+\definecolor{AccentLight}{RGB}{253,240,224} % box fill, equilibrium cells
+\definecolor{Grey}{RGB}{110,110,110}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Ink}
+\setbeamercolor{frametitle}{fg=Ink,bg=}
+\setbeamercolor{title}{fg=Ink,bg=}
+\setbeamercolor{subtitle}{fg=Accent}
+\setbeamercolor{block title}{fg=Accent,bg=AccentLight}
+\setbeamercolor{block body}{fg=Ink,bg=AccentLight}
+\setbeamercolor{alerted text}{fg=Accent}
+\setbeamercolor{itemize item}{fg=Accent}
+\setbeamercolor{itemize subitem}{fg=Accent}
+\setbeamercolor{button}{fg=Ink,bg=AccentLight}
+
+% ---- Packages
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}                       % math (Latin Modern)
+\usepackage[sfdefault,lining,scale=0.95]{sourcesanspro}  % body text
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}               % composition figure (appendix B10)
+\pgfplotsset{compat=1.18}
+\usepackage{appendixnumberbeamer}   % appendix slides are not counted in the total
+
+% ---- Fonts: titles in Raleway Light (font files only, so the raleway package
+%      does not change the weight of the body text).
+\newcommand{\titlefont}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{title}{size=\LARGE}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize}
+
+% ---- Frame title: plain dark text, little vertical space, no bar.
+\setbeamertemplate{frametitle}{%
+  \vspace*{2.5mm}%
+  {\usebeamercolor[fg]{frametitle}\usebeamerfont{frametitle}\titlefont
+   \insertframetitle\par}%
+  \vspace*{1mm}}
+
+% ---- Blocks: flat, light fill, orange title on the same fill.
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---- Small round bullets
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[circle]
+
+% ---- Title page: centred, no boxes.
+\setbeamertemplate{title page}{%
+  \vfill
+  \begin{center}
+    {\usebeamercolor[fg]{title}\usebeamerfont{title}\titlefont\inserttitle\par}
+    \vspace{3mm}
+    {\usebeamercolor[fg]{subtitle}\usebeamerfont{subtitle}\titlefont\insertsubtitle\par}
+    \vspace{8mm}
+    {\large\insertauthor\par}
+    \vspace{3mm}
+    {\small\color{Grey}\insertinstitute\par}
+    \vspace{2mm}
+    {\small\color{Grey}\insertdate\par}
+  \end{center}
+  \vfill}
+
+% No author/title/date bar (more room for content); only a small page number
+% in the bottom-right corner. The title slide is [plain], so it has none.
+\setbeamertemplate{footline}{%
+  \hfill{\tiny\color{Grey}\insertframenumber\,/\,\inserttotalframenumber}%
+  \hspace*{4mm}\vspace*{2mm}}
+
+% ---- Title page
+\title[Competition for Platform Recommendations]{Competition for Platform Recommendations}
+\subtitle{The Role of Consumer Preference Composition}
+\author[Irigoin, Bhatt, Xu]{Gshan Irigoin \and Kapil Bhatt \and Michael Xu}
+\institute[]{Economics for Data-Driven Decision Making\\Capstone Paper}
+\date{\today}
+
+% ---------------------------------------------------------------- helpers
+% Consumer-type colours (prefer A / neutral / prefer B).
+\definecolor{TypeA}{RGB}{226,118,18}   % orange
+\definecolor{TypeN}{RGB}{200,200,200}   % light grey
+\definecolor{TypeB}{RGB}{70,70,70}      % dark grey
+
+% \compbar[mm per consumer]{#prefer A}{#neutral}{#prefer B}: bar of the 1,500 consumers.
+\newcommand{\compbar}[4][0.032]{%
+  \begin{tikzpicture}[x=#1mm,y=1mm,baseline=0.5mm]
+    \pgfmathsetmacro\xa{#2}\pgfmathsetmacro\xn{#2+#3}\pgfmathsetmacro\xb{#2+#3+#4}
+    \ifnum#2>0 \fill[TypeA] (0,0) rectangle (\xa,4.5);
+      \node[font=\tiny\bfseries,text=white] at ({#2/2},2.25) {#2};\fi
+    \ifnum#3>0 \fill[TypeN] (\xa,0) rectangle (\xn,4.5);
+      \node[font=\tiny\bfseries,text=black] at ({#2+#3/2},2.25) {#3};\fi
+    \ifnum#4>0 \fill[TypeB] (\xn,0) rectangle (\xb,4.5);
+      \node[font=\tiny\bfseries,text=white] at ({#2+#3+#4/2},2.25) {#4};\fi
+  \end{tikzpicture}}
+
+% Legend for the consumer types.
+\newcommand{\typelegend}{%
+  {\tiny\color{Grey}%
+   \mbox{\textcolor{TypeA}{\rule{1.8mm}{1.8mm}} Prefers A ($\Delta v=+2$)}\quad
+   \mbox{\textcolor{TypeN}{\rule{1.8mm}{1.8mm}} Neutral ($\Delta v=0$)}\quad
+   \mbox{\textcolor{TypeB}{\rule{1.8mm}{1.8mm}} Prefers B ($\Delta v=-2$)}}}
+
+% Nash-equilibrium cell: light fill and bold.
+\newcommand{\nash}[1]{\cellcolor{AccentLight}\textbf{#1}}
+
+% \payoff{LL}{LH}{HL}{HH}: seller payoff matrix (pi_A, pi_B); rows = A, columns = B.
+\newcommand{\payoff}[4]{%
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{l c c}
+    \toprule
+    A \textbackslash{} B & Low (10\%) & High (20\%) \\
+    \midrule
+    \textbf{Low (10\%)}  & #1 & #2 \\
+    \textbf{High (20\%)} & #3 & #4 \\
+    \bottomrule
+  \end{tabular}}}
+
+% Zero-height wrapper: an overlay placed between paragraphs adds no blank line.
+\newcommand{\zerobox}[1]{\ifvmode\nointerlineskip\vbox to 0pt{\hbox{#1}\vss}\else#1\fi}
+
+% Platform footnote at the bottom of the slide (above the footline).
+\newcommand{\platformnote}[1]{\zerobox{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,font=\tiny,text=Grey,text width=0.62\paperwidth,align=left]
+      at ([xshift=8mm,yshift=3mm]current page.south west)
+      {\textit{Platform:} #1};
+  \end{tikzpicture}}}
+
+% Links from a main slide to the appendix, drawn as buttons in the bottom-right
+% corner (overlay, so they take no space). Shown only in presentation.tex, so
+% the 5-slide submission never points to slides the reader does not have.
+% \applinks{\applink{frame label}{button text}\ \applink{...}{...}}
+\newcommand{\applink}[2]{\hyperlink{#1}{\beamergotobutton{#2}}}
+\newcommand{\applinks}[1]{\ifwithappendix\zerobox{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,inner sep=0pt] at ([xshift=-14mm,yshift=3mm]current page.south east)
+      {\tiny #1};
+  \end{tikzpicture}}\fi}
+
+% Link from an appendix slide back to a main slide (top-right corner, beside
+% the frame title, so it never covers slide content).
+\newcommand{\backlink}[1]{\zerobox{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-4mm,yshift=-2.5mm]current page.north east)
+      {\tiny\hyperlink{#1}{\beamerreturnbutton{Back}}};
+  \end{tikzpicture}}}

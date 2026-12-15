@@ -16,7 +16,7 @@ __pycache__/
 .vscode/
 .idea/
 
-# LaTeX build artifacts (regenerate with: latexmk -pdf main.tex)
+# LaTeX build artifacts (regenerate with: latexmk -pdf <file>.tex)
 *.aux
 *.bbl
 *.blg
@@ -39,10 +39,15 @@ paper/*
 !paper/main.tex
 !paper/main.pdf
 
-# Slides: only the LaTeX source and the compiled PDF are versioned.
+# Slides: only the LaTeX sources and the two compiled PDFs are versioned.
 ppt/*
-!ppt/main.tex
-!ppt/main.pdf
+!ppt/preamble.tex
+!ppt/core.tex
+!ppt/appendix.tex
+!ppt/submission.tex
+!ppt/submission.pdf
+!ppt/presentation.tex
+!ppt/presentation.pdf
 
 # Discarded first version of the project (LLM experiments, Monte Carlo, old
 # paper and deck). Kept locally only; recover from Git with the tag
@@ -54,3 +59,6 @@ notes_gshan.txt
 CLAUDE.md
 capstone_guide.pdf
 demo_interactive.py
+motivation/
+notes/
+
