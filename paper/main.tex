@@ -74,10 +74,8 @@ products recommended. We ask how the composition of consumer preferences affects
 sellers' commission decisions, their expected profits and the Nash equilibria of
 this competition. In our game, two sellers choose a low or a high commission,
 the platform recommends the seller that pays more, and logit consumers value
-the recommendation. We solve the game exactly in three markets that differ only
-in what consumers already prefer. In a diverse market and in a market
-concentrated on one seller, both sellers choose the low commission, and
-composition decides how profits are split. In a new market, where consumers have
+the recommendation. We the game exactly in three markets that differ only in consumers' preferences: a concentrated market (one seller's product is preferred), a diverse market (both sellers' products are equally preferred), and a new market (consumers are indifferent between the two sellers). In a diverse market and in a concentrated market, both sellers choose the low commission, and
+composition decides how profits are split. In a new market in which consumers have
 no preference yet, the recommendation moves more demand and the game has three
 equilibria: both sellers choose low, both choose high, or both randomise. The
 reason is simple: matching a rival's high commission halves a seller's margin,
@@ -92,19 +90,19 @@ because a high commission costs exactly half of the margin.
 \section{Introduction}
 \label{sec:intro}
 
-Sellers on digital platforms compete for visibility. Much of consumers' search
-for products now happens through what the platform chooses to show. A platform such as Amazon can push a product in
-many ways: it can place it on the first page of the
-search results, at the top of that page, or show it as a complement to a
-different product that the consumer is looking for. All of these work as a
-recommendation, and a recommended product reaches more consumers. These
+Sellers on digital e-commerce platforms compete for visibility and sales. Much of consumers' choice of
+products is influenced by what the platform chooses to show. A platform such as Amazon can push a product in
+many ways -- it can place the product on the first page of the
+search results, at the top of that page (e.g. with a "sponsored" tag), or show it as a complement to a
+different product that the consumer is looking for (e.g. a "you may also like" tag). All of these work as a
+recommendation, and a recommended product is likely to reach more consumers. These
 recommendations are not neutral: \citet{chen2024steering} show that Amazon
 gives the products it sells itself substantially more ``Frequently Bought
-Together'' recommendations, and that the pattern is explained by the
+Together'' recommendations, and that the pattern can be tied to the
 platform's economic incentives, not by consumer preferences.
 
 Sellers usually pay the platform a commission on each sale, and they can choose
-to pay more. Amazon does not say that a higher commission buys a
+the value of this commission. Amazon does not explicitly state that a higher commission results in a
 recommendation, but sellers can infer it: when they pay more, their product
 reaches more people and they sell more units. A higher commission is therefore
 a way to compete for the recommendation, at the cost of the seller's own
@@ -115,15 +113,15 @@ ranked list of products.
 The incentive to compete in this way may depend on the composition of demand,
 that is, on what consumers already prefer. A firm that is already established,
 and knows that consumers strongly prefer its product, has little reason to pay
-a higher commission: its consumers buy from it anyway. A new firm that enters a
+a higher commission: consumers will buy its product anyway. A new firm that enters a
 market where consumers have not yet formed a preference may instead want to pay
-for the recommendation, because the recommendation is what decides who sells.
+for the recommendation, because the recommendation can drive more sales of its products.
 
-This paper asks: \emph{how does the composition of consumer preferences affect
+The central question this paper seeks to address is: \emph{how does the composition of consumer preferences affect
 sellers' commission decisions, their expected profits, and the Nash equilibria
 of the competition for recommendations?}
 
-To answer it, we build a simple game. Two sellers choose simultaneously between
+To answer it, we build a game to model the competiton between sellers on the same platform. The two sellers choose simultaneously between
 a low and a high commission. We focus on these two discrete commission levels,
 rather than a continuous range, to obtain a tractable characterisation of the
 strategic interaction across different compositions of consumer preferences.
@@ -142,10 +140,10 @@ We find that composition decides who earns and whether sellers compete. In the
 diverse and the concentrated market, both sellers choose the low commission,
 and composition only changes how profits are split. In the new market, the game
 has three equilibria: both sellers choose low, both choose high, or both
-randomise between the two. The mechanism is simple. A seller that matches a
-rival's high commission keeps half of its margin, so matching pays only if it
+randomise between the two. Here, a seller who matches its
+rival's high commission keeps half of its margin; therefore, matching pays only if it
 at least doubles the seller's demand. This happens only when consumers have no
-preference of their own. The sensitivity analysis shows that, among our three
+preference of their own. A sensitivity analysis shows that, among our three
 markets, the new market is the most favourable to high commissions, and that the
 low-commission result in the other markets depends on how much of the margin a
 high commission costs.
@@ -160,15 +158,15 @@ charge sellers commission rates, while sellers also sell through their own
 direct channel. These papers focus on prices, on the platform's design and on
 the existence of equilibrium. We keep the platform and the recommendation
 fixed, and ask a different question: how the composition of consumers'
-existing preferences changes the sellers' incentive to pay for the
+existing preferences affects the sellers' incentive to pay for the
 recommendation.
 
-Section~\ref{sec:model} presents the model. Section~\ref{sec:results} solves
+The paper is structured as follows. Section~\ref{sec:model} presents the model. Section~\ref{sec:results} solves
 it in the three markets and explains the mechanism.
 Section~\ref{sec:sensitivity} shows how the expected payoffs move when the
 strength of the recommendation and the commissions change.
 Section~\ref{sec:conclusion} compares the markets and concludes. The Appendix
-gives all the derivations.
+provides all the detailed derivations.
 
 % =============================================================================
 \section{Model}
@@ -205,7 +203,7 @@ seller that pays more, and consumers choose a product.}
 \paragraph{Sellers.} Sellers A and B sell competing products. Each seller
 chooses a commission $C_j$ to pay the platform on each sale: a low commission
 $L=0.10$ or a high commission $H=0.20$.\footnote{We restrict commissions to two levels, which can be interpreted as
-standard and promoted commission tiers. This discrete action space allows us to
+standard and promoted commission tiers. This discrete choice set allows us to
 characterise pure- and mixed-strategy equilibria explicitly. With continuous
 commission choices, the winner-takes-all recommendation rule generates
 discontinuous payoffs and eliminates pure-strategy Nash equilibria. We discuss
@@ -214,10 +212,9 @@ Appendix~\ref{app:continuous}.} Both sellers earn the same margin
 before commission, $m=0.30$, so a seller keeps $0.20$ per sale with the low
 commission and $0.10$ with the high one.
 
-\paragraph{Platform.} The platform recommends the seller that offers the higher
-commission. If both offer the same commission, it recommends each one with
-probability $1/2$. The platform earns the commission on every sale, whether or
-not the product was recommended.
+\paragraph{Platform.} The platform recommends whichever seller offering the higher
+commission. If both sellers offer the same commission, it recommends each one with
+probability $1/2$. The platform earns the commission on every sale, regardless of whether the product was ultimately recommended.
 
 \paragraph{Consumers.} Each consumer buys exactly one of the two products:
 there is no outside option, so every consumer buys either A or B. Consumer $i$
@@ -236,9 +233,9 @@ Only the preference difference $\dv_i=v_{iA}-v_{iB}$ matters: it is $+2$ for a
 consumer who prefers A, $0$ for a neutral consumer and $-2$ for a consumer who
 prefers B.
 
-\paragraph{Assumptions.} We keep the model as simple as possible:
+\paragraph{Assumptions.} We impose the following assumptions for the model:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-  \item The sellers choose their commissions simultaneously, in one period.
+  \item The sellers choose their commissions simultaneously, in one period -- a one-shot game.
   \item Information is complete: the sellers know the recommendation effect,
         the consumers' preferences and the platform's recommendation rule.
         In practice, a platform knows its consumers well and can estimate the
@@ -251,9 +248,8 @@ prefers B.
 \end{enumerate}
 
 \paragraph{Three markets.} We hold everything fixed and change only the mix of
-consumers. Each market has 1,500 consumers (Table~\ref{tab:composition}). The
-number 1,500 is illustrative: all results are per consumer, so they depend on
-the shares of each consumer type, not on the size of the market.
+consumers with respect to their preferences. Each market has 1,500 consumers (Table~\ref{tab:composition}), which is purely illustrative: all results depend on
+the relative shares of each consumer type, not on the size of the market.
 
 \begin{table}[H]
 \centering
@@ -300,7 +296,7 @@ with probability $1/2$, so
   \label{eq:profit}
 \end{equation}
 where $Q_j$ is $\Qw_j$, $\Qt_j$ or $\Ql_j$ when $j$'s commission is higher than,
-equal to or lower than its competitor's. We write a profile of actions as
+equal to or lower than its competitor's. We write a set of seller actions as
 $(C_A,C_B)$: for example, $(L,H)$ means that A chooses Low and B chooses High.
 
 From Seller A's point of view, the whole game comes down to two questions.
@@ -369,7 +365,7 @@ Seller A / Seller B & Low (10\%) & High (20\%) \\
 \end{tabular}
 \end{table}
 
-\paragraph{Diverse market.} Low is strictly dominant for both sellers, so
+\paragraph{Diverse market (Table~\ref{tab:seller-balanced}).} Low is strictly dominant for both sellers, so
 $(L,L)$ is the unique Nash equilibrium. Raising to High against a Low rival
 lowers a seller's payoff from $0.1000$ to $0.0722$, and following a High rival
 lowers it from $0.0556$ to $0.0500$. Two thirds of the consumers already prefer
@@ -391,7 +387,7 @@ Seller A / Seller B & Low (10\%) & High (20\%) \\
 \end{tabular}
 \end{table}
 
-\paragraph{Concentrated market.} All consumers prefer A, the dominant
+\paragraph{Concentrated market. (Table~\ref{tab:seller-adom}).} All consumers prefer A, the dominant
 seller. Low is strictly dominant for A: its consumers buy from it with or
 without the recommendation. Low is not dominant for B, the entrant: if A chose
 High, B would follow ($0.0203>0.0059$). But A always chooses Low, and against
@@ -399,9 +395,10 @@ Low, B's best response is also Low ($0.0407>0.0378$). So $(L,L)$ is the unique
 Nash equilibrium, found by iterated elimination of strictly dominated
 strategies. The dominant seller earns $0.1593$ and the entrant $0.0407$.
 
+
 In both markets where consumers have intrinsic preferences, the outcome is
-the same: both sellers choose the low commission. Composition does not change
-what the sellers do, but it changes who earns. In the diverse market the
+the same: both sellers choose the low commission. Consumer composition does not change
+what the sellers do, but it does change their earnings. In the diverse market the
 profits are split equally; in the concentrated market the dominant seller earns
 almost four times as much as the entrant.
 
@@ -423,10 +420,10 @@ Seller A / Seller B & Low (10\%) & High (20\%) \\
 \end{tabular}
 \end{table}
 
-\paragraph{New market.} No consumer has a preference yet, so the
+\paragraph{New market (Table~\ref{tab:seller-neutral}).} No consumer has a preference yet, so the
 recommendation and the random taste shock decide who sells. Neither strategy is
-dominant: each seller's best response is to match its rival. Against Low, Low
-pays more ($0.1000>0.0818$); against High, High pays more
+dominant: each seller's best response is to match its rival. Against a rival's Low, Low
+pays more ($0.1000>0.0818$); against a rival's High, High pays more
 ($0.0500>0.0365$). The game has three Nash equilibria: two in pure strategies,
 $(L,L)$ and $(H,H)$, and a symmetric mixed-strategy equilibrium in which each
 seller chooses High with probability $0.5744$ (Appendix~\ref{app:nash}). In the
@@ -442,8 +439,8 @@ like high commissions: both would earn more at $(L,L)$. In this equilibrium,
 both sellers choose High with probability $0.3300$, both choose Low with
 probability $0.1811$, and they fail to match with probability $0.4889$.
 
-The model does not say which of the three equilibria the sellers reach. The
-platform cares: it earns $0.1000$ per consumer at $(L,L)$ and $0.2000$ at
+The model does not say which of the three equilibria the sellers reach. However, the
+choice of equilibrium does impact the platform, which earns $0.1000$ per consumer at $(L,L)$ and $0.2000$ at
 $(H,H)$.
 
 % -----------------------------------------------------------------------------
@@ -462,14 +459,14 @@ is the share of consumers that the recommendation moves to seller $j$. The
 \end{equation}
 is the factor by which the recommendation multiplies seller $j$'s demand. A
 seller's decision depends on the relative gain, not on the absolute lift.
-Profit is margin times demand, $\pi_j=(m-C_j)\,Q_j$, and moving from Low to
+Profit is the product of margin and demand, $\pi_j=(m-C_j)\,Q_j$, and moving from Low to
 High multiplies the margin by
 \begin{equation}
   \rho=\frac{m-H}{m-L},
   \label{eq:rho}
 \end{equation}
-the share of its margin that a seller keeps ($\rho=0.5$ at our values). High
-therefore pays only if it multiplies the seller's demand by at least $1/\rho$.
+the share of its margin that a seller keeps ($\rho=0.5$ at our values). For one seller, choosing a high commission level
+is more optimal if and only it scales the seller's demand by at least a factor of $1/\rho$.
 Writing conditions~\eqref{eq:q1} and~\eqref{eq:q2} with general commissions and
 using~\eqref{eq:tie}:
 \begin{align}
@@ -585,7 +582,7 @@ thresholds are rounded to four decimals from unrounded values.
 \subsection{Strength of the Recommendation}
 \label{sec:sens-beta}
 
-We let $\beta$ go from $0$ to $4$. At $\beta=0$ the recommendation does not
+We vary $\beta$ from $0$ to $4$. At $\beta=0$ the recommendation does not
 change what consumers buy, so no seller has a reason to pay for it. At $\beta=4$
 the recommendation almost decides the purchase: a neutral consumer buys the
 recommended product with probability $0.9820$, and a consumer who prefers A
@@ -826,9 +823,9 @@ Our question was how the composition of consumer preferences affects sellers'
 commission decisions, their expected profits and the Nash equilibria of the
 competition for recommendations. The model gives three answers.
 
-First, composition determines how strongly the platform's recommendation affects
-each seller's demand. What matters for a seller is not how many consumers the
-recommendation moves, but by how much it multiplies the seller's demand. When
+First, consumer composition determines how strongly the platform's recommendation affects
+each seller's demand. What matters for a seller is not the raw number of consumers the
+recommendation moves, but by how much it multiplies the aggregate demand for their product. When
 consumers are neutral, the recommendation decides most purchases. When consumers
 already prefer one product, it matters less, and in the concentrated market it
 matters very differently to the two sellers: it multiplies the entrant's demand
@@ -842,7 +839,9 @@ values the high commission halves the margin. Winning the recommendation against
 a Low rival never doubles the demand a seller has in a tie, so both sellers choosing Low is
 always an equilibrium; only in the new market does losing the recommendation
 cost enough to make matching a High rival worthwhile, which adds a
-high-commission and a mixed equilibrium. Third, symmetric high-commission
+high-commission and a mixed equilibrium. 
+
+Third, symmetric high-commission
 competition requires both sellers to gain enough from the recommendation. In the
 concentrated market the entrant would pay for it but the dominant seller would
 not, so both paying High is not an equilibrium; with a somewhat cheaper high
@@ -855,9 +854,8 @@ coordinate on $(H,H)$.
 
 \paragraph{Implications for decisions.} Under the model's assumptions, the
 results have three implications. First, for the platform: when a high
-commission costs at least half of the margin, low commissions are always an
-equilibrium, so recommending the seller that pays more raises commission
-revenue only where the recommendation moves enough demand. At our values this
+commission eats into at least half of a seller's margin, low commissions are always an
+equilibrium, so the influence of the platform's recommendation for the seller compensates for the lost margin only where the recommendation moves enough demand. At our values this
 happens only in the new market, where consumers have no preference yet. Second,
 for an entrant: paying for the recommendation is worthwhile when it multiplies
 the entrant's demand by more than the margin falls, which is most likely when
@@ -865,10 +863,9 @@ consumers prefer its rival. Third, for a dominant seller: at our values,
 matching a rival's high commission does not pay, because most of its consumers
 buy from it anyway. These implications require an additional assumption: that
 the platform keeps recommending the seller that pays more. A platform that also
-cares about whether consumers keep coming back may choose a different rule.
+cares about consumer acquisition and retention as another channel of profit maximization may choose a different rule.
 
-\paragraph{Limitations.} The model is deliberately simple. It is a static,
-one-shot game with three types of consumers and two commission levels. If
+\paragraph{Limitations.} The model is a static, one-shot simultaneous game with three types of consumers and two commission levels. If
 sellers could choose any commission in $[0,m]$ within the game, the
 winner-takes-all recommendation would leave no pure-strategy equilibrium
 (Appendix~\ref{app:continuous}). The
@@ -884,7 +881,7 @@ products that consumers like, so that they keep coming back.
 game. It would tell us which equilibrium sellers reach in a new market, for
 example through coordination or learning, and how
 a new seller's commission changes as consumers form preferences and the market
-moves from new to concentrated.
+evolves from new to concentrated.
 
 % =============================================================================
 \section*{Code and Use of AI}
